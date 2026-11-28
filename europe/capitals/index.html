@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Europe: name the capitals</title>
+<link rel="stylesheet" href="../quiz.css">
+</head>
+<body>
+<script>
+const COUNTRY = {
+  albania: "Albania", andorra: "Andorra", armenia: "Armenia", austria: "Austria", azerbaijan: "Azerbaijan",
+  belarus: "Belarus", belgium: "Belgium", bosnia: "Bosnia and Herzegovina", bulgaria: "Bulgaria",
+  croatia: "Croatia", cyprus: "Cyprus", czechia: "Czechia", denmark: "Denmark", estonia: "Estonia",
+  finland: "Finland", france: "France", georgia: "Georgia", germany: "Germany", greece: "Greece",
+  hungary: "Hungary", iceland: "Iceland", ireland: "Ireland", italy: "Italy", kosovo: "Kosovo",
+  latvia: "Latvia", liechtenstein: "Liechtenstein", lithuania: "Lithuania", luxembourg: "Luxembourg",
+  malta: "Malta", moldova: "Moldova", monaco: "Monaco", montenegro: "Montenegro",
+  netherlands: "the Netherlands", macedonia: "North Macedonia", norway: "Norway", poland: "Poland",
+  portugal: "Portugal", romania: "Romania", russia: "Russia", sanmarino: "San Marino", serbia: "Serbia",
+  slovakia: "Slovakia", slovenia: "Slovenia", spain: "Spain", sweden: "Sweden",
+  switzerland: "Switzerland", turkey: "Turkey", ukraine: "Ukraine", uk: "the United Kingdom",
+  vatican: "Vatican City",
+};
+// First name is the one shown. All names are accepted, including local spellings.
+const QUIZ = {
+  key: "europe-capitals-v1",
+  answers: {
+    albania: ["Tirana", "Tirane"], andorra: ["Andorra la Vella"], armenia: ["Yerevan", "Erevan"],
+    austria: ["Vienna", "Wien"], azerbaijan: ["Baku"], belarus: ["Minsk"],
+    belgium: ["Brussels", "Bruxelles", "Brussel"], bosnia: ["Sarajevo"], bulgaria: ["Sofia"],
+    croatia: ["Zagreb"], cyprus: ["Nicosia", "Lefkosia"], czechia: ["Prague", "Praha"],
+    denmark: ["Copenhagen", "København"], estonia: ["Tallinn"], finland: ["Helsinki"],
+    france: ["Paris"], georgia: ["Tbilisi"], germany: ["Berlin"], greece: ["Athens", "Athina"],
+    hungary: ["Budapest"], iceland: ["Reykjavík", "Reykjavik"], ireland: ["Dublin"],
+    italy: ["Rome", "Roma"], kosovo: ["Pristina", "Prishtina", "Priština"], latvia: ["Riga"],
+    liechtenstein: ["Vaduz"], lithuania: ["Vilnius"],
+    luxembourg: ["Luxembourg", "Luxembourg City", "Luxemburg"], malta: ["Valletta"],
+    moldova: ["Chișinău", "Chisinau", "Kishinev"], monaco: ["Monaco", "Monaco-Ville"],
+    montenegro: ["Podgorica"], netherlands: ["Amsterdam"], macedonia: ["Skopje"], norway: ["Oslo"],
+    poland: ["Warsaw", "Warszawa"], portugal: ["Lisbon", "Lisboa"],
+    romania: ["Bucharest", "Bucuresti", "București"], russia: ["Moscow", "Moskva"],
+    sanmarino: ["San Marino", "City of San Marino"], serbia: ["Belgrade", "Beograd"],
+    slovakia: ["Bratislava"], slovenia: ["Ljubljana"], spain: ["Madrid"], sweden: ["Stockholm"],
+    switzerland: ["Bern", "Berne"], turkey: ["Ankara"], ukraine: ["Kyiv", "Kiev"], uk: ["London"],
+    vatican: ["Vatican City", "Vatican"],
+  },
+  prompt: (id) => `What is the capital of ${COUNTRY[id]}?`,
+  label: (id) => `${QUIZ.answers[id][0]} (${COUNTRY[id].replace(/^the /, "")})`,
+  winText: (n) => `You named all ${n} capitals!`,
+};
+</script>
+<script src="../map.js"></script>
+<script src="../quiz.js"></script>
+</body>
+</html>

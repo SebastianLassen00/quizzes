@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Europe: name the countries</title>
+<link rel="stylesheet" href="../quiz.css">
+</head>
+<body>
+<script>
+// First name is the one shown. All names are accepted.
+const QUIZ = {
+  key: "europe-quiz-v1",
+  answers: {
+    albania: ["Albania"], andorra: ["Andorra"], armenia: ["Armenia"], austria: ["Austria"],
+    azerbaijan: ["Azerbaijan"], belarus: ["Belarus", "Belorussia"], belgium: ["Belgium"],
+    bosnia: ["Bosnia and Herzegovina", "Bosnia", "Bosnia Herzegovina", "BiH"], bulgaria: ["Bulgaria"],
+    croatia: ["Croatia"], cyprus: ["Cyprus"], czechia: ["Czechia", "Czech Republic", "Czech"],
+    denmark: ["Denmark"], estonia: ["Estonia"], finland: ["Finland"], france: ["France"],
+    georgia: ["Georgia"], germany: ["Germany"], greece: ["Greece"], hungary: ["Hungary"],
+    iceland: ["Iceland"], ireland: ["Ireland", "Republic of Ireland", "Eire"], italy: ["Italy"],
+    kosovo: ["Kosovo"], latvia: ["Latvia"], liechtenstein: ["Liechtenstein"], lithuania: ["Lithuania"],
+    luxembourg: ["Luxembourg", "Luxemburg"], malta: ["Malta"], moldova: ["Moldova"], monaco: ["Monaco"],
+    montenegro: ["Montenegro"], netherlands: ["Netherlands", "Holland"],
+    macedonia: ["North Macedonia", "Macedonia"], norway: ["Norway"], poland: ["Poland"],
+    portugal: ["Portugal"], romania: ["Romania", "Rumania"], russia: ["Russia", "Russian Federation"],
+    sanmarino: ["San Marino"], serbia: ["Serbia"], slovakia: ["Slovakia"], slovenia: ["Slovenia"],
+    spain: ["Spain"], sweden: ["Sweden"], switzerland: ["Switzerland"], turkey: ["Turkey", "Türkiye"],
+    ukraine: ["Ukraine"], uk: ["United Kingdom", "UK", "Great Britain", "Britain"],
+    vatican: ["Vatican City", "Vatican", "Holy See"],
+  },
+  prompt: () => "Which country is this?",
+  label: (id) => QUIZ.answers[id][0],
+  winText: (n) => `You found all ${n}!`,
+};
+</script>
+<script src="../map.js"></script>
+<script src="../quiz.js"></script>
+</body>
+</html>
