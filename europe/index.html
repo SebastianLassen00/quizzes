@@ -275,9 +275,20 @@ $("form").addEventListener("submit", (e) => {
   const name = NAMES[selected][0];
   state.found.push(selected); save();
   toast(result === "exact" ? `✓ ${name}` : `✓ Accepted: ${name}`);
-  closeAsk();
-  if (state.found.length === TOTAL) win();
+  if (state.found.length === TOTAL) { closeAsk(); win(); return; }
+  // Keep going without clicking: ask about a random country that's still open.
+  const open = IDS.filter((id) => !isFound(id));
+  const next = open[Math.floor(Math.random() * open.length)];
+  showOnMap(next);
+  select(next);
 });
+
+// If a country lies outside the current view, go back to the whole map.
+function showOnMap(id) {
+  const b = shapes[id][0].getBBox();
+  const inView = b.x + b.width > vb.x && b.x < vb.x + vb.w && b.y + b.height > vb.y && b.y < vb.y + vb.h;
+  if (!inView) { vb = { ...HOME }; applyView(); }
+}
 input.addEventListener("input", () => input.classList.remove("wrong"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
 $("close").onclick = closeAsk;
