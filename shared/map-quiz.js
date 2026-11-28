@@ -1,11 +1,16 @@
-// The Europe map game, shared by every quiz in this folder.
-// A page sets `QUIZ` before loading map.js and this file:
+// The map quiz game, shared by every map quiz on the site (Europe or any other map).
+// A page lives at <region>/<quiz>/index.html and loads, in order:
+//   a <script> that sets `QUIZ`, the region's map data (<region>/map.js, which sets `MAP`),
+//   then this file and shared/map-quiz.css.
+// MAP = { w, h, other: "<path d>", countries: { id: { d: "<path d>", dot?: [x, y] } } }
+//   `other` is land drawn grey and not clickable. `dot` marks a place too small to click.
+// QUIZ:
 //   key      localStorage key for progress
 //   answers  { countryId: ["Shown answer", "other accepted spelling", ...] } for every country
 //   prompt   (id) => question shown when a country is selected
 //   label    (id) => text in the "✓ …" message after a correct answer
 //   winText  (total) => heading on the win screen
-// Country ids are the ones in map.js.
+// Every id in `answers` must be a country in MAP.
 
 document.body.insertAdjacentHTML("afterbegin", `
 <svg id="map" xmlns="http://www.w3.org/2000/svg">
@@ -14,7 +19,7 @@ document.body.insertAdjacentHTML("afterbegin", `
   <g id="dots"></g>
 </svg>
 <div class="bar" id="tools">
-  <button id="home" title="Europe quizzes" aria-label="Europe quizzes">←</button>
+  <button id="home" title="Back" aria-label="Back">←</button>
   <button id="reset">Reset view</button>
   <button id="restart">Restart</button>
 </div>
@@ -141,13 +146,30 @@ function panBy(dxPx, dyPx) {
   vb.x -= dxPx * k; vb.y -= dyPx * k;
   applyView();
 }
-// If a country lies outside the current view, go back to the whole map.
-function showOnMap(id) {
+// Glide the view so a country sits in the middle of the free space below the question box,
+// keeping the player's zoom. Big countries that run off the map (Russia) aim at the part on it.
+let glide = 0;
+function centerOn(id) {
   const b = shapes[id][0].getBBox();
-  const inView = b.x + b.width > vb.x && b.x < vb.x + vb.w && b.y + b.height > vb.y && b.y < vb.y + vb.h;
-  if (!inView) { vb = { ...HOME }; applyView(); }
+  const x0 = Math.max(b.x, HOME.x), x1 = Math.min(b.x + b.width, HOME.x + HOME.w);
+  const y0 = Math.max(b.y, HOME.y), y1 = Math.min(b.y + b.height, HOME.y + HOME.h);
+  const cx = x0 < x1 ? (x0 + x1) / 2 : b.x + b.width / 2;
+  const cy = y0 < y1 ? (y0 + y1) / 2 : b.y + b.height / 2;
+  const r = svg.getBoundingClientRect();
+  const top = $("ask").hidden ? r.top : $("ask").getBoundingClientRect().bottom;
+  const [px, py] = toSvg(r.left + r.width / 2, (top + r.bottom) / 2);
+  const from = { x: vb.x, y: vb.y }, to = { x: vb.x + cx - px, y: vb.y + cy - py };
+  const t0 = performance.now(), ms = 350;
+  cancelAnimationFrame(glide);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / ms), e = 1 - (1 - t) ** 3;
+    vb.x = from.x + (to.x - from.x) * e; vb.y = from.y + (to.y - from.y) * e;
+    applyView();
+    if (t < 1) glide = requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
 }
-svg.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+svg.addEventListener("wheel", (e) => { e.preventDefault(); cancelAnimationFrame(glide); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
 const pointers = new Map();
 let downTarget = null, moved = 0, pinchDist = 0;
@@ -155,6 +177,7 @@ const mid = () => { const [a, b] = [...pointers.values()]; return [(a.x + b.x) /
 const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 
 svg.addEventListener("pointerdown", (e) => {
+  cancelAnimationFrame(glide); // the player takes over the view
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   svg.setPointerCapture(e.pointerId);
   if (pointers.size === 1) { downTarget = e.target; moved = 0; }
@@ -227,8 +250,8 @@ $("form").addEventListener("submit", (e) => {
   // Keep going without clicking: ask about a random country that's still open.
   const open = IDS.filter((id) => !isFound(id));
   const next = open[Math.floor(Math.random() * open.length)];
-  showOnMap(next);
   select(next);
+  centerOn(next);
 });
 input.addEventListener("input", () => input.classList.remove("wrong"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
