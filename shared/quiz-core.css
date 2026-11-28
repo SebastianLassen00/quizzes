@@ -1,0 +1,35 @@
+/* Shared look of every quiz (see quiz-core.js). Game-specific styles live in its own css file. */
+:root {
+  color-scheme: light dark;
+  --sea: #cfe3f0; --land: #f6f3ec; --other: #dcd8cf; --line: #5b5b5b; --page: #f4f2ee;
+  --found: #63b46d; --sel: #f2c14e; --panel: #ffffffee; --text: #1d1d1d; --bad: #c62828;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sea: #10212c; --land: #2b302c; --other: #1f2321; --line: #9aa29c; --page: #161917;
+          --found: #3f9a4b; --sel: #c9972b; --panel: #1b1f1ccc; --text: #eee; --bad: #ef5350; }
+}
+body { margin: 0; color: var(--text); }
+.bar { position: fixed; top: 10px; display: flex; gap: 6px; align-items: center; z-index: 5; }
+#counter { right: 12px; font-size: 1.4rem; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: var(--panel); }
+#tools { left: 10px; }
+button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #8888; background: var(--panel); color: var(--text); cursor: pointer; }
+#ask { background: var(--panel); border-radius: 12px; padding: 12px; box-sizing: border-box; }
+#ask.floating { position: fixed; left: 50%; top: 60px; transform: translateX(-50%); width: min(92vw, 360px);
+                box-shadow: 0 4px 20px #0004; backdrop-filter: blur(6px); z-index: 4; }
+#ask form { display: flex; gap: 6px; }
+#ask input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 8px; border-radius: 8px; border: 2px solid #8888;
+             background: transparent; color: var(--text); }
+#ask input.wrong { border-color: var(--bad); }
+#ask p { margin: 0 0 8px; font-size: .95rem; }
+.shake { animation: shake .35s; }
+.floating.shake { animation-name: shake-floating; }
+@keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+@keyframes shake-floating { 20%,60% { transform: translateX(calc(-50% - 8px)); } 40%,80% { transform: translateX(calc(-50% + 8px)); } }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; z-index: 6;
+         background: var(--found); color: #fff; font-weight: 600; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
+#toast.on { opacity: 1; }
+#win { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
+#win div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
+#win h2 { margin: 0 0 8px; }
+[hidden] { display: none !important; }

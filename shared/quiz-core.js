@@ -1,0 +1,176 @@
+// What every "name it" quiz shares, whatever it shows (a map, flags, ...): typo-tolerant answer
+// matching, saved progress, the question box, the counter, Restart/Back, the ✓ message, picking the
+// next one at random, and the win screen. A game file (map-quiz.js, flag-quiz.js) draws its own
+// view and calls initQuiz(hooks) once its markup is on the page.
+//
+// The page sets `QUIZ` first:
+//   key      localStorage key for progress
+//   answers  { id: ["Shown answer", "other accepted spelling", ...] }, one entry per thing to name
+//   prompt   (id) => question shown in the box
+//   label    (id) => text in the "✓ …" message after a correct answer
+//   winText  (total) => heading on the win screen
+//
+// hooks (all optional):
+//   paint()          redraw found/selected state (read `selected` and isFound(id))
+//   picked(id)       the quiz moved on to id by itself, e.g. to scroll or centre on it
+//   restarted()      progress was cleared
+//   tools            extra toolbar buttons: [{ label, onClick }]
+//   skip             true: the box has Skip (another random one) instead of ✕ (close)
+//   askSlot          element to put the question box in; default: floating over the page
+
+const ANSWERS = QUIZ.answers;
+const IDS = Object.keys(ANSWERS);
+const TOTAL = IDS.length;
+const $ = (id) => document.getElementById(id);
+
+// ---------- answer matching ----------
+const norm = (s) => s.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss")
+  .normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/&/g, " and ").replace(/[.\-'’,]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "");
+
+// Optimal string alignment distance: a swapped pair of letters counts as one mistake.
+function dist(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+// Names of 4 letters or fewer must be exact, 5-8 letters allow one mistake, longer ones two.
+const allowance = (name) => { const n = name.replace(/ /g, "").length; return n <= 4 ? 0 : n <= 8 ? 1 : 2; };
+const NORMED = Object.fromEntries(IDS.map((id) => [id, ANSWERS[id].map(norm)]));
+
+// Returns "exact", "typo" or null. A typo never counts when it's closer to another answer, or
+// just as close to one that would itself accept it ("Ireland" is never Iceland, "Berln" is Berlin).
+function check(input, id) {
+  const a = norm(input);
+  if (!a) return null;
+  let best = Infinity, bestName = "";
+  for (const n of NORMED[id]) { const k = dist(a, n); if (k < best) { best = k; bestName = n; } }
+  if (best === 0) return "exact";
+  if (best > allowance(bestName)) return null;
+  for (const other of IDS) {
+    if (other === id) continue;
+    for (const n of NORMED[other]) {
+      const k = dist(a, n);
+      if (k < best || (k === best && k <= allowance(n))) return null;
+    }
+  }
+  return "typo";
+}
+
+// ---------- progress ----------
+let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || { found: [], start: Date.now() };
+const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
+const isFound = (id) => state.found.includes(id);
+let selected = null;
+let hooks = {};
+
+// A random one that's still open, other than `except` when there's a choice.
+function randomOpen(except) {
+  const open = IDS.filter((id) => !isFound(id));
+  const pool = open.length > 1 ? open.filter((id) => id !== except) : open;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// ---------- the question box ----------
+function select(id) {
+  selected = id;
+  $("prompt").textContent = QUIZ.prompt(id);
+  $("ask").hidden = false;
+  $("answer").value = ""; $("answer").classList.remove("wrong");
+  repaint();
+  $("answer").focus();
+}
+function closeAsk() { selected = null; $("ask").hidden = true; repaint(); }
+function next(id) { select(id); hooks.picked && hooks.picked(id); }
+function repaint() {
+  $("counter").textContent = `${state.found.length} / ${TOTAL}`;
+  hooks.paint && hooks.paint();
+}
+
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text; $("toast").classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 1800);
+}
+
+function win() {
+  const s = Math.round((Date.now() - state.start) / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
+  $("wintitle").textContent = QUIZ.winText(TOTAL);
+  $("wintime").textContent = "Time: " + (h ? `${h} h ` : "") + `${m} min ${sec} s`;
+  $("win").hidden = false;
+}
+function restart() {
+  state = { found: [], start: Date.now() }; save();
+  $("win").hidden = true; closeAsk();
+  hooks.restarted && hooks.restarted();
+  if (hooks.skip) next(randomOpen());
+}
+
+function initQuiz(h = {}) {
+  hooks = h;
+  document.body.insertAdjacentHTML("beforeend", `
+<div class="bar" id="tools">
+  <button id="home" title="Back" aria-label="Back">←</button>
+  <button id="restart">Restart</button>
+</div>
+<div class="bar" id="counter">0 / 0</div>
+<div id="toast"></div>
+<div id="win" hidden><div>
+  <h2 id="wintitle"></h2>
+  <p id="wintime"></p>
+  <button id="again">Play again</button>
+</div></div>`);
+  const ask = document.createElement("div");
+  ask.id = "ask"; ask.hidden = true;
+  if (!h.askSlot) ask.className = "floating";
+  ask.innerHTML = `
+  <p id="prompt"></p>
+  <form id="form" autocomplete="off">
+    <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    <button type="submit">OK</button>
+    ${h.skip ? `<button type="button" id="skip">Skip</button>` : `<button type="button" id="close" aria-label="Close">✕</button>`}
+  </form>`;
+  (h.askSlot || document.body).append(ask);
+  for (const t of h.tools || []) {
+    const b = document.createElement("button");
+    b.textContent = t.label; b.onclick = t.onClick;
+    $("tools").insertBefore(b, $("restart"));
+  }
+
+  const input = $("answer");
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!selected) return;
+    const result = check(input.value, selected);
+    if (!result) {
+      input.classList.add("wrong");
+      ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake");
+      input.select();
+      return;
+    }
+    const label = QUIZ.label(selected);
+    state.found.push(selected); save();
+    toast(result === "exact" ? `✓ ${label}` : `✓ Accepted: ${label}`);
+    if (state.found.length === TOTAL) { closeAsk(); win(); return; }
+    next(randomOpen()); // keep going without clicking
+  });
+  input.addEventListener("input", () => input.classList.remove("wrong"));
+  if (h.skip) $("skip").onclick = () => next(randomOpen(selected));
+  else {
+    $("close").onclick = closeAsk;
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
+  }
+  $("again").onclick = restart;
+  $("restart").onclick = () => { if (confirm("Start over? Your progress is cleared.")) restart(); };
+  $("home").onclick = () => { location.href = "../"; };
+
+  repaint();
+  if (state.found.length === TOTAL) win();
+  else if (h.skip) next(randomOpen());
+}

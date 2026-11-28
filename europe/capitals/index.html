@@ -5,24 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
 <title>Europe: name the capitals</title>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
 </head>
 <body>
+<script src="../names.js"></script>
 <script>
-const COUNTRY = {
-  albania: "Albania", andorra: "Andorra", armenia: "Armenia", austria: "Austria", azerbaijan: "Azerbaijan",
-  belarus: "Belarus", belgium: "Belgium", bosnia: "Bosnia and Herzegovina", bulgaria: "Bulgaria",
-  croatia: "Croatia", cyprus: "Cyprus", czechia: "Czechia", denmark: "Denmark", estonia: "Estonia",
-  finland: "Finland", france: "France", georgia: "Georgia", germany: "Germany", greece: "Greece",
-  hungary: "Hungary", iceland: "Iceland", ireland: "Ireland", italy: "Italy", kosovo: "Kosovo",
-  latvia: "Latvia", liechtenstein: "Liechtenstein", lithuania: "Lithuania", luxembourg: "Luxembourg",
-  malta: "Malta", moldova: "Moldova", monaco: "Monaco", montenegro: "Montenegro",
-  netherlands: "the Netherlands", macedonia: "North Macedonia", norway: "Norway", poland: "Poland",
-  portugal: "Portugal", romania: "Romania", russia: "Russia", sanmarino: "San Marino", serbia: "Serbia",
-  slovakia: "Slovakia", slovenia: "Slovenia", spain: "Spain", sweden: "Sweden",
-  switzerland: "Switzerland", turkey: "Turkey", ukraine: "Ukraine", uk: "the United Kingdom",
-  vatican: "Vatican City",
-};
 // First name is the one shown. All names are accepted, including local spellings.
 const QUIZ = {
   key: "europe-capitals-v1",
@@ -46,12 +34,13 @@ const QUIZ = {
     switzerland: ["Bern", "Berne"], turkey: ["Ankara"], ukraine: ["Kyiv", "Kiev"], uk: ["London"],
     vatican: ["Vatican City", "Vatican"],
   },
-  prompt: (id) => `What is the capital of ${COUNTRY[id]}?`,
-  label: (id) => `${QUIZ.answers[id][0]} (${COUNTRY[id].replace(/^the /, "")})`,
+  prompt: (id) => `What is the capital of ${europeName(id)}?`,
+  label: (id) => `${QUIZ.answers[id][0]} (${EUROPE[id][0]})`,
   winText: (n) => `You named all ${n} capitals!`,
 };
 </script>
 <script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
 <script src="../../shared/map-quiz.js"></script>
 </body>
 </html>
