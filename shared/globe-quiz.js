@@ -69,7 +69,7 @@ function paint() {
   for (const id of IDS) for (const el of shapes[id]) {
     el.classList.toggle("found", isFound(id));
     el.classList.toggle("shown", isShown(id));
-    el.classList.toggle("sel", id === selected);
+    el.classList.toggle("sel", isSel(id));
   }
 }
 
@@ -202,7 +202,7 @@ function pointerEnd(e) {
   svg.classList.remove("dragging");
   if (pointers.size === 0 && downTarget && dragged <= 6 && e.type === "pointerup") {
     const id = downTarget.dataset && downTarget.dataset.id;
-    if (id) tap(id); else closeAsk();
+    if (id) tap(id); else if (!FIND) closeAsk();
   }
   if (pointers.size < 2) pinchDist = 0;
   if (pointers.size === 1) downTarget = null; // a pinch that ends with one finger is not a click

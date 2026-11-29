@@ -23,6 +23,10 @@
 //   tools            extra toolbar buttons: [{ label, onClick }]
 //   skip             true: the box has Skip (another random one) instead of ✕ (close)
 //   askSlot          element to put the question box in; default: floating over the page
+//
+// Find mode (QUIZ.find = true, with QUIZ.flag: (id) => image url): the box shows a flag and Skip,
+// no text input; the player answers by tapping the place itself. A game then never shows which
+// place is asked for: use isSel(id) (always false in find mode) to mark the selected one.
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -84,6 +88,8 @@ const isFound = (id) => state.found.includes(id);
 const isShown = (id) => !!state.shown && !isFound(id);
 const isOver = () => !!state.end;
 let selected = null;
+const FIND = !!QUIZ.find;
+const isSel = (id) => !FIND && id === selected;
 let hooks = {};
 
 // A random one that's still open, other than `except` when there's a choice.
@@ -99,15 +105,27 @@ function select(id) {
   selected = id;
   $("prompt").textContent = QUIZ.prompt(id);
   $("ask").hidden = false;
+  if (FIND) { $("askflag").src = QUIZ.flag(id); repaint(); return; }
   $("answer").value = ""; $("answer").classList.remove("wrong");
   repaint();
   $("answer").focus({ preventScroll: true }); // the box is always in view; never move the page
 }
 function closeAsk() { selected = null; $("ask").hidden = true; repaint(); }
-function next(id) { select(id); hooks.picked && hooks.picked(id); }
+function next(id) { select(id); if (!FIND) hooks.picked && hooks.picked(id); } // find mode: don't give it away
 function tap(id) {
   if (isFound(id) || isShown(id)) toast(QUIZ.label(id));
-  else select(id);
+  else if (!FIND) select(id);
+  else if (!selected || isOver()) return;
+  else if (id === selected) correct("exact");
+  else { toast(`✗ ${QUIZ.label(id)}`, true); shake(); }
+}
+function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
+function correct(result) {
+  const label = QUIZ.label(selected);
+  state.found.push(selected); save();
+  toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
+  if (state.found.length === TOTAL) { end(); return; }
+  next(randomOpen()); // keep going without clicking
 }
 function repaint() {
   $("counter").textContent = `${state.found.length} / ${TOTAL}`;
@@ -115,8 +133,8 @@ function repaint() {
 }
 
 let toastTimer;
-function toast(text) {
-  $("toast").textContent = text; $("toast").classList.add("on");
+function toast(text, bad = false) {
+  $("toast").textContent = text; $("toast").classList.add("on"); $("toast").classList.toggle("bad", bad);
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 1800);
 }
 
@@ -170,6 +188,7 @@ function restart() {
 }
 
 function initQuiz(h = {}) {
+  if (FIND) h = { ...h, skip: true };
   hooks = h;
   document.body.insertAdjacentHTML("beforeend", `
 <div class="bar" id="tools">
@@ -188,7 +207,9 @@ function initQuiz(h = {}) {
   const ask = document.createElement("div");
   ask.id = "ask"; ask.hidden = true;
   if (!h.askSlot) ask.className = "floating";
-  ask.innerHTML = `
+  ask.innerHTML = FIND ? `
+  <p id="prompt"></p>
+  <div class="findrow"><img id="askflag" alt=""><button type="button" id="skip">${t("Skip", "Spring over")}</button></div>` : `
   <p id="prompt"></p>
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
@@ -214,23 +235,19 @@ function initQuiz(h = {}) {
   }
 
   const input = $("answer");
-  $("form").addEventListener("submit", (e) => {
+  if (!FIND) $("form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!selected) return;
     const result = check(input.value, selected);
     if (!result) {
       input.classList.add("wrong");
-      ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake");
+      shake();
       input.select();
       return;
     }
-    const label = QUIZ.label(selected);
-    state.found.push(selected); save();
-    toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
-    if (state.found.length === TOTAL) { end(); return; }
-    next(randomOpen()); // keep going without clicking
+    correct(result);
   });
-  input.addEventListener("input", () => input.classList.remove("wrong"));
+  if (!FIND) input.addEventListener("input", () => input.classList.remove("wrong"));
   if (h.skip) $("skip").onclick = () => next(randomOpen(selected));
   else {
     $("close").onclick = closeAsk;

@@ -53,7 +53,10 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   grouped: World first, then Continents and regions, Countries and Other. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
-  with `countries/`, `capitals/`, `flags/` and `outlines/`.
+  with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.
+- `flag-map/` is the map game in find mode (`QUIZ.find`, see `quiz-core.js`): the box shows a flag
+  and you tap its country. The game must never point at the answer, so it neither centres on it
+  nor marks it; a map game marks the asked place with `isSel(id)`, which is false in find mode.
 - The `outlines/` quizzes are unlisted for now: no overview page links to them, as many outlines
   are still wrong or look bad. Sebastian opens them by address. Link them again only when he says
   they are ready.

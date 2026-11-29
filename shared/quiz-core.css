@@ -32,6 +32,9 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 10px 16px; border-radius: 10px; z-index: 8;
          background: var(--found); color: #fff; font-weight: 600; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
 #toast.on { opacity: 1; }
+#toast.bad { background: var(--bad); }
+#ask .findrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+#askflag { height: 56px; max-width: 70%; border-radius: 3px; outline: 1px solid #8886; }
 #win { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
 #win div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
 #win h2 { margin: 0 0 8px; }
