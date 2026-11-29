@@ -29,7 +29,8 @@ Show something, type its name. The game code is written once in `shared/`; never
 quiz. A fix or feature goes in the shared file so every quiz of that kind (or every quiz) gets it.
 - `shared/quiz-core.js` + `.css`: what all of them share: typo-tolerant answer matching, saved
   progress, the question box, counter, Restart/Back, ✓ message, random next pick, Finish, and the
-  end screen with Share and Show answers.
+  end screen with Share and Show answers. It counts wrong guesses too (saved, shown at the end
+  and in Share).
   Its header says what a page's `QUIZ` must contain.
 - `shared/map-quiz.js` + `.css`: the map game (drawing, zoom/pan, centring on the next place).
 - `shared/flag-quiz.js` + `.css`: the flag game (big flag, overview tiles, Skip). The outline
