@@ -1,16 +1,20 @@
-/* Flag game styles (flag-quiz.js). Shared quiz styles are in quiz-core.css. */
-body { background: var(--page); }
-#stage { position: sticky; top: 0; z-index: 3; background: var(--page); padding: 58px 12px 12px;
+/* Flag game styles (flag-quiz.js). Shared quiz styles are in quiz-core.css.
+   The page never scrolls: it's exactly as tall as the visible screen (--vh, kept up to date by
+   flag-quiz.js), the flag and question stay at the top, and only the tiles scroll. When a phone's
+   keyboard comes up the screen gets shorter, the flag shrinks and the tiles get less room, so
+   nothing is pushed out of sight. */
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--page); height: var(--vh, 100dvh); display: flex; flex-direction: column; }
+#stage { flex: none; background: var(--page); padding: 58px 12px 12px;
          display: flex; flex-direction: column; align-items: center; gap: 12px; border-bottom: 1px solid #8884; }
-#flag { height: min(30vh, 220px); max-width: 92vw; border-radius: 4px; outline: 1px solid #8886; }
+#flag { height: min(calc(var(--vh, 100dvh) * .28), 220px); max-width: 92vw; border-radius: 4px; outline: 1px solid #8886; }
 #ask-slot { width: min(92vw, 420px); }
-#tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px;
-         max-width: 760px; margin: 0 auto; padding: 14px 12px 80px; }
+#tiles { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 760px; align-self: center; box-sizing: border-box;
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); align-content: start; gap: 8px;
+         padding: 14px 12px 80px; }
 .tile { padding: 0; border: 0; background: none; border-radius: 4px; line-height: 0; opacity: .4; cursor: pointer; }
 .tile img { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; outline: 1px solid #8886; }
 .tile.found { opacity: 1; }
 .tile.found img { outline: 3px solid var(--found); }
 .tile.sel { opacity: 1; }
 .tile.sel img { outline: 3px solid var(--sel); }
-/* On a short screen (a phone with its keyboard up) the flag area scrolls away with the tiles. */
-@media (max-height: 500px) { #stage { position: static; } }

@@ -3,7 +3,8 @@
 // from quiz-core.js; this file only draws the flags.
 // A page lives at <region>/<quiz>/index.html and loads: a <script> that sets `QUIZ` (see
 // quiz-core.js) with one extra field, `flag: (id) => image url`, then shared/quiz-core.js and
-// this file; plus quiz-core.css and flag-quiz.css.
+// this file; plus quiz-core.css and flag-quiz.css. Its viewport meta tag carries
+// `interactive-widget=resizes-content`, so Android shrinks the page (not just the view) for the keyboard.
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="stage">
@@ -33,5 +34,16 @@ function paint() {
   $("flag").hidden = !selected;
   if (selected) $("flag").src = QUIZ.flag(selected);
 }
+
+// Fit the page to the part of the screen the keyboard leaves free (see flag-quiz.css). Without
+// this, a phone scrolls the whole page up to show the input, and the flag goes out of sight.
+const vv = window.visualViewport;
+function fitScreen() {
+  document.documentElement.style.setProperty("--vh", `${vv ? vv.height : innerHeight}px`);
+  if (scrollY) scrollTo(0, 0);
+}
+(vv || window).addEventListener("resize", fitScreen);
+if (vv) vv.addEventListener("scroll", fitScreen);
+fitScreen();
 
 initQuiz({ paint, skip: true, askSlot: $("ask-slot") });
