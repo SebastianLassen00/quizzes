@@ -9,6 +9,9 @@ of its rules (issues, worktrees, i18n, tests, emulator) apply. Keep it simple.
 - Plain HTML, CSS and JavaScript. No build step, no npm, no frameworks. A quiz is usually one file.
 - Every page carries `<meta name="robots" content="noindex">`.
 - Should work on a phone. Any language is fine.
+- Phone keyboards: keep any text input near the top of the screen and never react to the keyboard
+  (no resizing, no visualViewport tracking, no scrolling into view). Sebastian wants the page to
+  look exactly the same with the keyboard up, on every device; screen-size-specific fixes are out.
 - `example/` is the starting point for a simple question quiz: copy it.
 
 ## "Name it" quizzes (maps, flags, ...)
