@@ -17,18 +17,26 @@ const worldName = (id) => regionOf(id).name(id);
 // Path to the country's flag from a world/<quiz>/ page.
 const worldFlag = (id) => `../../${regionOf(id).dir}/flag-svg/${id}.svg`;
 
-// The world map quizzes come in two projections: Equal Earth (map.js, true sizes) or Mercator
-// (map-mercator.js, the familiar wall-map look). The choice is remembered for both quizzes.
-// A page calls loadWorldMap() where it would load map.js, and puts WORLD_PROJECTION_TOOL in
-// QUIZ.tools for the button that switches. Progress is kept either way.
-const WORLD_MERCATOR = localStorage.getItem("world-projection") === "mercator";
-function loadWorldMap() {
-  document.write(`<script src="../map${WORLD_MERCATOR ? "-mercator" : ""}.js"><\/script>`);
+// The world map quizzes come in three views: an Equal Earth map (true sizes), a Mercator map (the
+// familiar wall-map look) and a globe (shared/globe-quiz.js). The choice is remembered for both
+// quizzes and progress is kept either way. A page calls loadWorldGame() where it would load its
+// map data, quiz-core.js and game file, and puts WORLD_VIEW_TOOL in QUIZ.tools: the button that
+// switches to the next view.
+const CORE = "../../shared/quiz-core.js";
+const WORLD_VIEWS = [
+  { id: "equal-earth", label: "Equal Earth map", scripts: ["../map.js", CORE, "../../shared/map-quiz.js"] },
+  { id: "mercator", label: "Mercator map", scripts: ["../map-mercator.js", CORE, "../../shared/map-quiz.js"] },
+  { id: "globe", label: "Globe", css: "../../shared/globe-quiz.css",
+    scripts: ["../globe.js", "../../shared/vendor/d3-array.min.js", "../../shared/vendor/d3-geo.min.js",
+              CORE, "../../shared/globe-quiz.js"] },
+];
+const WORLD_VIEW = WORLD_VIEWS.find((v) => v.id === localStorage.getItem("world-projection")) || WORLD_VIEWS[0];
+function loadWorldGame() {
+  if (WORLD_VIEW.css) document.write(`<link rel="stylesheet" href="${WORLD_VIEW.css}">`);
+  for (const src of WORLD_VIEW.scripts) document.write(`<script src="${src}"><\/script>`);
 }
-const WORLD_PROJECTION_TOOL = {
-  label: WORLD_MERCATOR ? "Equal Earth map" : "Mercator map",
-  onClick: () => {
-    localStorage.setItem("world-projection", WORLD_MERCATOR ? "equal-earth" : "mercator");
-    location.reload();
-  },
+const NEXT_VIEW = WORLD_VIEWS[(WORLD_VIEWS.indexOf(WORLD_VIEW) + 1) % WORLD_VIEWS.length];
+const WORLD_VIEW_TOOL = {
+  label: NEXT_VIEW.label,
+  onClick: () => { localStorage.setItem("world-projection", NEXT_VIEW.id); location.reload(); },
 };
