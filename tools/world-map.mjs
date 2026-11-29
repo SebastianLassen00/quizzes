@@ -7,11 +7,13 @@
 // Which source shape is which country, and which get a dot, is read from the region tools
 // (tools/<region>-map.mjs: their SRC and DOTS), so a country is only ever named there.
 import { createRequire } from 'module';
+import { crimeaToUkraine } from './crimea.mjs';
 import { readFileSync, writeFileSync } from 'fs';
 const require = createRequire(process.argv[2] + '/');
 const topo = require('world-atlas/countries-50m.json');
-const { merge } = require('topojson-client');
+const { feature, merge } = require('topojson-client');
 const d3 = require('d3-geo');
+crimeaToUkraine(topo, d3, feature); // Crimea is Ukraine's, see tools/crimea.mjs
 
 const REGIONS = ['europe', 'asia', 'africa', 'north-america', 'south-america', 'oceania'];
 const SRC = {}, DOTS = new Set();

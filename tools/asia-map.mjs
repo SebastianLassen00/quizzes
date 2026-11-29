@@ -4,11 +4,13 @@
 //   node tools/asia-map.mjs <tmp>/node_modules asia/map.js
 // Copied from tools/europe-map.mjs; see there for how to make another region.
 import { createRequire } from 'module';
+import { crimeaToUkraine } from './crimea.mjs';
 import { writeFileSync } from 'fs';
 const require = createRequire(process.argv[2] + '/');
 const topo = require('world-atlas/countries-50m.json');
 const { feature, merge } = require('topojson-client');
 const d3 = require('d3-geo');
+crimeaToUkraine(topo, d3, feature); // Crimea is Ukraine's, see tools/crimea.mjs
 
 // source name -> quiz id
 const SRC = {

@@ -5,11 +5,13 @@
 // For another region, copy this file: change SRC (source name -> quiz id), DOTS, the frame and
 // the projection's rotate([-lon, -lat]) centre.
 import { createRequire } from 'module';
+import { crimeaToUkraine } from './crimea.mjs';
 import { writeFileSync } from 'fs';
 const require = createRequire(process.argv[2] + '/');
 const topo = require('world-atlas/countries-50m.json');
 const { feature, merge } = require('topojson-client');
 const d3 = require('d3-geo');
+crimeaToUkraine(topo, d3, feature); // Crimea is Ukraine's, see tools/crimea.mjs
 
 // source name -> quiz id
 const SRC = {
