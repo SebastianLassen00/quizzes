@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-da="Afrika: genkend lande ud fra deres omrids">Africa: recognize countries from their outline</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script src="../outlines.js"></script>
+<script src="../../shared/outline.js"></script>
+<script>
+// The flag game with each country's outline as the picture (see shared/outline.js).
+const QUIZ = {
+  key: "africa-outlines-v1",
+  answers: AFRICA,
+  flag: (id) => outlineImage(AFRICA_OUTLINES[id]),
+  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?"),
+  label: (id) => AFRICA[id][0],
+  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>
