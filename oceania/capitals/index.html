@@ -10,18 +10,11 @@
 </head>
 <body>
 <script src="../names.js"></script>
+<script src="../capitals.js"></script>
 <script>
-// First name is the one shown. All names are accepted. Nauru has no official capital; Yaren is
-// where the government sits. Palau's capital Ngerulmud is in Melekeok state, which counts too.
 const QUIZ = {
   key: "oceania-capitals-v1",
-  answers: {
-    australia: ["Canberra"], fiji: ["Suva"], kiribati: ["Tarawa", "South Tarawa"],
-    marshall: ["Majuro"], micronesia: ["Palikir"], nauru: ["Yaren", "Yaren District"],
-    newzealand: ["Wellington"], palau: ["Ngerulmud", "Melekeok"], png: ["Port Moresby"],
-    samoa: ["Apia"], solomon: ["Honiara"], tonga: ["Nukuʻalofa", "Nukualofa", "Nuku'alofa"],
-    tuvalu: ["Funafuti"], vanuatu: ["Port Vila", "Port-Vila"],
-  },
+  answers: OCEANIA_CAPITALS,
   prompt: (id) => `What is the capital of ${oceaniaName(id)}?`,
   label: (id) => `${QUIZ.answers[id][0]} (${OCEANIA[id][0]})`,
   winText: (n) => `You named all ${n} capitals!`,

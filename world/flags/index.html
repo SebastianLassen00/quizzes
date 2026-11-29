@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>World: name the flags</title>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<!-- Every region's names and capitals; world.js merges them. -->
+<script src="../../europe/names.js"></script>
+<script src="../../europe/capitals.js"></script>
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../../north-america/names.js"></script>
+<script src="../../north-america/capitals.js"></script>
+<script src="../../south-america/names.js"></script>
+<script src="../../south-america/capitals.js"></script>
+<script src="../../oceania/names.js"></script>
+<script src="../../oceania/capitals.js"></script>
+<script src="../world.js"></script>
+<script>
+// Flags: flag-icons by Lipis (MIT), see each region's flag-svg/LICENSE.
+const QUIZ = {
+  key: "world-flags-v1",
+  answers: WORLD,
+  flag: worldFlag,
+  prompt: () => "Which country's flag is this?",
+  label: (id) => WORLD[id][0],
+  winText: (n) => `You named all ${n} flags!`,
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>

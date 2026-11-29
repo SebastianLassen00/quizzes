@@ -10,17 +10,11 @@
 </head>
 <body>
 <script src="../names.js"></script>
+<script src="../capitals.js"></script>
 <script>
-// First name is the one shown. All names are accepted. Bolivia: Sucre is the constitutional
-// capital, La Paz the seat of government; either counts.
 const QUIZ = {
   key: "south-america-capitals-v1",
-  answers: {
-    argentina: ["Buenos Aires"], bolivia: ["Sucre", "La Paz"], brazil: ["Brasília", "Brasilia"],
-    chile: ["Santiago", "Santiago de Chile"], colombia: ["Bogotá", "Bogota"], ecuador: ["Quito"],
-    guyana: ["Georgetown"], paraguay: ["Asunción", "Asuncion"], peru: ["Lima"],
-    suriname: ["Paramaribo"], uruguay: ["Montevideo"], venezuela: ["Caracas"],
-  },
+  answers: SOUTH_AMERICA_CAPITALS,
   prompt: (id) => `What is the capital of ${SOUTH_AMERICA[id][0]}?`,
   label: (id) => `${QUIZ.answers[id][0]} (${SOUTH_AMERICA[id][0]})`,
   winText: (n) => `You named all ${n} capitals!`,
