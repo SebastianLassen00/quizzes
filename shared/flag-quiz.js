@@ -3,8 +3,7 @@
 // from quiz-core.js; this file only draws the flags.
 // A page lives at <region>/<quiz>/index.html and loads: a <script> that sets `QUIZ` (see
 // quiz-core.js) with one extra field, `flag: (id) => image url`, then shared/quiz-core.js and
-// this file; plus quiz-core.css and flag-quiz.css. Its viewport meta tag carries
-// `interactive-widget=resizes-content`, so Android shrinks the page (not just the view) for the keyboard.
+// this file; plus quiz-core.css and flag-quiz.css.
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="stage">
@@ -35,16 +34,12 @@ function paint() {
   if (selected) $("flag").src = QUIZ.flag(selected);
 }
 
-// Fit the page to the part of the screen the keyboard leaves free (see flag-quiz.css). Without
-// this, a phone moves the whole page up to show the input, and the flag goes out of sight.
-// Android (with the viewport meta tag) shrinks the page, which --vh follows. iPhone Safari keeps
-// the page and slides the visible part down over it instead (visualViewport.offsetTop), so the
-// page is moved down by the same amount (--vtop) to stay lined up with what's visible.
+// Safety net: if a phone still slides the visible part down over the page for the keyboard
+// (visualViewport.offsetTop), move the page down by the same amount (--vtop) so the flag and the
+// answer box stay where they were. The layout above normally keeps this at 0.
 const vv = window.visualViewport;
 function fitScreen() {
-  const root = document.documentElement.style;
-  root.setProperty("--vh", `${vv ? vv.height : innerHeight}px`);
-  root.setProperty("--vtop", `${vv ? Math.max(0, vv.offsetTop) : 0}px`);
+  document.documentElement.style.setProperty("--vtop", `${vv ? Math.max(0, vv.offsetTop) : 0}px`);
   if (scrollY) scrollTo(0, 0);
 }
 (vv || window).addEventListener("resize", fitScreen);

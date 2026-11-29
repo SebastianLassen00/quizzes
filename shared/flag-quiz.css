@@ -1,15 +1,15 @@
 /* Flag game styles (flag-quiz.js). Shared quiz styles are in quiz-core.css.
-   The page never scrolls: it's pinned to exactly the visible part of the screen (--vh and --vtop,
-   kept up to date by flag-quiz.js), the flag and question stay at the top, and only the tiles scroll. When a phone's
-   keyboard comes up the screen gets shorter, the flag shrinks and the tiles get less room, so
-   nothing is pushed out of sight. */
+   The page never scrolls and never changes size: the flag and question stay at the top, only the
+   tiles scroll, and a phone keyboard simply covers the lower tiles. The flag is kept small enough
+   that the answer box sits above where an iPhone keyboard and Safari address bar end up (measured
+   on a 393x852 iPhone: the address bar lands about 420 pt down), so Safari never slides the page. */
 html, body { height: 100%; overflow: hidden; }
 html { background: var(--page); }
 body { background: var(--page); display: flex; flex-direction: column;
-       position: fixed; left: 0; right: 0; top: 0; height: var(--vh, 100dvh); transform: translateY(var(--vtop, 0px)); }
-#stage { flex: none; background: var(--page); padding: 58px 12px 12px;
+       position: fixed; inset: 0; transform: translateY(var(--vtop, 0px)); }
+#stage { flex: none; background: var(--page); padding: 54px 12px 12px;
          display: flex; flex-direction: column; align-items: center; gap: 12px; border-bottom: 1px solid #8884; }
-#flag { height: min(calc(var(--vh, 100dvh) * .28), 220px); max-width: 92vw; border-radius: 4px; outline: 1px solid #8886; }
+#flag { height: min(22svh, 170px); max-width: 92vw; border-radius: 4px; outline: 1px solid #8886; }
 #ask-slot { width: min(92vw, 420px); }
 #tiles { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 760px; align-self: center; box-sizing: border-box;
          display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); align-content: start; gap: 8px;
