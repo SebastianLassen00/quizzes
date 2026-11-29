@@ -84,7 +84,8 @@ function check(input, id) {
 
 // ---------- progress ----------
 // state: { found: [ids], start, end? (when the game ended: all found or Finish), shown? (the
-// missed answers are filled in) }
+// missed answers are filled in), wrong? (wrong guesses: a typed answer or tapped place that was
+// wrong; empty input and Skip don't count) }
 let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || { found: [], start: Date.now() };
 const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
 const isFound = (id) => state.found.includes(id);
@@ -121,8 +122,10 @@ function tap(id) {
   else if (!FIND) select(id);
   else if (!selected || isOver()) return;
   else if (id === selected) correct("exact");
-  else { toast(`✗ ${QUIZ.label(id)}`, true); shake(); }
+  else { toast(`✗ ${QUIZ.label(id)}`, true); miss(); }
 }
+// A wrong guess: counted (saved with the progress, shown on the end screen and in Share) and shaken.
+function miss() { state.wrong = (state.wrong || 0) + 1; save(); shake(); }
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
 function correct(result, id = selected) {
   const label = QUIZ.label(id);
@@ -154,6 +157,10 @@ function toast(text, bad = false) {
 }
 
 // ---------- the end: all found, or Finish ----------
+function mistakes() {
+  const k = state.wrong || 0;
+  return k === 1 ? t("1 mistake", "1 fejl") : t(`${k} mistakes`, `${k} fejl`);
+}
 function duration() {
   const s = Math.round(((state.end || Date.now()) - state.start) / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
@@ -166,20 +173,20 @@ function end() {
 function showEnd() {
   const n = state.found.length, all = n === TOTAL;
   $("wintitle").textContent = all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`);
-  $("wintime").textContent = t("Time: ", "Tid: ") + duration();
+  $("wintime").textContent = t("Time: ", "Tid: ") + duration() + " · " + mistakes();
   $("reveal").textContent = all || state.shown ? t("Close", "Luk") : t("Show answers", "Vis svarene");
   $("win").hidden = false;
 }
 function setEndButton() { $("finish").textContent = isOver() ? t("Results", "Resultat") : t("Finish", "Afslut"); }
 
-// A short result to paste into a chat, Wordle style: the quiz, score, time, a bar of ten squares
+// A short result to paste into a chat, Wordle style: the quiz, score, wrong guesses, time, a bar of ten squares
 // (all green only when everything was found) and the link.
 function shareText() {
   const n = state.found.length, all = n === TOTAL;
   const greens = all ? 10 : Math.min(9, Math.round((n / TOTAL) * 10));
   return [
     document.title,
-    `${all ? "🏆" : "✅"} ${n}/${TOTAL} · ⏱ ${duration()}`,
+    `${all ? "🏆" : "✅"} ${n}/${TOTAL} · ❌ ${state.wrong || 0} · ⏱ ${duration()}`,
     "🟩".repeat(greens) + "⬜".repeat(10 - greens),
     location.origin + location.pathname,
   ].join("\n");
@@ -253,8 +260,9 @@ function initQuiz(h = {}) {
   const input = $("answer");
   if (!FIND) $("form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!input.value.trim()) return;
     if (LIST) {
-      if (isOver() || !input.value.trim()) return;
+      if (isOver()) return;
       const m = matchAny(input.value);
       if (m && isFound(m[0])) { toast(t(`Already found: ${QUIZ.label(m[0])}`, `Allerede fundet: ${QUIZ.label(m[0])}`)); input.value = ""; return; }
       if (m) { correct(m[1], m[0]); return; }
@@ -263,7 +271,7 @@ function initQuiz(h = {}) {
     const result = !LIST && check(input.value, selected);
     if (!result) {
       input.classList.add("wrong");
-      shake();
+      miss();
       input.select();
       return;
     }
