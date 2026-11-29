@@ -27,6 +27,9 @@
 // Find mode (QUIZ.find = true, with QUIZ.flag: (id) => image url): the box shows a flag and Skip,
 // no text input; the player answers by tapping the place itself. A game then never shows which
 // place is asked for: use isSel(id) (always false in find mode) to mark the selected one.
+//
+// List mode (QUIZ.list = true): nothing is asked for in turn. The box stays open with the prompt
+// and the input, and any open answer typed counts (one already found just says so).
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -89,6 +92,7 @@ const isShown = (id) => !!state.shown && !isFound(id);
 const isOver = () => !!state.end;
 let selected = null;
 const FIND = !!QUIZ.find;
+const LIST = !!QUIZ.list;
 const isSel = (id) => !FIND && id === selected;
 let hooks = {};
 
@@ -110,7 +114,7 @@ function select(id) {
   repaint();
   $("answer").focus({ preventScroll: true }); // the box is always in view; never move the page
 }
-function closeAsk() { selected = null; $("ask").hidden = true; repaint(); }
+function closeAsk() { selected = null; if (!LIST) $("ask").hidden = true; repaint(); }
 function next(id) { select(id); if (!FIND) hooks.picked && hooks.picked(id); } // find mode: don't give it away
 function tap(id) {
   if (isFound(id) || isShown(id)) toast(QUIZ.label(id));
@@ -120,12 +124,23 @@ function tap(id) {
   else { toast(`✗ ${QUIZ.label(id)}`, true); shake(); }
 }
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
-function correct(result) {
-  const label = QUIZ.label(selected);
-  state.found.push(selected); save();
+function correct(result, id = selected) {
+  const label = QUIZ.label(id);
+  state.found.push(id); save();
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
   if (state.found.length === TOTAL) { end(); return; }
+  if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); repaint(); return; }
   next(randomOpen()); // keep going without clicking
+}
+// List mode: which answer the input names, the open ones first, an exact match before a typo.
+function matchAny(input) {
+  let typo = null;
+  for (const id of [...IDS.filter((i) => !isFound(i)), ...state.found]) {
+    const r = check(input, id);
+    if (r === "exact") return [id, r];
+    if (r && !typo) typo = [id, r];
+  }
+  return typo;
 }
 function repaint() {
   $("counter").textContent = `${state.found.length} / ${TOTAL}`;
@@ -182,6 +197,7 @@ async function share() {
 
 function restart() {
   state = { found: [], start: Date.now() }; save();
+  if (LIST) $("answer").value = "";
   $("win").hidden = true; closeAsk(); setEndButton();
   hooks.restarted && hooks.restarted();
   if (hooks.skip) next(randomOpen());
@@ -205,7 +221,7 @@ function initQuiz(h = {}) {
 </div></div>
 <div class="bar" id="endtools"><button id="finish"></button></div>`);
   const ask = document.createElement("div");
-  ask.id = "ask"; ask.hidden = true;
+  ask.id = "ask"; ask.hidden = !LIST;
   if (!h.askSlot) ask.className = "floating";
   ask.innerHTML = FIND ? `
   <p id="prompt"></p>
@@ -214,7 +230,7 @@ function initQuiz(h = {}) {
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <button type="submit">OK</button>
-    ${h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk")}">✕</button>`}
+    ${LIST ? "" : h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk")}">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
   $("status").prepend(langButton());
@@ -237,8 +253,14 @@ function initQuiz(h = {}) {
   const input = $("answer");
   if (!FIND) $("form").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!selected) return;
-    const result = check(input.value, selected);
+    if (LIST) {
+      if (isOver() || !input.value.trim()) return;
+      const m = matchAny(input.value);
+      if (m && isFound(m[0])) { toast(t(`Already found: ${QUIZ.label(m[0])}`, `Allerede fundet: ${QUIZ.label(m[0])}`)); input.value = ""; return; }
+      if (m) { correct(m[1], m[0]); return; }
+    }
+    else if (!selected) return;
+    const result = !LIST && check(input.value, selected);
     if (!result) {
       input.classList.add("wrong");
       shake();
@@ -248,7 +270,8 @@ function initQuiz(h = {}) {
     correct(result);
   });
   if (!FIND) input.addEventListener("input", () => input.classList.remove("wrong"));
-  if (h.skip) $("skip").onclick = () => next(randomOpen(selected));
+  if (LIST) $("prompt").textContent = QUIZ.prompt();
+  else if (h.skip) $("skip").onclick = () => next(randomOpen(selected));
   else {
     $("close").onclick = closeAsk;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
