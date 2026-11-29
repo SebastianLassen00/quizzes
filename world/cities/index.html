@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-da="Verden: de 10 største byer">World: the 10 largest cities</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/list-quiz.css">
+</head>
+<body>
+<script src="../cities.js"></script>
+<script>
+const QUIZ = {
+  key: "world-cities-v1",
+  answers: WORLD_CITIES,
+  list: true,
+  value: (id) => WORLD_CITY_POP[id],
+  detail: (id) => WORLD_CITY_DETAIL[id],
+  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025."),
+  prompt: () => t("Name the 10 largest cities of the world, in any order.", "Nævn de 10 største byer i verden, i vilkårlig rækkefølge."),
+  label: (id) => WORLD_CITIES[id][0],
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/list-quiz.js"></script>
+</body>
+</html>

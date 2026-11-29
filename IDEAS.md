@@ -18,7 +18,7 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 - Japan quizzes: the 47 prefectures and their capitals.
 - Flag on a map: every continent, the Greater Middle East and the world show a flag, and you tap
   its country on the map (or globe) instead of typing.
-- Largest cities: Denmark, the USA, Japan and Europe have a top ten list; type any city, and a correct
+- Largest cities: every region and country has a top ten list; type any city, and a correct
   one fills in its place with its population.
 - Wrong guesses are counted in every quiz (saved with the progress), shown on the end screen
   and in the Share text.
