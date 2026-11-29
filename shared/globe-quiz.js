@@ -139,11 +139,16 @@ function zoomAt(x, y, f) {
   moved();
 }
 
-// Turn the globe so a country faces you, keeping the player's zoom.
+// Turn the globe so a country faces you, keeping the player's zoom. It lands at focusY below the
+// question box (higher up on a touch device): the globe faces a point that much south of it.
 let glide = 0;
 function centerOn(id) {
-  const target = GLOBE.countries[id].dot || d3.geoCentroid(geo[id].coarse);
-  const along = d3.geoInterpolate([-rot[0], -rot[1]], target);
+  const [lon, lat] = GLOBE.countries[id].dot || d3.geoCentroid(geo[id].coarse);
+  const r = svg.getBoundingClientRect();
+  const top = $("ask").hidden ? r.top : $("ask").getBoundingClientRect().bottom;
+  const above = h / 2 - (focusY(top, r.bottom) - r.top); // pixels above the globe's centre
+  const tilt = Math.asin(Math.max(-1, Math.min(1, above / (baseR * zoom)))) * 180 / Math.PI;
+  const along = d3.geoInterpolate([-rot[0], -rot[1]], [lon, clampLat(lat - tilt)]);
   const t0 = performance.now(), ms = 600;
   cancelAnimationFrame(glide);
   const step = (now) => {

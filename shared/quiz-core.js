@@ -25,6 +25,13 @@ const IDS = Object.keys(ANSWERS);
 const TOTAL = IDS.length;
 const $ = (id) => document.getElementById(id);
 
+// Where (screen y) a game should put the place it moves on to, given the free space from `top`
+// (below the question box) to `bottom`. On a touch device the on-screen keyboard can cover the
+// lower half of the screen, so the place goes halfway between the box and the screen's middle.
+// This is fixed per device: nothing watches the keyboard, and the page looks the same with it up.
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+const focusY = (top, bottom) => (TOUCH ? (top + bottom / 2) / 2 : (top + bottom) / 2);
+
 // ---------- answer matching ----------
 const norm = (s) => s.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss")
   .normalize("NFD").replace(/[̀-ͯ]/g, "")

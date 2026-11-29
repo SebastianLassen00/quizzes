@@ -12,6 +12,10 @@ of its rules (issues, worktrees, i18n, tests, emulator) apply. Keep it simple.
 - Phone keyboards: keep any text input near the top of the screen and never react to the keyboard
   (no resizing, no visualViewport tracking, no scrolling into view). Sebastian wants the page to
   look exactly the same with the keyboard up, on every device; screen-size-specific fixes are out.
+  One exception Sebastian asked for: on a touch device (`pointer: coarse`) the map and globe games
+  move the next place higher up, halfway between the question box and the screen's middle, so
+  a keyboard can't cover it (`focusY` in `shared/quiz-core.js`). It is fixed per device and
+  never watches the keyboard.
 - `example/` is the starting point for a simple question quiz: copy it.
 
 ## "Name it" quizzes (maps, flags, ...)

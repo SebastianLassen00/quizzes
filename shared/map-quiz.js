@@ -71,8 +71,8 @@ function panBy(dxPx, dyPx) {
   vb.x -= dxPx * k; vb.y -= dyPx * k;
   applyView();
 }
-// Glide the view so a country sits in the middle of the free space below the question box,
-// keeping the player's zoom. Big countries that run off the map (Russia) aim at the part on it.
+// Glide the view so a country sits in the free space below the question box (at focusY: the
+// middle, or higher up on a touch device), keeping the player's zoom. Big countries that run off the map (Russia) aim at the part on it.
 let glide = 0;
 function centerOn(id) {
   const b = shapes[id][0].getBBox();
@@ -82,7 +82,7 @@ function centerOn(id) {
   const cy = y0 < y1 ? (y0 + y1) / 2 : b.y + b.height / 2;
   const r = svg.getBoundingClientRect();
   const top = $("ask").hidden ? r.top : $("ask").getBoundingClientRect().bottom;
-  const [px, py] = toSvg(r.left + r.width / 2, (top + r.bottom) / 2);
+  const [px, py] = toSvg(r.left + r.width / 2, focusY(top, r.bottom));
   const from = { x: vb.x, y: vb.y }, to = { x: vb.x + cx - px, y: vb.y + cy - py };
   const t0 = performance.now(), ms = 350;
   cancelAnimationFrame(glide);
