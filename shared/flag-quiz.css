@@ -1,10 +1,12 @@
 /* Flag game styles (flag-quiz.js). Shared quiz styles are in quiz-core.css.
-   The page never scrolls: it's exactly as tall as the visible screen (--vh, kept up to date by
-   flag-quiz.js), the flag and question stay at the top, and only the tiles scroll. When a phone's
+   The page never scrolls: it's pinned to exactly the visible part of the screen (--vh and --vtop,
+   kept up to date by flag-quiz.js), the flag and question stay at the top, and only the tiles scroll. When a phone's
    keyboard comes up the screen gets shorter, the flag shrinks and the tiles get less room, so
    nothing is pushed out of sight. */
 html, body { height: 100%; overflow: hidden; }
-body { background: var(--page); height: var(--vh, 100dvh); display: flex; flex-direction: column; }
+html { background: var(--page); }
+body { background: var(--page); display: flex; flex-direction: column;
+       position: fixed; left: 0; right: 0; top: 0; height: var(--vh, 100dvh); transform: translateY(var(--vtop, 0px)); }
 #stage { flex: none; background: var(--page); padding: 58px 12px 12px;
          display: flex; flex-direction: column; align-items: center; gap: 12px; border-bottom: 1px solid #8884; }
 #flag { height: min(calc(var(--vh, 100dvh) * .28), 220px); max-width: 92vw; border-radius: 4px; outline: 1px solid #8886; }

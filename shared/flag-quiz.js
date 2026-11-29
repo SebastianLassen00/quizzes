@@ -36,10 +36,15 @@ function paint() {
 }
 
 // Fit the page to the part of the screen the keyboard leaves free (see flag-quiz.css). Without
-// this, a phone scrolls the whole page up to show the input, and the flag goes out of sight.
+// this, a phone moves the whole page up to show the input, and the flag goes out of sight.
+// Android (with the viewport meta tag) shrinks the page, which --vh follows. iPhone Safari keeps
+// the page and slides the visible part down over it instead (visualViewport.offsetTop), so the
+// page is moved down by the same amount (--vtop) to stay lined up with what's visible.
 const vv = window.visualViewport;
 function fitScreen() {
-  document.documentElement.style.setProperty("--vh", `${vv ? vv.height : innerHeight}px`);
+  const root = document.documentElement.style;
+  root.setProperty("--vh", `${vv ? vv.height : innerHeight}px`);
+  root.setProperty("--vtop", `${vv ? Math.max(0, vv.offsetTop) : 0}px`);
   if (scrollY) scrollTo(0, 0);
 }
 (vv || window).addEventListener("resize", fitScreen);
