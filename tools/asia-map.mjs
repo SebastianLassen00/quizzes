@@ -26,7 +26,7 @@ const SRC = {
   'Thailand':'thailand','Timor-Leste':'timorleste','Turkey':'turkey','Turkmenistan':'turkmenistan',
   'United Arab Emirates':'uae','Uzbekistan':'uzbekistan','Vietnam':'vietnam','Yemen':'yemen',
 };
-const DOTS = ['bahrain','singapore','maldives','brunei','palestine','lebanon','qatar'];
+const DOTS = ['bahrain','singapore','maldives','brunei','palestine','lebanon'];
 // Far-off islands are left out so each country's shape stays on the map (none in Asia).
 const WEST_LIMIT = -180;
 
