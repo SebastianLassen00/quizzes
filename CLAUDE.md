@@ -29,7 +29,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region.
-- Today: `europe/`, `south-america/`, `asia/` and `africa/`, each with `countries/`, `capitals/` and `flags/`.
+- Today: `europe/`, `north-america/`, `south-america/`, `asia/` and `africa/`, each with
+  `countries/`, `capitals/` and `flags/`.
 
 ## Publishing
 GitHub Pages serves the `main` branch of SebastianLassen00/quizzes at
