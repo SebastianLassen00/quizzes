@@ -21,4 +21,15 @@ const AFRICA = {
   zambia: ["Zambia"], zimbabwe: ["Zimbabwe"],
 };
 // The country's name inside a sentence: "the Gambia", "the Central African Republic".
-const africaName = (id) => (["gambia", "car", "congo"].includes(id) ? "the " : "") + AFRICA[id][0];
+const africaName = (id) => (LANG === "en" && ["gambia", "car", "congo"].includes(id) ? "the " : "") + AFRICA[id][0];
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(AFRICA, {
+  algeria: "Algeriet", capeverde: "Kap Verde", cameroon: "Cameroun",
+  car: ["Den Centralafrikanske Republik", "Centralafrikanske Republik"], chad: "Tchad",
+  comoros: "Comorerne", congo: "Republikken Congo",
+  drc: ["DR Congo", "Den Demokratiske Republik Congo", "Demokratiske Republik Congo"],
+  ivorycoast: "Elfenbenskysten", egypt: "Egypten", eqguinea: "Ækvatorialguinea", ethiopia: "Etiopien",
+  libya: "Libyen", mauritania: "Mauretanien", morocco: "Marokko", saotome: "São Tomé og Príncipe",
+  seychelles: "Seychellerne", southafrica: "Sydafrika", southsudan: "Sydsudan", tunisia: "Tunesien",
+  westernsahara: "Vestsahara",
+});

@@ -24,3 +24,7 @@ const AFRICA_CAPITALS = {
   westernsahara: ["Laayoune", "El Aaiún", "El Aaiun", "Tifariti", "Bir Lehlou"],
   zambia: ["Lusaka"], zimbabwe: ["Harare"],
 };
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(AFRICA_CAPITALS, {
+  algeria: "Algier", egypt: "Kairo", ethiopia: "Addis Abeba", southafrica: ["Pretoria", "Kapstaden"],
+});

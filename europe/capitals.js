@@ -20,3 +20,9 @@ const EUROPE_CAPITALS = {
   switzerland: ["Bern", "Berne"], turkey: ["Ankara"], ukraine: ["Kyiv", "Kiev"], uk: ["London"],
   vatican: ["Vatican City", "Vatican"],
 };
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(EUROPE_CAPITALS, {
+  armenia: "Jerevan", belgium: "Bruxelles", czechia: "Prag", denmark: "København", greece: "Athen",
+  italy: "Rom", portugal: "Lissabon", poland: "Warszawa", romania: "Bukarest", russia: "Moskva",
+  serbia: "Beograd", vatican: ["Vatikanstaten", "Vatikanet"],
+});

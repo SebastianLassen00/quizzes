@@ -21,3 +21,8 @@ const ASIA_CAPITALS = {
   turkey: ["Ankara"], turkmenistan: ["Ashgabat", "Ashkhabad"], uae: ["Abu Dhabi"],
   uzbekistan: ["Tashkent", "Toshkent"], vietnam: ["Hanoi", "Ha Noi"], yemen: ["Sanaa", "Sana'a"],
 };
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(ASIA_CAPITALS, {
+  armenia: "Jerevan", iran: "Teheran", iraq: "Bagdad", kuwait: "Kuwait City", mongolia: "Ulan Bator",
+  russia: "Moskva", syria: "Damaskus", turkmenistan: "Asjkhabad", uzbekistan: "Tasjkent",
+});

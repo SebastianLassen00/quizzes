@@ -16,4 +16,11 @@ const NORTH_AMERICA = {
 };
 // The country's name inside a sentence: "the Bahamas", "the United States".
 const northAmericaName = (id) =>
-  (["bahamas", "dominicanrep", "usa"].includes(id) ? "the " : "") + NORTH_AMERICA[id][0];
+  (LANG === "en" && ["bahamas", "dominicanrep", "usa"].includes(id) ? "the " : "") + NORTH_AMERICA[id][0];
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(NORTH_AMERICA, {
+  antigua: "Antigua og Barbuda", dominicanrep: ["Den Dominikanske Republik", "Dominikanske Republik"],
+  stkitts: ["Saint Kitts og Nevis", "St. Kitts og Nevis"],
+  stvincent: ["Saint Vincent og Grenadinerne", "St. Vincent og Grenadinerne"],
+  trinidad: "Trinidad og Tobago", usa: ["USA", "De Forenede Stater", "Forenede Stater"],
+});

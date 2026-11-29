@@ -19,4 +19,14 @@ const ASIA = {
   uzbekistan: ["Uzbekistan"], vietnam: ["Vietnam", "Viet Nam"], yemen: ["Yemen"],
 };
 // The country's name inside a sentence: "the Philippines", "the United Arab Emirates".
-const asiaName = (id) => (["philippines", "maldives", "uae"].includes(id) ? "the " : "") + ASIA[id][0];
+const asiaName = (id) => (LANG === "en" && ["philippines", "maldives", "uae"].includes(id) ? "the " : "") + ASIA[id][0];
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(ASIA, {
+  armenia: "Armenien", azerbaijan: ["Aserbajdsjan", "Azerbajdsjan"], cambodia: "Cambodja", china: "Kina",
+  cyprus: "Cypern", georgia: "Georgien", india: "Indien", indonesia: "Indonesien", iraq: "Irak",
+  kazakhstan: "Kasakhstan", kyrgyzstan: "Kirgisistan", lebanon: "Libanon", maldives: "Maldiverne",
+  mongolia: "Mongoliet", northkorea: "Nordkorea", palestine: "Palæstina", philippines: "Filippinerne",
+  russia: "Rusland", saudiarabia: "Saudi-Arabien", southkorea: "Sydkorea", syria: "Syrien",
+  tajikistan: "Tadsjikistan", timorleste: "Østtimor", turkey: "Tyrkiet",
+  uae: ["De Forenede Arabiske Emirater", "Forenede Arabiske Emirater"], uzbekistan: "Usbekistan",
+});

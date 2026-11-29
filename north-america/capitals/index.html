@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>North America: name the capitals</title>
+<title data-da="Nordamerika: navngiv hovedstæderne">North America: name the capitals</title>
+<script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
 </head>
@@ -15,9 +16,9 @@
 const QUIZ = {
   key: "north-america-capitals-v1",
   answers: NORTH_AMERICA_CAPITALS,
-  prompt: (id) => `What is the capital of ${northAmericaName(id)}?`,
+  prompt: (id) => t(`What is the capital of ${northAmericaName(id)}?`, `Hvad er hovedstaden i ${northAmericaName(id)}?`),
   label: (id) => `${QUIZ.answers[id][0]} (${NORTH_AMERICA[id][0]})`,
-  winText: (n) => `You named all ${n} capitals!`,
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`),
 };
 </script>
 <script src="../map.js"></script>

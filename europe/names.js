@@ -19,4 +19,18 @@ const EUROPE = {
   vatican: ["Vatican City", "Vatican", "Holy See"],
 };
 // The country's name inside a sentence: "the Netherlands", "the United Kingdom".
-const europeName = (id) => (id === "netherlands" || id === "uk" ? "the " : "") + EUROPE[id][0];
+const europeName = (id) => (LANG === "en" && (id === "netherlands" || id === "uk") ? "the " : "") + EUROPE[id][0];
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(EUROPE, {
+  albania: "Albanien", armenia: "Armenien", austria: "Østrig", azerbaijan: ["Aserbajdsjan", "Azerbajdsjan"],
+  belarus: "Hviderusland", belgium: "Belgien", bosnia: ["Bosnien-Hercegovina", "Bosnien"],
+  bulgaria: "Bulgarien", croatia: "Kroatien", cyprus: "Cypern", czechia: "Tjekkiet", denmark: "Danmark",
+  estonia: "Estland", france: "Frankrig", georgia: "Georgien", germany: "Tyskland", greece: "Grækenland",
+  hungary: "Ungarn", iceland: "Island", ireland: "Irland", italy: "Italien", latvia: "Letland",
+  lithuania: "Litauen", moldova: ["Moldova", "Moldavien"], netherlands: ["Nederlandene", "Holland"],
+  macedonia: ["Nordmakedonien", "Makedonien"], norway: "Norge", poland: "Polen", romania: "Rumænien",
+  russia: "Rusland", serbia: "Serbien", slovakia: "Slovakiet", slovenia: "Slovenien", spain: "Spanien",
+  sweden: "Sverige", switzerland: "Schweiz", turkey: "Tyrkiet",
+  uk: ["Storbritannien", "Det Forenede Kongerige", "Forenede Kongerige"],
+  vatican: ["Vatikanstaten", "Vatikanet"],
+});

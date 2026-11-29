@@ -6,3 +6,5 @@ const SOUTH_AMERICA = {
   peru: ["Peru", "Perú"], suriname: ["Suriname", "Surinam"], uruguay: ["Uruguay"],
   venezuela: ["Venezuela"],
 };
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(SOUTH_AMERICA, { brazil: "Brasilien" });

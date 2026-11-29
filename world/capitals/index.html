@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>World: name the capitals</title>
+<title data-da="Verden: navngiv hovedstæderne">World: name the capitals</title>
+<script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
 </head>
@@ -27,10 +28,10 @@
 const QUIZ = {
   key: "world-capitals-v1",
   answers: WORLD_CAPITALS,
-  prompt: (id) => `What is the capital of ${worldName(id)}?`,
+  prompt: (id) => t(`What is the capital of ${worldName(id)}?`, `Hvad er hovedstaden i ${worldName(id)}?`),
   label: (id) => `${QUIZ.answers[id][0]} (${WORLD[id][0]})`,
   tools: [WORLD_VIEW_TOOL],
-  winText: (n) => `You named all ${n} capitals!`,
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`),
 };
 </script>
 <script>loadWorldGame();</script>

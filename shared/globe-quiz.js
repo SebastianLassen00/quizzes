@@ -210,6 +210,6 @@ svg.addEventListener("pointerup", pointerEnd);
 svg.addEventListener("pointercancel", pointerEnd);
 
 const resetView = () => { cancelAnimationFrame(glide); rot = [...HOME.rot]; zoom = HOME.zoom; render(true); };
-initQuiz({ paint, picked: centerOn, restarted: resetView, tools: [{ label: "Reset view", onClick: resetView }] });
+initQuiz({ paint, picked: centerOn, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil"), onClick: resetView }] });
 addEventListener("resize", fit);
 fit();

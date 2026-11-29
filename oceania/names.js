@@ -10,4 +10,9 @@ const OCEANIA = {
   vanuatu: ["Vanuatu"],
 };
 // The country's name inside a sentence: "the Marshall Islands", "the Solomon Islands".
-const oceaniaName = (id) => (["marshall", "solomon"].includes(id) ? "the " : "") + OCEANIA[id][0];
+const oceaniaName = (id) => (LANG === "en" && ["marshall", "solomon"].includes(id) ? "the " : "") + OCEANIA[id][0];
+// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+addNames(OCEANIA, {
+  australia: "Australien", marshall: "Marshalløerne", micronesia: "Mikronesien",
+  png: ["Papua Ny Guinea", "Papua Ny-Guinea"], solomon: "Salomonøerne",
+});

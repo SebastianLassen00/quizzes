@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>North America: name the flags</title>
+<title data-da="Nordamerika: navngiv flagene">North America: name the flags</title>
+<script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
 </head>
@@ -16,9 +17,9 @@ const QUIZ = {
   key: "north-america-flags-v1",
   answers: NORTH_AMERICA,
   flag: (id) => `../flag-svg/${id}.svg`,
-  prompt: () => "Which country's flag is this?",
+  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?"),
   label: (id) => NORTH_AMERICA[id][0],
-  winText: (n) => `You named all ${n} flags!`,
+  winText: (n) => t(`You named all ${n} flags!`, `Du kendte alle ${n} flag!`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

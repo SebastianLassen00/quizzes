@@ -9,6 +9,7 @@
 //   prompt   (id) => question shown in the box
 //   label    (id) => text in the "✓ …" message after a correct answer
 //   winText  (total) => heading on the win screen
+//   (shared/lang.js must load first: t() gives a text in the current language.)
 //   tools    optional buttons of the page's own, in a bar at the bottom left (the top bar has no
 //            room on a phone): [{ label, onClick }]
 //
@@ -111,7 +112,7 @@ function win() {
   const s = Math.round((Date.now() - state.start) / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
   $("wintitle").textContent = QUIZ.winText(TOTAL);
-  $("wintime").textContent = "Time: " + (h ? `${h} h ` : "") + `${m} min ${sec} s`;
+  $("wintime").textContent = t("Time: ", "Tid: ") + (h ? `${h} ${t("h", "t")} ` : "") + `${m} min ${sec} s`;
   $("win").hidden = false;
 }
 function restart() {
@@ -125,15 +126,15 @@ function initQuiz(h = {}) {
   hooks = h;
   document.body.insertAdjacentHTML("beforeend", `
 <div class="bar" id="tools">
-  <button id="home" title="Back" aria-label="Back">←</button>
-  <button id="restart">Restart</button>
+  <button id="home" title="${t("Back", "Tilbage")}" aria-label="${t("Back", "Tilbage")}">←</button>
+  <button id="restart">${t("Restart", "Forfra")}</button>
 </div>
-<div class="bar" id="counter">0 / 0</div>
+<div class="bar" id="status"><span id="counter">0 / 0</span></div>
 <div id="toast"></div>
 <div id="win" hidden><div>
   <h2 id="wintitle"></h2>
   <p id="wintime"></p>
-  <button id="again">Play again</button>
+  <button id="again">${t("Play again", "Spil igen")}</button>
 </div></div>`);
   const ask = document.createElement("div");
   ask.id = "ask"; ask.hidden = true;
@@ -143,9 +144,10 @@ function initQuiz(h = {}) {
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <button type="submit">OK</button>
-    ${h.skip ? `<button type="button" id="skip">Skip</button>` : `<button type="button" id="close" aria-label="Close">✕</button>`}
+    ${h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk")}">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
+  $("status").prepend(langButton());
   for (const t of h.tools || []) {
     const b = document.createElement("button");
     b.textContent = t.label; b.onclick = t.onClick;
@@ -175,7 +177,7 @@ function initQuiz(h = {}) {
     }
     const label = QUIZ.label(selected);
     state.found.push(selected); save();
-    toast(result === "exact" ? `✓ ${label}` : `✓ Accepted: ${label}`);
+    toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
     if (state.found.length === TOTAL) { closeAsk(); win(); return; }
     next(randomOpen()); // keep going without clicking
   });
@@ -186,7 +188,7 @@ function initQuiz(h = {}) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
   }
   $("again").onclick = restart;
-  $("restart").onclick = () => { if (confirm("Start over? Your progress is cleared.")) restart(); };
+  $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet."))) restart(); };
   $("home").onclick = () => { location.href = "../"; };
 
   repaint();

@@ -11,7 +11,8 @@
 }
 body { margin: 0; color: var(--text); }
 .bar { position: fixed; top: 10px; display: flex; gap: 6px; align-items: center; z-index: 5; }
-#counter { right: 12px; font-size: 1.4rem; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: var(--panel); }
+#status { right: 12px; }
+#counter { font-size: 1.4rem; font-weight: 700; padding: 6px 12px; border-radius: 10px; background: var(--panel); }
 #tools { left: 10px; }
 #pagetools { left: 10px; top: auto; bottom: 10px; }
 button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #8888; background: var(--panel); color: var(--text); cursor: pointer; }
