@@ -54,6 +54,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/` and `outlines/`.
+- The `outlines/` quizzes are unlisted for now: no overview page links to them, as many outlines
+  are still wrong or look bad. Sebastian opens them by address. Link them again only when he says
+  they are ready.
 - `world/` has the same three quizzes for every country. It has no names, capitals or flags of
   its own: `world/world.js` merges the regions' files, so a country added to or fixed in a region
   reaches the world quizzes too. `tools/world-map.mjs` reads the region tools' `SRC` and `DOTS`;
