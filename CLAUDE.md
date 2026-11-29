@@ -3,6 +3,8 @@
 Small, fun quiz games for Sebastian's own use. Nothing here is part of Standard Botanical, and none
 of its rules (issues, worktrees, i18n, tests, emulator) apply. Keep it simple.
 
+Ideas for later live in `IDEAS.md`. When one ships, remove it there or move it to Done.
+
 ## Shape
 - One folder per quiz with its own `index.html`, e.g. `capitals/index.html`. Add a link to it on the
   root `index.html`.
