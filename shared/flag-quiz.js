@@ -1,4 +1,6 @@
-// The flag game: a big flag to name, with every flag as a small tile below for an overview.
+// The flag game: the answer box, a big flag to name, and every flag as a small tile below.
+// The answer box sits at the top so no phone keyboard can cover it: the browser then has no
+// reason to slide or resize anything when the keyboard opens, and this file never reacts to it.
 // Shared by every flag quiz on the site. The answer box, matching, progress and win screen come
 // from quiz-core.js; this file only draws the flags.
 // A page lives at <region>/<quiz>/index.html and loads: a <script> that sets `QUIZ` (see
@@ -7,8 +9,8 @@
 
 document.body.insertAdjacentHTML("afterbegin", `
 <div id="stage">
-  <img id="flag" alt="">
   <div id="ask-slot"></div>
+  <img id="flag" alt="">
 </div>
 <div id="tiles"></div>`);
 
@@ -33,17 +35,5 @@ function paint() {
   $("flag").hidden = !selected;
   if (selected) $("flag").src = QUIZ.flag(selected);
 }
-
-// Safety net: if a phone still slides the visible part down over the page for the keyboard
-// (visualViewport.offsetTop), move the page down by the same amount (--vtop) so the flag and the
-// answer box stay where they were. The layout above normally keeps this at 0.
-const vv = window.visualViewport;
-function fitScreen() {
-  document.documentElement.style.setProperty("--vtop", `${vv ? Math.max(0, vv.offsetTop) : 0}px`);
-  if (scrollY) scrollTo(0, 0);
-}
-(vv || window).addEventListener("resize", fitScreen);
-if (vv) vv.addEventListener("scroll", fitScreen);
-fitScreen();
 
 initQuiz({ paint, skip: true, askSlot: $("ask-slot") });

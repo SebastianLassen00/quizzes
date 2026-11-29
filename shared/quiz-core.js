@@ -83,7 +83,7 @@ function select(id) {
   $("ask").hidden = false;
   $("answer").value = ""; $("answer").classList.remove("wrong");
   repaint();
-  $("answer").focus();
+  $("answer").focus({ preventScroll: true }); // the box is always in view; never move the page
 }
 function closeAsk() { selected = null; $("ask").hidden = true; repaint(); }
 function next(id) { select(id); hooks.picked && hooks.picked(id); }
