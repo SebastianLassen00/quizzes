@@ -1,7 +1,9 @@
 // What every "name it" quiz shares, whatever it shows (a map, flags, ...): typo-tolerant answer
 // matching, saved progress, the question box, the counter, Restart/Back, the ✓ message, picking the
-// next one at random, and the win screen. A game file (map-quiz.js, flag-quiz.js) draws its own
-// view and calls initQuiz(hooks) once its markup is on the page.
+// next one at random, Finish (end early), and the end screen with Share and Show answers. A game
+// file (map-quiz.js, flag-quiz.js) draws its own view and calls initQuiz(hooks) once its markup
+// is on the page. It sends a click or tap on a place to tap(id): that asks for it, or tells its
+// name when it's answered or shown.
 //
 // The page sets `QUIZ` first:
 //   key      localStorage key for progress
@@ -14,7 +16,8 @@
 //            room on a phone): [{ label, onClick }]
 //
 // hooks (all optional):
-//   paint()          redraw found/selected state (read `selected` and isFound(id))
+//   paint()          redraw found/selected/shown state (read `selected`, isFound(id) and
+//                    isShown(id): a missed one whose answer is shown after the game ended)
 //   picked(id)       the quiz moved on to id by itself, e.g. to scroll or centre on it
 //   restarted()      progress was cleared
 //   tools            extra toolbar buttons: [{ label, onClick }]
@@ -73,9 +76,13 @@ function check(input, id) {
 }
 
 // ---------- progress ----------
+// state: { found: [ids], start, end? (when the game ended: all found or Finish), shown? (the
+// missed answers are filled in) }
 let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || { found: [], start: Date.now() };
 const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
 const isFound = (id) => state.found.includes(id);
+const isShown = (id) => !!state.shown && !isFound(id);
+const isOver = () => !!state.end;
 let selected = null;
 let hooks = {};
 
@@ -88,6 +95,7 @@ function randomOpen(except) {
 
 // ---------- the question box ----------
 function select(id) {
+  if (isOver()) return;
   selected = id;
   $("prompt").textContent = QUIZ.prompt(id);
   $("ask").hidden = false;
@@ -97,6 +105,10 @@ function select(id) {
 }
 function closeAsk() { selected = null; $("ask").hidden = true; repaint(); }
 function next(id) { select(id); hooks.picked && hooks.picked(id); }
+function tap(id) {
+  if (isFound(id) || isShown(id)) toast(QUIZ.label(id));
+  else select(id);
+}
 function repaint() {
   $("counter").textContent = `${state.found.length} / ${TOTAL}`;
   hooks.paint && hooks.paint();
@@ -108,16 +120,51 @@ function toast(text) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 1800);
 }
 
-function win() {
-  const s = Math.round((Date.now() - state.start) / 1000);
+// ---------- the end: all found, or Finish ----------
+function duration() {
+  const s = Math.round(((state.end || Date.now()) - state.start) / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
-  $("wintitle").textContent = QUIZ.winText(TOTAL);
-  $("wintime").textContent = t("Time: ", "Tid: ") + (h ? `${h} ${t("h", "t")} ` : "") + `${m} min ${sec} s`;
+  return (h ? `${h} ${t("h", "t")} ` : "") + `${m} min ${sec} s`;
+}
+function end() {
+  if (!state.end) { state.end = Date.now(); save(); }
+  closeAsk(); setEndButton(); showEnd();
+}
+function showEnd() {
+  const n = state.found.length, all = n === TOTAL;
+  $("wintitle").textContent = all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`);
+  $("wintime").textContent = t("Time: ", "Tid: ") + duration();
+  $("reveal").textContent = all || state.shown ? t("Close", "Luk") : t("Show answers", "Vis svarene");
   $("win").hidden = false;
 }
+function setEndButton() { $("finish").textContent = isOver() ? t("Results", "Resultat") : t("Finish", "Afslut"); }
+
+// A short result to paste into a chat, Wordle style: the quiz, score, time, a bar of ten squares
+// (all green only when everything was found) and the link.
+function shareText() {
+  const n = state.found.length, all = n === TOTAL;
+  const greens = all ? 10 : Math.min(9, Math.round((n / TOTAL) * 10));
+  return [
+    document.title,
+    `${all ? "🏆" : "✅"} ${n}/${TOTAL} · ⏱ ${duration()}`,
+    "🟩".repeat(greens) + "⬜".repeat(10 - greens),
+    location.origin + location.pathname,
+  ].join("\n");
+}
+async function share() {
+  const text = shareText();
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  toast(t("Copied: paste it anywhere", "Kopieret: sæt det ind hvor du vil"));
+}
+
 function restart() {
   state = { found: [], start: Date.now() }; save();
-  $("win").hidden = true; closeAsk();
+  $("win").hidden = true; closeAsk(); setEndButton();
   hooks.restarted && hooks.restarted();
   if (hooks.skip) next(randomOpen());
 }
@@ -134,8 +181,10 @@ function initQuiz(h = {}) {
 <div id="win" hidden><div>
   <h2 id="wintitle"></h2>
   <p id="wintime"></p>
+  <p class="row"><button id="share">${t("Share", "Del")}</button><button id="reveal"></button></p>
   <button id="again">${t("Play again", "Spil igen")}</button>
-</div></div>`);
+</div></div>
+<div class="bar" id="endtools"><button id="finish"></button></div>`);
   const ask = document.createElement("div");
   ask.id = "ask"; ask.hidden = true;
   if (!h.askSlot) ask.className = "floating";
@@ -178,7 +227,7 @@ function initQuiz(h = {}) {
     const label = QUIZ.label(selected);
     state.found.push(selected); save();
     toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
-    if (state.found.length === TOTAL) { closeAsk(); win(); return; }
+    if (state.found.length === TOTAL) { end(); return; }
     next(randomOpen()); // keep going without clicking
   });
   input.addEventListener("input", () => input.classList.remove("wrong"));
@@ -188,10 +237,17 @@ function initQuiz(h = {}) {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
   }
   $("again").onclick = restart;
+  $("share").onclick = share;
+  $("reveal").onclick = () => { state.shown = true; save(); $("win").hidden = true; repaint(); };
+  $("finish").onclick = () => {
+    if (isOver()) showEnd();
+    else if (confirm(t("End the game now? You can then see the answers you missed.", "Afslut spillet nu? Bagefter kan du se de svar, du manglede."))) end();
+  };
   $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet."))) restart(); };
   $("home").onclick = () => { location.href = "../"; };
 
-  repaint();
-  if (state.found.length === TOTAL) win();
+  if (state.found.length === TOTAL && !state.end) { state.end = Date.now(); save(); } // saved before Finish existed
+  setEndButton(); repaint();
+  if (isOver()) { if (!state.shown) showEnd(); }
   else if (h.skip) next(randomOpen());
 }

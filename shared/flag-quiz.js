@@ -21,7 +21,7 @@ for (const id of order) {
   const b = document.createElement("button");
   b.className = "tile"; b.dataset.id = id;
   b.innerHTML = `<img src="${QUIZ.flag(id)}" alt="" loading="lazy">`;
-  b.onclick = () => (isFound(id) ? toast(QUIZ.label(id)) : select(id));
+  b.onclick = () => tap(id);
   $("tiles").append(b);
   tiles[id] = b;
 }
@@ -29,8 +29,9 @@ for (const id of order) {
 function paint() {
   for (const id of IDS) {
     tiles[id].classList.toggle("found", isFound(id));
+    tiles[id].classList.toggle("shown", isShown(id));
     tiles[id].classList.toggle("sel", id === selected);
-    tiles[id].title = isFound(id) ? QUIZ.label(id) : "";
+    tiles[id].title = isFound(id) || isShown(id) ? QUIZ.label(id) : "";
   }
   $("flag").hidden = !selected;
   if (selected) $("flag").src = QUIZ.flag(selected);

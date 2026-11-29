@@ -17,5 +17,7 @@ body { background: var(--page); display: flex; flex-direction: column;
 .tile img { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; outline: 1px solid #8886; }
 .tile.found { opacity: 1; }
 .tile.found img { outline: 3px solid var(--found); }
+.tile.shown { opacity: 1; }
+.tile.shown img { outline: 3px solid var(--missed); }
 .tile.sel { opacity: 1; }
 .tile.sel img { outline: 3px solid var(--sel); }

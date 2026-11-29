@@ -8,5 +8,6 @@ path, circle { vector-effect: non-scaling-stroke; }
 .c:hover { filter: brightness(.94); }
 .dot { fill: var(--land); stroke: var(--line); stroke-width: 1.2; cursor: pointer; }
 .hit { fill: transparent; cursor: pointer; }
-.found { fill: var(--found); cursor: default; }
+.found { fill: var(--found); }
+.shown { fill: var(--missed); }
 .sel { fill: var(--sel); }
