@@ -47,7 +47,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region,
-  grouped: World first, then Continents, Countries and Other. Both kinds of overview page share
+  grouped: World first, then Continents and regions, Countries and Other. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/` and `flags/`.
@@ -57,6 +57,10 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   after changing a region's map tool, rerun the world one as well. It writes three views: Equal
   Earth (`map.js`), Mercator (`map-mercator.js`) and the globe's unprojected data (`globe.js`).
   The world map quizzes have a button (bottom left) to switch; `world.js` loads the chosen one.
+- `middle-east/` (Greater Middle East, 29 countries) works like `world/` but for a few countries:
+  `middle-east.js` lists them and picks their names, capitals and flags from `asia/` and
+  `africa/`; `tools/middle-east-map.mjs` reads that list too. Map fixes every tool needs live in
+  `tools/crimea.mjs` (Crimea to Ukraine) and `tools/western-sahara.mjs` (Morocco's border).
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
   `capitals/`) and `japan/` (`prefectures/`, `capitals/`). Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so

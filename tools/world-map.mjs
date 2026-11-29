@@ -9,6 +9,7 @@
 import { createRequire } from 'module';
 import { crimeaToUkraine } from './crimea.mjs';
 import { readFileSync, writeFileSync } from 'fs';
+import { splitMorocco } from './western-sahara.mjs';
 const require = createRequire(process.argv[2] + '/');
 const topo = require('world-atlas/countries-50m.json');
 const { feature, merge } = require('topojson-client');
@@ -27,35 +28,6 @@ const MADE_UP = { tuvalu: d3.geoCircle().center([179.2, -8.5]).radius(0.15)() };
 // Where a spread-out country's dot goes: its capital's island (as in Oceania).
 const DOT_AT = { kiribati: [173.0, 1.4], marshall: [171.4, 7.1], micronesia: [158.2, 6.9] };
 
-// Natural Earth draws Morocco with the Moroccan-held part of Western Sahara, and "W. Sahara" as
-// only the strip east of the berm. Join the two, then cut at the real border, 27°40'N
-// (as in tools/africa-map.mjs).
-const SAHARA_BORDER = 27 + 40 / 60;
-function clipRing(ring, keep) { // Sutherland-Hodgman against one parallel, in lon/lat
-  const res = [];
-  const pts = ring.slice(0, -1);
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i], b = pts[(i + 1) % pts.length];
-    const ina = keep(a[1]), inb = keep(b[1]);
-    if (ina) res.push(a);
-    if (ina !== inb) {
-      const t = (SAHARA_BORDER - a[1]) / (b[1] - a[1]);
-      res.push([a[0] + t * (b[0] - a[0]), SAHARA_BORDER]);
-    }
-  }
-  return res.length >= 3 ? [...res, res[0]] : null;
-}
-function clipAtBorder(geo, north) {
-  const keep = north ? (lat) => lat >= SAHARA_BORDER : (lat) => lat < SAHARA_BORDER;
-  const polys = geo.type === 'Polygon' ? [geo.coordinates] : geo.coordinates;
-  const coordinates = [];
-  for (const poly of polys) {
-    const [outer, ...holes] = poly.map((r) => clipRing(r, keep));
-    if (outer) coordinates.push([outer, ...holes.filter(Boolean)]);
-  }
-  return { type: 'MultiPolygon', coordinates };
-}
-
 const geoms = topo.objects.countries.geometries;
 const byId = {};
 const other = [];
@@ -66,8 +38,7 @@ for (const g of geoms) {
 const greaterMorocco = merge(topo, [...byId.morocco, ...byId.westernsahara]);
 const shapes = {
   ...Object.fromEntries(Object.entries(byId).map(([id, gs]) => [id, merge(topo, gs)])),
-  morocco: clipAtBorder(greaterMorocco, true),
-  westernsahara: clipAtBorder(greaterMorocco, false),
+  ...splitMorocco(greaterMorocco), // Western Sahara whole, see tools/western-sahara.mjs
   ...MADE_UP,
 };
 // Drop points that round to the same spot as the one before: at world scale most of them do.

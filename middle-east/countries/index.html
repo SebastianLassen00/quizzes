@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title data-da="Det store Mellemøsten: nævn landene">Greater Middle East: name the countries</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<!-- The Asia and Africa names and capitals; middle-east.js picks this region's countries. -->
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../middle-east.js"></script>
+<script>
+const QUIZ = {
+  key: "middle-east-countries-v1",
+  answers: MIDDLE_EAST,
+  prompt: () => t("Which country is this?", "Hvilket land er det?"),
+  label: (id) => MIDDLE_EAST[id][0],
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

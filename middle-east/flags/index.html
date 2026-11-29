@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-da="Det store Mellemøsten: genkend lande ud fra deres flag">Greater Middle East: recognize countries from flags</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<!-- The Asia and Africa names and capitals; middle-east.js picks this region's countries. -->
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../middle-east.js"></script>
+<script>
+// Flags: flag-icons by Lipis (MIT), see asia/flag-svg/LICENSE and africa/flag-svg/LICENSE.
+const QUIZ = {
+  key: "middle-east-flags-v1",
+  answers: MIDDLE_EAST,
+  flag: middleEastFlag,
+  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?"),
+  label: (id) => MIDDLE_EAST[id][0],
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>
