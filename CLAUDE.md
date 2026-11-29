@@ -77,7 +77,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   neighbours keep identical borders. Denmark has two maps, `map-regions.js` (each region joined
   from its kommuner) and `map-kommuner.js`; its kommuner come from geoBoundaries (public domain),
   as the Danish government's own API now needs a token.
-- `cities/` (Denmark, USA, Japan): name the ten largest cities, any order. The list game,
+- `cities/` (Denmark, USA, Japan, Europe): name the ten largest cities, any order. The list game,
   `shared/list-quiz.js` + `.css`, is quiz-core's list mode (`QUIZ.list`): no place is asked for,
   and any open answer typed fills in its row with its number. The names and populations are in
   `<country>/cities.js`, whose header says where the numbers come from and what counts as a city.
