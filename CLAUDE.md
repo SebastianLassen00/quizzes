@@ -35,7 +35,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `world/` has the same three quizzes for every country. It has no names, capitals or flags of
   its own: `world/world.js` merges the regions' files, so a country added to or fixed in a region
   reaches the world quizzes too. `tools/world-map.mjs` reads the region tools' `SRC` and `DOTS`;
-  after changing a region's map tool, rerun the world one as well.
+  after changing a region's map tool, rerun the world one as well. It writes two maps, Equal
+  Earth (`map.js`) and Mercator (`map-mercator.js`); the world map quizzes have a button to switch.
 
 ## Publishing
 GitHub Pages serves the `main` branch of SebastianLassen00/quizzes at

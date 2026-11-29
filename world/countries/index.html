@@ -29,10 +29,11 @@ const QUIZ = {
   answers: WORLD,
   prompt: () => "Which country is this?",
   label: (id) => WORLD[id][0],
+  tools: [WORLD_PROJECTION_TOOL],
   winText: (n) => `You found all ${n}!`,
 };
 </script>
-<script src="../map.js"></script>
+<script>loadWorldMap();</script>
 <script src="../../shared/quiz-core.js"></script>
 <script src="../../shared/map-quiz.js"></script>
 </body>

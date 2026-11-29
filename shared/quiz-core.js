@@ -9,6 +9,7 @@
 //   prompt   (id) => question shown in the box
 //   label    (id) => text in the "✓ …" message after a correct answer
 //   winText  (total) => heading on the win screen
+//   tools    optional extra toolbar buttons of the page's own: [{ label, onClick }]
 //
 // hooks (all optional):
 //   paint()          redraw found/selected state (read `selected` and isFound(id))
@@ -137,7 +138,7 @@ function initQuiz(h = {}) {
     ${h.skip ? `<button type="button" id="skip">Skip</button>` : `<button type="button" id="close" aria-label="Close">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
-  for (const t of h.tools || []) {
+  for (const t of [...(h.tools || []), ...(QUIZ.tools || [])]) {
     const b = document.createElement("button");
     b.textContent = t.label; b.onclick = t.onClick;
     $("tools").insertBefore(b, $("restart"));

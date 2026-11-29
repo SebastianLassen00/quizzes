@@ -29,10 +29,11 @@ const QUIZ = {
   answers: WORLD_CAPITALS,
   prompt: (id) => `What is the capital of ${worldName(id)}?`,
   label: (id) => `${QUIZ.answers[id][0]} (${WORLD[id][0]})`,
+  tools: [WORLD_PROJECTION_TOOL],
   winText: (n) => `You named all ${n} capitals!`,
 };
 </script>
-<script src="../map.js"></script>
+<script>loadWorldMap();</script>
 <script src="../../shared/quiz-core.js"></script>
 <script src="../../shared/map-quiz.js"></script>
 </body>

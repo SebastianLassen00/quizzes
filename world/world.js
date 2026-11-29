@@ -16,3 +16,19 @@ const WORLD_CAPITALS = Object.assign({}, ...REGIONS.map((r) => r.capitals));
 const worldName = (id) => regionOf(id).name(id);
 // Path to the country's flag from a world/<quiz>/ page.
 const worldFlag = (id) => `../../${regionOf(id).dir}/flag-svg/${id}.svg`;
+
+// The world map quizzes come in two projections: Equal Earth (map.js, true sizes) or Mercator
+// (map-mercator.js, the familiar wall-map look). The choice is remembered for both quizzes.
+// A page calls loadWorldMap() where it would load map.js, and puts WORLD_PROJECTION_TOOL in
+// QUIZ.tools for the button that switches. Progress is kept either way.
+const WORLD_MERCATOR = localStorage.getItem("world-projection") === "mercator";
+function loadWorldMap() {
+  document.write(`<script src="../map${WORLD_MERCATOR ? "-mercator" : ""}.js"><\/script>`);
+}
+const WORLD_PROJECTION_TOOL = {
+  label: WORLD_MERCATOR ? "Equal Earth map" : "Mercator map",
+  onClick: () => {
+    localStorage.setItem("world-projection", WORLD_MERCATOR ? "equal-earth" : "mercator");
+    location.reload();
+  },
+};
