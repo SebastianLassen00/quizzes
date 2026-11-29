@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title data-da="Danmark: nævn regionerne">Denmark: name the regions</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+const QUIZ = {
+  key: "denmark-regions-v1",
+  answers: DK_REGIONS,
+  prompt: () => t("Which region is this?", "Hvilken region er det?"),
+  label: (id) => DK_REGIONS[id][0],
+  winText: (n) => t(`You found all ${n} regions!`, `Du fandt alle ${n} regioner!`),
+};
+</script>
+<script src="../map-regions.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title data-da="Japan: nævn præfekturerne">Japan: name the prefectures</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+const QUIZ = {
+  key: "japan-prefectures-v1",
+  answers: JAPAN,
+  prompt: () => t("Which prefecture is this?", "Hvilket præfektur er det?"),
+  label: (id) => JAPAN[id][0],
+  winText: (n) => t(`You found all ${n} prefectures!`, `Du fandt alle ${n} præfekturer!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
