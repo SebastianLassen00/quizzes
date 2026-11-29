@@ -14,6 +14,10 @@ const JAPAN_CITIES = {
   kyoto: ["Kyoto", "Kioto", "京都", "きょうと"],
   saitama: ["Saitama", "さいたま"],
 };
+// More about a city, shown when its row is tapped once it's found (never before: no spoilers).
+const JAPAN_CITY_DETAIL = {
+  tokyo: t("its 23 special wards together", "de 23 bydele samlet"),
+};
 const JAPAN_CITY_POP = {
   tokyo: 9944109, yokohama: 3750952, osaka: 2805371, nagoya: 2345186, sapporo: 1961996,
   fukuoka: 1662793, kawasaki: 1559571, kobe: 1494997, kyoto: 1430062, saitama: 1344865,

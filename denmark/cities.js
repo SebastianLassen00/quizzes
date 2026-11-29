@@ -13,6 +13,10 @@ const DENMARK_CITIES = {
   vejle: ["Vejle"],
   roskilde: ["Roskilde"],
 };
+// More about a town, shown when its row is tapped once it's found (never before: no spoilers).
+const DENMARK_CITY_DETAIL = {
+  copenhagen: t("the whole Greater Copenhagen urban area", "hele hovedstadsområdet"),
+};
 const DENMARK_CITY_POP = {
   copenhagen: 1408575, aarhus: 305227, odense: 187558, aalborg: 122550, esbjerg: 71371,
   horsens: 65037, randers: 64764, kolding: 63664, vejle: 62153, roskilde: 53897,
