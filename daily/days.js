@@ -7,15 +7,17 @@
 //   answers  the name of the answers object those scripts define, e.g. "EUROPE"
 //   game     "map" (shared/map-quiz.js) or "list" (shared/list-quiz.js)
 //   clock    { start, gain, loss } in seconds (see quiz-core.js)
-const DAILY = {
-  "2026-11-30": {
+const EUROPE_CLOCK = {
     name: ["Name the countries of Europe", "Nævn Europas lande"],
     prompt: ["Name a country in Europe, in any order.", "Nævn et land i Europa, i vilkårlig rækkefølge."],
     load: ["europe/names.js", "europe/map.js"],
     answers: "EUROPE",
     game: "map",
     clock: { start: 20, gain: 10, loss: 5 },
-  },
+};
+const DAILY = {
+  "2026-11-30": EUROPE_CLOCK,
+  "2026-12-01": EUROPE_CLOCK, // the same again, to try it out
 };
 function dailyDate(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
