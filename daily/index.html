@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Daily quiz</title>
+<script src="../shared/lang.js"></script>
+<script src="days.js?v=1"></script>
+<link rel="stylesheet" href="../shared/quiz-core.css?v=3">
+</head>
+<body>
+<script>
+// Today's quiz from days.js: load its data, set QUIZ, then the core and the game, in that order.
+// The shared files carry ?v=N: raise it when they change, or a browser may run a cached old copy
+// (GitHub Pages lets it keep one for 10 minutes).
+const DAY_KEY = dailyDate(), DAY = DAILY[DAY_KEY];
+const load = (src) => new Promise((ok, fail) => {
+  const s = document.createElement("script");
+  s.src = src; s.onload = ok; s.onerror = fail;
+  document.body.append(s);
+});
+const css = (href) => document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${href}">`);
+document.title = t("Daily quiz", "Dagens quiz"); // set here: lang.js would reset a data-da title once the page has loaded
+if (!DAY) {
+  document.body.innerHTML = `<div id="win"><div><h2>${t("No quiz today", "Ingen quiz i dag")}</h2>
+    <p>${t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
+} else {
+  const day = new Date().toLocaleDateString(t("en-GB", "da-DK"), { day: "numeric", month: "short" });
+  document.title = `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`;
+  css(`../shared/${DAY.game}-quiz.css?v=2`);
+  (async () => {
+    for (const src of DAY.load) await load("../" + src);
+    const answers = new Function(`return ${DAY.answers}`)();
+    window.QUIZ = {
+      key: `daily-${DAY_KEY}`,
+      answers,
+      list: true,
+      clock: DAY.clock,
+      once: true,
+      prompt: () => t(...DAY.prompt),
+      label: (id) => answers[id][0],
+      winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
+    };
+    await load("../shared/quiz-core.js?v=3");
+    await load(`../shared/${DAY.game}-quiz.js?v=2`);
+  })();
+}
+</script>
+</body>
+</html>

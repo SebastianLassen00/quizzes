@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title data-da="Quizzer">Quizzes</title>
 <script src="shared/lang.js"></script>
-<link rel="stylesheet" href="shared/overview.css?v=2">
+<link rel="stylesheet" href="shared/overview.css?v=3">
 </head>
 <body class="home">
 <header>
@@ -14,20 +14,36 @@
   <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag.">Find places on the map, name capitals and recognize flags.</p>
 </header>
 
-<!-- The daily quiz: the same for everyone each day. Not built yet, so the card says so and links
-     nowhere. When it is, make it an <a class="daily" href="daily/"> and drop the "soon" badge. -->
-<section class="daily" aria-labelledby="daily-title">
+<!-- The daily quiz: today's from daily/days.js, the same for everyone. The card links to it and
+     says whether you've played it; on a day with none it just says so. -->
+<a class="daily" id="daily" aria-labelledby="daily-title">
   <div class="daily-top">
     <span class="eyebrow" data-da="Dagens quiz">Daily quiz</span>
     <span class="daily-date" id="daily-date"></span>
   </div>
-  <h2 id="daily-title" data-da="En ny quiz hver dag">A new quiz every day</h2>
-  <p data-da="Den samme for alle, med et resultat du kan dele.">The same for everyone, with a result to share.</p>
-  <span class="soon" data-da="Kommer snart">Coming soon</span>
-</section>
+  <h2 id="daily-title"></h2>
+  <p id="daily-text"></p>
+  <span class="soon" id="daily-badge"></span>
+</a>
+<script src="daily/days.js?v=1"></script>
 <script>
-  document.getElementById("daily-date").textContent = new Date().toLocaleDateString(
-    t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });
+  addEventListener("DOMContentLoaded", () => {
+    const $ = (id) => document.getElementById(id), day = DAILY[dailyDate()];
+    $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });
+    if (!day) {
+      $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag");
+      $("daily-text").textContent = t("A new one comes soon.", "Der kommer snart en ny.");
+      $("daily-badge").textContent = t("Come back tomorrow", "Kom tilbage i morgen");
+      return;
+    }
+    const st = JSON.parse(localStorage.getItem("daily-" + dailyDate()) || "null");
+    $("daily").href = "daily/";
+    $("daily-title").textContent = t(...day.name);
+    $("daily-text").textContent = t(`Against the clock: ${day.clock.start} seconds, +${day.clock.gain} for each right answer, −${day.clock.loss} for each wrong one. One try.`,
+      `Mod uret: ${day.clock.start} sekunder, +${day.clock.gain} for hvert rigtigt svar, −${day.clock.loss} for hvert forkert. Ét forsøg.`);
+    $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`)
+      : st && st.start ? t("Continue ▸", "Fortsæt ▸") : t("Play ▸", "Spil ▸");
+  });
 </script>
 
 <h2 data-da="Verden">World</h2>

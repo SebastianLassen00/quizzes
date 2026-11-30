@@ -35,8 +35,21 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #toast.bad { background: var(--bad); }
 #ask .findrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
 #askflag { height: 56px; max-width: 70%; border-radius: 3px; outline: 1px solid #8886; }
-#win { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
-#win div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
-#win h2 { margin: 0 0 8px; }
+#win, #startbox { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
+#win div, #startbox div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
+#win h2, #startbox h2 { margin: 0 0 8px; }
 #win .row { display: flex; gap: 8px; justify-content: center; margin: 16px 0 10px; }
 [hidden] { display: none !important; }
+
+/* Against the clock (QUIZ.clock): the time left, and +10 / −5 flashing beside it. */
+#ask .cluerow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; position: relative; }
+#ask .cluerow p { flex: 1; margin: 0; }
+#clock { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#clock.low { color: var(--bad); }
+#delta { min-width: 2.2em; text-align: right; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#delta.on { opacity: 1; }
+#delta.gain { color: var(--found); }
+#delta.loss { color: var(--bad); }
+#startbox div { max-width: min(86vw, 360px); }
+#startbox p { margin: 8px 0; }
+#startbox button { font-size: 1.15rem; padding: 10px 28px; margin-top: 10px; }

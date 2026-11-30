@@ -41,3 +41,6 @@ li small { display: block; margin-top: .1rem; opacity: .7; font-size: .9rem; }
 .home ul:not(.grid) li + li { margin-top: .6rem; }
 .home .hint { margin: .5rem 0 0; font-size: .85rem; opacity: .6; }
 .home img.flag { width: 2rem; height: 1.4rem; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px #8884; }
+.daily[href] { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.daily[href]:hover, .daily[href]:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 30px #2f6fde55; }
+.daily[href] .soon { background: #fff; color: #1d4fb0; border-color: #fff; }

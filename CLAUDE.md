@@ -52,8 +52,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region,
-  grouped under a Daily quiz card (a placeholder until that quiz is built; see the comment on it):
-  World first, then Continents and regions, Countries and Other. Both kinds of overview page share
+  grouped under the Daily quiz card: World first, then Continents and regions, Countries and Other. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.
@@ -83,6 +82,15 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `shared/list-quiz.js` + `.css`, is quiz-core's list mode (`QUIZ.list`): no place is asked for,
   and any open answer typed fills in its row with its number. The names and populations are in
   `<country>/cities.js`, whose header says where the numbers come from and what counts as a city.
+
+## Daily quiz
+`daily/index.html` plays today's entry in `daily/days.js` (by the player's local date; its header
+says what an entry holds). The root page's card reads the same file, links to it and says whether
+you've played it. A day is quiz-core in list mode against the clock (`QUIZ.clock`: start seconds,
++ per right answer, − per wrong one) and once only (`QUIZ.once`: no Restart or Play again), saved
+under `daily-<date>`. The clock is worked out from the saved progress, so a reload never stops it.
+The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
+keep a cached copy for 10 minutes.
 
 ## Publishing
 GitHub Pages serves the `main` branch of SebastianLassen00/quizzes at

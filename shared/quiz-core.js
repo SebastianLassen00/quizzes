@@ -33,6 +33,13 @@
 //
 // List mode (QUIZ.list = true): nothing is asked for in turn. The box stays open with the prompt
 // and the input, and any open answer typed counts (one already found just says so).
+//
+// Against the clock (QUIZ.clock = { start, gain, loss } in seconds, with list mode): a Start box
+// first, then the clock runs from `start`; each right answer adds `gain`, each wrong one takes
+// `loss`. The time left is worked out from the saved progress, so a reload or a closed page never
+// stops it. At 0 the game ends; the end screen says how long you lasted.
+// Once only (QUIZ.once = true): no Restart or Play again, and the end screen has no Show answers.
+// The daily quiz uses both, with a key per day.
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -89,7 +96,11 @@ function check(input, id) {
 // state: { found: [ids], start, end? (when the game ended: all found or Finish), shown? (the
 // missed answers are filled in), wrong? (wrong guesses: a typed answer or tapped place that was
 // wrong; empty input and Skip don't count) }
-let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || { found: [], start: Date.now() };
+const CLOCK = QUIZ.clock || null;
+const ONCE = !!QUIZ.once;
+// state.start: when the game began (against the clock: when Start was pressed; unset before);
+// state.last: the time of the last answer, against the clock.
+let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || (CLOCK ? { found: [] } : { found: [], start: Date.now() });
 const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
 const isFound = (id) => state.found.includes(id);
 const isShown = (id) => !!state.shown && !isFound(id);
@@ -131,17 +142,25 @@ function closeAsk() { selected = null; if (!LIST) $("ask").hidden = true; repain
 function next(id) { select(id); if (!FIND) hooks.picked && hooks.picked(id); } // find mode: don't give it away
 function tap(id) {
   if (isFound(id) || isShown(id)) toast(QUIZ.label(id));
+  else if (LIST) return; // nothing is asked for: tapping an open place mustn't name it
   else if (!FIND) select(id);
   else if (!selected || isOver()) return;
   else if (id === selected) correct("exact");
   else { toast(`✗ ${QUIZ.label(id)}`, true); miss(); }
 }
 // A wrong guess: counted (saved with the progress, shown on the end screen and in Share) and shaken.
-function miss() { state.wrong = (state.wrong || 0) + 1; save(); shake(); }
+function miss() {
+  state.wrong = (state.wrong || 0) + 1;
+  if (CLOCK) state.last = Date.now();
+  save(); shake();
+  if (CLOCK) { flash(-CLOCK.loss); tick(); }
+}
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
 function correct(result, id = selected) {
   const label = QUIZ.label(id);
-  state.found.push(id); save();
+  state.found.push(id);
+  if (CLOCK) { state.last = Date.now(); flash(CLOCK.gain); }
+  save();
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
   if (state.found.length === TOTAL) { end(); return; }
   if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); repaint(); return; }
@@ -160,6 +179,37 @@ function matchAny(input) {
 function repaint() {
   $("counter").textContent = `${state.found.length} / ${TOTAL}`;
   hooks.paint && hooks.paint();
+}
+
+// ---------- the clock ----------
+// When the time runs out: the start, plus every gain, minus every loss.
+const deadline = () => state.start + 1000 * (CLOCK.start + CLOCK.gain * state.found.length - CLOCK.loss * (state.wrong || 0));
+const clockText = (ms) => { const s = Math.ceil(Math.max(0, ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function tick() {
+  if (!CLOCK) return;
+  if (!state.start) { $("clock").textContent = clockText(CLOCK.start * 1000); return; }
+  const left = isOver() ? 0 : deadline() - Date.now();
+  $("clock").textContent = clockText(left);
+  $("clock").classList.toggle("low", !isOver() && left < 10000);
+  if (!isOver() && left <= 0) {
+    // It ran out at the deadline, or at the wrong answer that took the last seconds.
+    state.end = Math.max(deadline(), state.last || state.start); save();
+    end();
+  }
+}
+let flashTimer;
+function flash(seconds) {
+  const d = $("delta");
+  d.textContent = seconds > 0 ? `+${seconds}` : `−${-seconds}`;
+  d.className = seconds > 0 ? "on gain" : "on loss";
+  clearTimeout(flashTimer); flashTimer = setTimeout(() => (d.className = ""), 900);
+}
+function begin() {
+  state = { found: [], wrong: 0, start: Date.now() }; save();
+  $("startbox").remove();
+  $("answer").disabled = false;
+  $("answer").focus({ preventScroll: true });
+  setEndButton(); tick();
 }
 
 let toastTimer;
@@ -185,11 +235,14 @@ function end() {
 function showEnd() {
   const n = state.found.length, all = n === TOTAL;
   $("wintitle").textContent = all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`);
-  $("wintime").textContent = t("Time: ", "Tid: ") + duration() + " · " + mistakes();
-  $("reveal").textContent = all || state.shown ? t("Close", "Luk") : t("Show answers", "Vis svarene");
+  $("wintime").textContent = (CLOCK ? t("You lasted ", "Du holdt ") : t("Time: ", "Tid: ")) + duration() + " · " + mistakes();
+  $("reveal").textContent = all || state.shown || ONCE ? t("Close", "Luk") : t("Show answers", "Vis svarene");
   $("win").hidden = false;
 }
-function setEndButton() { $("finish").textContent = isOver() ? t("Results", "Resultat") : t("Finish", "Afslut"); }
+function setEndButton() {
+  $("finish").textContent = isOver() ? t("Results", "Resultat") : t("Finish", "Afslut");
+  $("finish").hidden = CLOCK && !state.start; // nothing to finish before Start
+}
 
 // A short result to paste into a chat, Wordle style: the quiz, score, wrong guesses, time, a bar of ten squares
 // (all green only when everything was found) and the link.
@@ -236,8 +289,15 @@ function initQuiz(h = {}) {
   <h2 id="wintitle"></h2>
   <p id="wintime"></p>
   <p class="row"><button id="share">${t("Share", "Del")}</button><button id="reveal"></button></p>
-  <button id="again">${t("Play again", "Spil igen")}</button>
+  ${ONCE ? "" : `<button id="again">${t("Play again", "Spil igen")}</button>`}
 </div></div>
+${CLOCK && !state.start ? `<div id="startbox"><div>
+  <h2>${document.title}</h2>
+  <p>${QUIZ.rules || t(`You start with ${CLOCK.start} seconds. A right answer gives ${CLOCK.gain} more, a wrong one takes ${CLOCK.loss}.`,
+    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`)}</p>
+  ${ONCE ? `<p>${t("You can play it once.", "Du kan spille den én gang.")}</p>` : ""}
+  <button id="go">${t("Start", "Start")}</button>
+</div></div>` : ""}
 <div class="bar" id="endtools"><button id="finish"></button></div>`);
   const ask = document.createElement("div");
   ask.id = "ask"; ask.hidden = !LIST;
@@ -245,13 +305,14 @@ function initQuiz(h = {}) {
   ask.innerHTML = FIND ? `
   <p id="prompt"></p>
   <div class="findrow"><img id="askflag" alt=""><button type="button" id="skip">${t("Skip", "Spring over")}</button></div>` : `
-  <p id="prompt"></p>
+  ${CLOCK ? `<div class="cluerow"><p id="prompt"></p><span id="delta"></span><span id="clock"></span></div>` : `<p id="prompt"></p>`}
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <button type="submit">OK</button>
     ${LIST ? "" : h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk")}">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
+  for (const b of document.querySelectorAll(".lang-switch")) b.remove(); // lang.js's own, on a page that loads this late
   $("status").prepend(langButton());
   for (const t of h.tools || []) {
     const b = document.createElement("button");
@@ -296,18 +357,23 @@ function initQuiz(h = {}) {
     $("close").onclick = closeAsk;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
   }
-  $("again").onclick = restart;
+  if (ONCE) $("restart").remove(); else $("again").onclick = restart;
   $("share").onclick = share;
-  $("reveal").onclick = () => { state.shown = true; save(); $("win").hidden = true; repaint(); };
+  $("reveal").onclick = () => { if (!ONCE) state.shown = true; save(); $("win").hidden = true; repaint(); };
+  if (CLOCK) {
+    if (!state.start) { input.disabled = true; $("go").onclick = begin; }
+    setInterval(tick, 200);
+  }
   $("finish").onclick = () => {
     if (isOver()) showEnd();
-    else if (confirm(t("End the game now? You can then see the answers you missed.", "Afslut spillet nu? Bagefter kan du se de svar, du manglede."))) end();
+    else if (confirm(ONCE ? t("End the game now? You can't play it again.", "Afslut spillet nu? Du kan ikke spille den igen.")
+      : t("End the game now? You can then see the answers you missed.", "Afslut spillet nu? Bagefter kan du se de svar, du manglede."))) end();
   };
-  $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet."))) restart(); };
+  if (!ONCE) $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet."))) restart(); };
   $("home").onclick = () => { location.href = "../"; };
 
   if (state.found.length === TOTAL && !state.end) { state.end = Date.now(); save(); } // saved before Finish existed
-  setEndButton(); repaint();
+  setEndButton(); repaint(); tick();
   if (isOver()) { if (!state.shown) showEnd(); }
   else if (h.skip) next(randomOpen());
 }
