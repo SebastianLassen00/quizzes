@@ -14,9 +14,12 @@
 <script>
 const QUIZ = {
   key: "denmark-kommuner-v1",
-  answers: DK_KOMMUNER,
+  // The kommunekode counts too, with or without its leading 0 (0101 or 101). It's 4 characters or
+  // fewer, so it must be exact: no typo tolerance between codes.
+  answers: Object.fromEntries(Object.entries(DK_KOMMUNER).map(([id, names]) =>
+    [id, [...names, DK_KOMMUNE_CODES[id], DK_KOMMUNE_CODES[id].replace(/^0/, "")]])),
   prompt: () => t("Which municipality (kommune) is this?", "Hvilken kommune er det?"),
-  label: (id) => DK_KOMMUNER[id][0],
+  label: (id) => `${DK_KOMMUNER[id][0]} (${DK_KOMMUNE_CODES[id]})`,
   winText: (n) => t(`You found all ${n} municipalities!`, `Du fandt alle ${n} kommuner!`),
 };
 </script>

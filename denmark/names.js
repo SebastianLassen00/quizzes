@@ -47,3 +47,26 @@ addNames(DK_REGIONS, {
   nordjylland: ["Region Nordjylland", "Nordjylland"],
 });
 addNames(DK_KOMMUNER, { kobenhavn: ["København", "Københavns Kommune"] });
+// Each kommune's official code (kommunekode), as Statistics Denmark lists them.
+const DK_KOMMUNE_CODES = {
+  aabenraa: "0580", aalborg: "0851", aarhus: "0751", aero: "0492", albertslund: "0165",
+  allerod: "0201", assens: "0420", ballerup: "0151", billund: "0530", bornholm: "0400",
+  brondby: "0153", bronderslev: "0810", dragor: "0155", egedal: "0240", esbjerg: "0561",
+  faaborgmidtfyn: "0430", fano: "0563", favrskov: "0710", faxe: "0320", fredensborg: "0210",
+  fredericia: "0607", frederiksberg: "0147", frederikshavn: "0813", frederikssund: "0250",
+  fureso: "0190", gentofte: "0157", gladsaxe: "0159", glostrup: "0161", greve: "0253",
+  gribskov: "0270", guldborgsund: "0376", haderslev: "0510", halsnaes: "0260", hedensted: "0766",
+  helsingor: "0217", herlev: "0163", herning: "0657", hillerod: "0219", hjorring: "0860",
+  hojetaastrup: "0169", holbaek: "0316", holstebro: "0661", horsens: "0615", horsholm: "0223",
+  hvidovre: "0167", ikastbrande: "0756", ishoj: "0183", jammerbugt: "0849", kalundborg: "0326",
+  kerteminde: "0440", kobenhavn: "0101", koge: "0259", kolding: "0621", laeso: "0825",
+  langeland: "0482", lejre: "0350", lemvig: "0665", lolland: "0360", lyngbytaarbaek: "0173",
+  mariagerfjord: "0846", middelfart: "0410", morso: "0773", naestved: "0370", norddjurs: "0707",
+  nordfyn: "0480", nyborg: "0450", odder: "0727", odense: "0461", odsherred: "0306",
+  randers: "0730", rebild: "0840", ringkobingskjern: "0760", ringsted: "0329", rodovre: "0175",
+  roskilde: "0265", rudersdal: "0230", samso: "0741", silkeborg: "0740", skanderborg: "0746",
+  skive: "0779", slagelse: "0330", solrod: "0269", sonderborg: "0540", soro: "0340",
+  stevns: "0336", struer: "0671", svendborg: "0479", syddjurs: "0706", taarnby: "0185",
+  thisted: "0787", tonder: "0550", vallensbaek: "0187", varde: "0573", vejen: "0575",
+  vejle: "0630", vesthimmerland: "0820", viborg: "0791", vordingborg: "0390",
+};
