@@ -19,6 +19,9 @@
 //   paint()          redraw found/selected/shown state (read `selected`, isFound(id) and
 //                    isShown(id): a missed one whose answer is shown after the game ended)
 //   picked(id)       the quiz moved on to id by itself, e.g. to scroll or centre on it
+//   distance(a, b)   how far apart two places are: after a correct answer the quiz then moves on
+//                    to one of the few open places nearest it, not a random one (never in find
+//                    mode, where that would hint at where the next flag's country is)
 //   restarted()      progress was cleared
 //   tools            extra toolbar buttons: [{ label, onClick }]
 //   skip             true: the box has Skip (another random one) instead of ✕ (close)
@@ -103,6 +106,15 @@ function randomOpen(except) {
   const pool = open.length > 1 ? open.filter((id) => id !== except) : open;
   return pool[Math.floor(Math.random() * pool.length)];
 }
+// One of the 3 open places nearest `from`, so the map moves on a little way rather than across it.
+function nearOpen(from) {
+  if (FIND || !hooks.distance) return randomOpen(from);
+  const open = IDS.filter((id) => !isFound(id) && id !== from);
+  if (!open.length) return randomOpen(from);
+  const d = Object.fromEntries(open.map((id) => [id, hooks.distance(from, id)]));
+  const near = open.sort((a, b) => d[a] - d[b]).slice(0, 3);
+  return near[Math.floor(Math.random() * near.length)];
+}
 
 // ---------- the question box ----------
 function select(id) {
@@ -133,7 +145,7 @@ function correct(result, id = selected) {
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
   if (state.found.length === TOTAL) { end(); return; }
   if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); repaint(); return; }
-  next(randomOpen()); // keep going without clicking
+  next(nearOpen(id)); // keep going without clicking
 }
 // List mode: which answer the input names, the open ones first, an exact match before a typo.
 function matchAny(input) {

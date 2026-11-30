@@ -143,8 +143,11 @@ function zoomAt(x, y, f) {
 // Turn the globe so a country faces you, keeping the player's zoom. It lands at focusY below the
 // question box (higher up on a touch device): the globe faces a point that much south of it.
 let glide = 0;
+const centres = {};
+const centre = (id) => centres[id] || (centres[id] = GLOBE.countries[id].dot || d3.geoCentroid(geo[id].coarse));
+const distance = (a, b) => d3.geoDistance(centre(a), centre(b));
 function centerOn(id) {
-  const [lon, lat] = GLOBE.countries[id].dot || d3.geoCentroid(geo[id].coarse);
+  const [lon, lat] = centre(id);
   const r = svg.getBoundingClientRect();
   const top = $("ask").hidden ? r.top : $("ask").getBoundingClientRect().bottom;
   const above = h / 2 - (focusY(top, r.bottom) - r.top); // pixels above the globe's centre
@@ -211,6 +214,6 @@ svg.addEventListener("pointerup", pointerEnd);
 svg.addEventListener("pointercancel", pointerEnd);
 
 const resetView = () => { cancelAnimationFrame(glide); rot = [...HOME.rot]; zoom = HOME.zoom; render(true); };
-initQuiz({ paint, picked: centerOn, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil"), onClick: resetView }] });
+initQuiz({ paint, picked: centerOn, distance, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil"), onClick: resetView }] });
 addEventListener("resize", fit);
 fit();

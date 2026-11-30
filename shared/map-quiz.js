@@ -75,12 +75,17 @@ function panBy(dxPx, dyPx) {
 // Glide the view so a country sits in the free space below the question box (at focusY: the
 // middle, or higher up on a touch device), keeping the player's zoom. Big countries that run off the map (Russia) aim at the part on it.
 let glide = 0;
-function centerOn(id) {
+const centres = {};
+function centre(id) {
+  if (centres[id]) return centres[id];
   const b = shapes[id][0].getBBox();
   const x0 = Math.max(b.x, HOME.x), x1 = Math.min(b.x + b.width, HOME.x + HOME.w);
   const y0 = Math.max(b.y, HOME.y), y1 = Math.min(b.y + b.height, HOME.y + HOME.h);
-  const cx = x0 < x1 ? (x0 + x1) / 2 : b.x + b.width / 2;
-  const cy = y0 < y1 ? (y0 + y1) / 2 : b.y + b.height / 2;
+  return (centres[id] = [x0 < x1 ? (x0 + x1) / 2 : b.x + b.width / 2, y0 < y1 ? (y0 + y1) / 2 : b.y + b.height / 2]);
+}
+const distance = (a, b) => Math.hypot(centre(a)[0] - centre(b)[0], centre(a)[1] - centre(b)[1]);
+function centerOn(id) {
+  const [cx, cy] = centre(id);
   const r = svg.getBoundingClientRect();
   const top = $("ask").hidden ? r.top : $("ask").getBoundingClientRect().bottom;
   const [px, py] = toSvg(r.left + r.width / 2, focusY(top, r.bottom));
@@ -142,6 +147,6 @@ svg.addEventListener("pointerup", pointerEnd);
 svg.addEventListener("pointercancel", pointerEnd);
 
 const resetView = () => { cancelAnimationFrame(glide); vb = { ...HOME }; applyView(); };
-initQuiz({ paint, picked: centerOn, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil"), onClick: resetView }] });
+initQuiz({ paint, picked: centerOn, distance, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil"), onClick: resetView }] });
 addEventListener("resize", applyView);
 applyView();
