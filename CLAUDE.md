@@ -52,7 +52,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region,
-  grouped: World first, then Continents and regions, Countries and Other. Both kinds of overview page share
+  grouped under a Daily quiz card (a placeholder until that quiz is built; see the comment on it):
+  World first, then Continents and regions, Countries and Other. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.

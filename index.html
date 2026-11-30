@@ -8,31 +8,52 @@
 <script src="shared/lang.js"></script>
 <link rel="stylesheet" href="shared/overview.css">
 </head>
-<body>
-<h1 data-da="Quizzer">Quizzes</h1>
-<p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag.">Find places on the map, name capitals and recognize flags.</p>
+<body class="home">
+<header>
+  <h1 data-da="Quizzer">Quizzes</h1>
+  <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag.">Find places on the map, name capitals and recognize flags.</p>
+</header>
+
+<!-- The daily quiz: the same for everyone each day. Not built yet, so the card says so and links
+     nowhere. When it is, make it an <a class="daily" href="daily/"> and drop the "soon" badge. -->
+<section class="daily" aria-labelledby="daily-title">
+  <div class="daily-top">
+    <span class="eyebrow" data-da="Dagens quiz">Daily quiz</span>
+    <span class="daily-date" id="daily-date"></span>
+  </div>
+  <h2 id="daily-title" data-da="En ny quiz hver dag">A new quiz every day</h2>
+  <p data-da="Den samme for alle, med et resultat du kan dele.">The same for everyone, with a result to share.</p>
+  <span class="soon" data-da="Kommer snart">Coming soon</span>
+</section>
+<script>
+  document.getElementById("daily-date").textContent = new Date().toLocaleDateString(
+    t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });
+</script>
+
+<h2 data-da="Verden">World</h2>
 <ul>
-  <li><a href="world/"><b data-da="Verden">World</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere">All 198 countries, their capitals, flags and more</small></a></li>
+  <li><a class="big" href="world/"><span class="icon" aria-hidden="true">🌐</span><span><b data-da="Hele verden">The whole world</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere">All 198 countries, their capitals, flags and more</small></span></a></li>
 </ul>
 <h2 data-da="Verdensdele og regioner">Continents and regions</h2>
-<ul>
-  <li><a href="europe/"><b data-da="Europa">Europe</b><small data-da="50 lande, deres hovedstæder, flag og mere">50 countries, their capitals, flags and more</small></a></li>
-  <li><a href="asia/"><b data-da="Asien">Asia</b><small data-da="50 lande, deres hovedstæder, flag og mere">50 countries, their capitals, flags and more</small></a></li>
-  <li><a href="africa/"><b data-da="Afrika">Africa</b><small data-da="55 lande, deres hovedstæder, flag og mere">55 countries, their capitals, flags and more</small></a></li>
-  <li><a href="north-america/"><b data-da="Nordamerika">North America</b><small data-da="23 lande, deres hovedstæder, flag og mere">23 countries, their capitals, flags and more</small></a></li>
-  <li><a href="south-america/"><b data-da="Sydamerika">South America</b><small data-da="12 lande, deres hovedstæder, flag og mere">12 countries, their capitals, flags and more</small></a></li>
-  <li><a href="oceania/"><b data-da="Oceanien">Oceania</b><small data-da="14 lande, deres hovedstæder, flag og mere">14 countries, their capitals, flags and more</small></a></li>
-  <li><a href="middle-east/"><b data-da="Det store Mellemøsten">Greater Middle East</b><small data-da="29 lande, deres hovedstæder, flag og mere">29 countries, their capitals, flags and more</small></a></li>
+<ul class="grid">
+  <li><a href="europe/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Europa">Europe</b><small data-da="50 lande">50 countries</small></span></a></li>
+  <li><a href="asia/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Asien">Asia</b><small data-da="50 lande">50 countries</small></span></a></li>
+  <li><a href="africa/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Afrika">Africa</b><small data-da="55 lande">55 countries</small></span></a></li>
+  <li><a href="north-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Nordamerika">North America</b><small data-da="23 lande">23 countries</small></span></a></li>
+  <li><a href="south-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Sydamerika">South America</b><small data-da="12 lande">12 countries</small></span></a></li>
+  <li><a href="oceania/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Oceanien">Oceania</b><small data-da="14 lande">14 countries</small></span></a></li>
+  <li><a href="middle-east/"><span class="icon" aria-hidden="true">🕌</span><span><b data-da="Det store Mellemøsten">Greater Middle East</b><small data-da="29 lande">29 countries</small></span></a></li>
 </ul>
+<p class="hint" data-da="Hver har landene, hovedstæderne, flagene, flag på kortet og de største byer.">Each has the countries, capitals, flags, flags on the map and largest cities.</p>
 <h2 data-da="Lande">Countries</h2>
-<ul>
-  <li><a href="denmark/"><b data-da="Danmark">Denmark</b><small data-da="5 regioner, 98 kommuner og mere">5 regions, 98 municipalities and more</small></a></li>
-  <li><a href="japan/"><b data-da="Japan">Japan</b><small data-da="47 præfekturer, deres hovedstæder og mere">47 prefectures, their capitals and more</small></a></li>
-  <li><a href="usa/"><b data-da="USA">USA</b><small data-da="50 stater, deres hovedstæder og mere">50 states, their capitals and more</small></a></li>
+<ul class="grid">
+  <li><a href="denmark/"><img class="icon flag" src="europe/flag-svg/denmark.svg" alt=""><span><b data-da="Danmark">Denmark</b><small data-da="Regioner, kommuner og mere">Regions, municipalities and more</small></span></a></li>
+  <li><a href="japan/"><img class="icon flag" src="asia/flag-svg/japan.svg" alt=""><span><b data-da="Japan">Japan</b><small data-da="Præfekturer, hovedstæder og mere">Prefectures, capitals and more</small></span></a></li>
+  <li><a href="usa/"><img class="icon flag" src="north-america/flag-svg/usa.svg" alt=""><span><b data-da="USA">USA</b><small data-da="Stater, hovedstæder og mere">States, capitals and more</small></span></a></li>
 </ul>
 <h2 data-da="Andet">Other</h2>
-<ul>
-  <li><a href="example/"><b data-da="Eksempelquiz">Example quiz</b><small data-da="En kort quiz med svarmuligheder">A short multiple-choice quiz</small></a></li>
+<ul class="grid">
+  <li><a href="example/"><span class="icon" aria-hidden="true">❓</span><span><b data-da="Eksempelquiz">Example quiz</b><small data-da="En kort quiz med svarmuligheder">A short multiple-choice quiz</small></span></a></li>
 </ul>
 </body>
 </html>

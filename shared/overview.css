@@ -12,3 +12,32 @@ li a { display: block; margin: .45rem 0; padding: .65rem .9rem; border: 1px soli
 li a:hover, li a:focus-visible { background: #8882; }
 li b { display: block; font-size: 1.1rem; }
 li small { display: block; margin-top: .1rem; opacity: .7; font-size: .9rem; }
+
+/* ---------- the root page (body.home): the daily quiz first, then the places as tiles ---------- */
+.home { --accent: #2f6fde; --accent2: #12a39a; max-width: 44rem; }
+@media (prefers-color-scheme: dark) { .home { --accent: #5b8ff0; --accent2: #2bb8ae; } }
+.home header { margin-bottom: 1.2rem; }
+.home h1 { font-size: 2.2rem; letter-spacing: -.02em; }
+
+.daily { position: relative; padding: 1.2rem 1.3rem 1.3rem; border-radius: 16px; color: #fff;
+         background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 24px #2f6fde40;
+         display: block; text-decoration: none; }
+.daily-top { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.daily .eyebrow { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.daily-date { font-size: .9rem; opacity: .9; }
+.daily-date::first-letter { text-transform: uppercase; }
+.daily h2 { margin: .5rem 0 .2rem; font-size: 1.5rem; text-transform: none; letter-spacing: 0; opacity: 1; font-weight: 700; }
+.daily p { margin: 0 0 .9rem; opacity: .92; }
+.daily .soon { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: #fff3;
+               border: 1px solid #fff6; font-weight: 600; font-size: .9rem; }
+
+.home li a { display: flex; align-items: center; gap: .8rem; margin: 0; height: 100%; box-sizing: border-box;
+             transition: background .15s, border-color .15s, transform .15s; }
+.home li a:hover, .home li a:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.home li a.big { padding: .9rem 1rem; }
+.home li a.big b { font-size: 1.25rem; }
+.home .icon { font-size: 1.7rem; line-height: 1; flex: none; width: 2rem; text-align: center; }
+.home ul.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .6rem; }
+.home ul:not(.grid) li + li { margin-top: .6rem; }
+.home .hint { margin: .5rem 0 0; font-size: .85rem; opacity: .6; }
+.home img.flag { width: 2rem; height: 1.4rem; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px #8884; }
