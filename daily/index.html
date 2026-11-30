@@ -7,7 +7,7 @@
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
 <script src="days.js?v=2"></script>
-<link rel="stylesheet" href="../shared/quiz-core.css?v=3">
+<link rel="stylesheet" href="../shared/quiz-core.css?v=4">
 </head>
 <body>
 <script>
@@ -27,7 +27,8 @@ if (!DAY) {
     <p>${t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
 } else {
   const day = new Date().toLocaleDateString(t("en-GB", "da-DK"), { day: "numeric", month: "short" });
-  document.title = `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`;
+  // The page and the Start box don't say what the quiz is about; the share text does.
+  document.title = `${t("Daily quiz", "Dagens quiz")} ${day}`;
   css(`../shared/${DAY.game}-quiz.css?v=2`);
   (async () => {
     for (const src of DAY.load) await load("../" + src);
@@ -38,11 +39,12 @@ if (!DAY) {
       list: true,
       clock: DAY.clock,
       once: true,
+      shareTitle: `${document.title}: ${t(...DAY.name)}`,
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
     };
-    await load("../shared/quiz-core.js?v=3");
+    await load("../shared/quiz-core.js?v=4");
     await load(`../shared/${DAY.game}-quiz.js?v=2`);
   })();
 }

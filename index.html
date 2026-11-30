@@ -38,9 +38,10 @@
     }
     const st = JSON.parse(localStorage.getItem("daily-" + dailyDate()) || "null");
     $("daily").href = "daily/";
-    $("daily-title").textContent = t(...day.name);
-    $("daily-text").textContent = t(`Against the clock: ${day.clock.start} seconds, +${day.clock.gain} for each right answer, −${day.clock.loss} for each wrong one. One try.`,
-      `Mod uret: ${day.clock.start} sekunder, +${day.clock.gain} for hvert rigtigt svar, −${day.clock.loss} for hvert forkert. Ét forsøg.`);
+    // What the quiz is about stays a surprise until you've played it.
+    $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar");
+    $("daily-text").textContent = t(`You start with ${day.clock.start} seconds, +${day.clock.gain} for each right answer, −${day.clock.loss} for each wrong one. One try.`,
+      `Du starter med ${day.clock.start} sekunder, +${day.clock.gain} for hvert rigtigt svar, −${day.clock.loss} for hvert forkert. Ét forsøg.`);
     $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`)
       : st && st.start ? t("Continue ▸", "Fortsæt ▸") : t("Play ▸", "Spil ▸");
   });

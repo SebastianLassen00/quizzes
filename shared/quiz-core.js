@@ -39,7 +39,8 @@
 // `loss`. The time left is worked out from the saved progress, so a reload or a closed page never
 // stops it. At 0 the game ends; the end screen says how long you lasted.
 // Once only (QUIZ.once = true): no Restart or Play again, and the end screen has no Show answers.
-// The daily quiz uses both, with a key per day.
+// The daily quiz uses both, with a key per day, and QUIZ.shareTitle: the first line of Share
+// when the page's title shouldn't give the quiz away. The Start box hides the game behind it.
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -250,7 +251,7 @@ function shareText() {
   const n = state.found.length, all = n === TOTAL;
   const greens = all ? 10 : Math.min(9, Math.round((n / TOTAL) * 10));
   return [
-    document.title,
+    QUIZ.shareTitle || document.title,
     `${all ? "🏆" : "✅"} ${n}/${TOTAL} · ❌ ${state.wrong || 0} · ⏱ ${duration()}`,
     "🟩".repeat(greens) + "⬜".repeat(10 - greens),
     location.origin + location.pathname,

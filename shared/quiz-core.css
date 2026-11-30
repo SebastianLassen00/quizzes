@@ -50,6 +50,7 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #delta.on { opacity: 1; }
 #delta.gain { color: var(--found); }
 #delta.loss { color: var(--bad); }
+#startbox { background: var(--page); } /* nothing of the game shows before Start */
 #startbox div { max-width: min(86vw, 360px); }
 #startbox p { margin: 8px 0; }
 #startbox button { font-size: 1.15rem; padding: 10px 28px; margin-top: 10px; }
