@@ -13,12 +13,12 @@
 <script src="../cities.js"></script>
 <script>
 const QUIZ = {
-  key: "europe-cities-v1",
+  key: "europe-cities-v2",
   answers: EUROPE_CITIES,
   list: true,
   value: (id) => EUROPE_CITY_POP[id],
   detail: (id) => EUROPE_CITY_DETAIL[id],
-  note: t("Within city limits: each country's latest official count.", "Inden for bygrænsen: hvert lands seneste officielle tal."),
+  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025."),
   prompt: () => t("Name the 10 largest cities of Europe, in any order.", "Nævn Europas 10 største byer, i vilkårlig rækkefølge."),
   label: (id) => EUROPE_CITIES[id][0],
   winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),

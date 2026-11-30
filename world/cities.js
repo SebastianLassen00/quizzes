@@ -2,7 +2,7 @@
 // Population: the UN's World Urbanization Prospects 2025 (file F21, cities by the Degree of
 // Urbanisation), mid-2025. A city is its whole built-up area, wherever the city limits run, counted
 // the same way in every country from population grids. That's why some are larger than their own
-// statistics say, and why the European quiz (which counts within city limits) differs.
+// statistics say.
 const WORLD_CITIES = {
   jakarta: ["Jakarta"],
   dhaka: ["Dhaka", "Dacca"],
