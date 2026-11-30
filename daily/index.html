@@ -27,8 +27,7 @@ if (!DAY) {
     <p>${t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
 } else {
   const day = new Date().toLocaleDateString(t("en-GB", "da-DK"), { day: "numeric", month: "short" });
-  // The page and the Start box don't say what the quiz is about; the share text does.
-  document.title = `${t("Daily quiz", "Dagens quiz")} ${day}`;
+  // The page and the Start box just say "Daily quiz"; the share text adds the date and the theme.
   css(`../shared/${DAY.game}-quiz.css?v=2`);
   (async () => {
     for (const src of DAY.load) await load("../" + src);
@@ -39,7 +38,7 @@ if (!DAY) {
       list: true,
       clock: DAY.clock,
       once: true,
-      shareTitle: `${document.title}: ${t(...DAY.name)}`,
+      shareTitle: `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`,
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
