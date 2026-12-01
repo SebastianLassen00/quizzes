@@ -91,6 +91,9 @@ says what an entry holds). The root page's card reads the same file, links to it
 you've played it. A day is quiz-core in list mode against the clock (`QUIZ.clock`: start seconds,
 + per right answer, − per wrong one) and once only (`QUIZ.once`: no Restart or Play again), saved
 under `daily-<date>`. The clock is worked out from the saved progress, so a reload never stops it.
+From the next day on, a day's quiz is an ordinary one (no clock, no once, its own progress under
+`daily-past-<date>`) at `daily/?day=<date>`; the root page lists those days by itself in a
+fold-out "Daily quizzes" section, so adding a day to `days.js` is all it takes.
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
 keep a cached copy for 10 minutes.
 

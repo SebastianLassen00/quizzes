@@ -6,15 +6,20 @@
 <meta name="robots" content="noindex">
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
-<script src="days.js?v=3"></script>
+<script src="days.js?v=4"></script>
 <link rel="stylesheet" href="../shared/quiz-core.css?v=5">
 </head>
 <body>
 <script>
 // Today's quiz from days.js: load its data, set QUIZ, then the core and the game, in that order.
+// With ?day=<date> of an earlier day: that day's quiz as an ordinary one, without the clock, played
+// as often as you like (its own progress, apart from the daily try). Today's or a later date: no.
 // The shared files carry ?v=N: raise it when they change, or a browser may run a cached old copy
 // (GitHub Pages lets it keep one for 10 minutes).
-const DAY_KEY = dailyDate(), DAY = DAILY[DAY_KEY];
+const ASKED = new URLSearchParams(location.search).get("day");
+const PAST = !!ASKED && ASKED < dailyDate();
+const DAY_KEY = PAST ? ASKED : dailyDate();
+const DAY = ASKED && !PAST ? null : DAILY[DAY_KEY];
 const load = (src) => new Promise((ok, fail) => {
   const s = document.createElement("script");
   s.src = src; s.onload = ok; s.onerror = fail;
@@ -22,26 +27,29 @@ const load = (src) => new Promise((ok, fail) => {
 });
 const css = (href) => document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${href}">`);
 document.title = t("Daily quiz", "Dagens quiz"); // set here: lang.js would reset a data-da title once the page has loaded
-if (!DAY) {
-  document.body.innerHTML = `<div id="win"><div><h2>${t("No quiz today", "Ingen quiz i dag")}</h2>
-    <p>${t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
+if (ASKED === dailyDate()) location.replace("./"); // today's is the daily one
+else if (!DAY) {
+  document.body.innerHTML = `<div id="win"><div><h2>${ASKED ? t("No such quiz", "Den quiz findes ikke") : t("No quiz today", "Ingen quiz i dag")}</h2>
+    <p>${ASKED ? "" : t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
 } else {
-  const day = new Date().toLocaleDateString(t("en-GB", "da-DK"), { day: "numeric", month: "short" });
-  // The page and the Start box just say "Daily quiz"; the share text adds the date and the theme.
+  const day = dailyDateText(DAY_KEY, { day: "numeric", month: "short" });
+  // Today's: the page and the Start box just say "Daily quiz"; the share text adds the date and
+  // the theme. An earlier day's: the theme is no secret any more.
+  if (PAST) document.title = `${t(...DAY.name)} (${day})`;
   css(`../shared/${DAY.game}-quiz.css?v=3`);
   (async () => {
     for (const src of DAY.load) await load(`../${src}?v=3`); // map data changes too (the equator)
     const all = new Function(`return ${DAY.answers}`)();
     const answers = DAY.ids ? Object.fromEntries(DAY.ids.map((id) => [id, all[id]])) : all;
     window.QUIZ = {
-      key: `daily-${DAY_KEY}`,
+      key: PAST ? `daily-past-${DAY_KEY}` : `daily-${DAY_KEY}`,
       answers,
       list: true,
-      clock: DAY.clock,
-      once: true,
+      clock: PAST ? null : DAY.clock,
+      once: !PAST,
       blank: DAY.blank,
       lines: DAY.lines,
-      shareTitle: `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`,
+      shareTitle: PAST ? document.title : `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`,
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title data-da="Quizzer">Quizzes</title>
 <script src="shared/lang.js"></script>
-<link rel="stylesheet" href="shared/overview.css?v=3">
+<link rel="stylesheet" href="shared/overview.css?v=4">
 </head>
 <body class="home">
 <header>
@@ -25,10 +25,25 @@
   <p id="daily-text"></p>
   <span class="soon" id="daily-badge"></span>
 </a>
-<script src="daily/days.js?v=3"></script>
+<!-- Earlier days' quizzes, as ordinary quizzes (no clock): filled in from daily/days.js. -->
+<details class="past" id="past" hidden>
+  <summary><span data-da="Daglige quizzer">Daily quizzes</span> <small id="past-count"></small></summary>
+  <ul class="grid" id="past-list"></ul>
+</details>
+<script src="daily/days.js?v=4"></script>
 <script>
   addEventListener("DOMContentLoaded", () => {
     const $ = (id) => document.getElementById(id), day = DAILY[dailyDate()];
+    const past = pastDailies();
+    $("past").hidden = !past.length;
+    $("past-count").textContent = `(${past.length})`;
+    for (const key of past) {
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="daily/?day=${key}"><span class="icon" aria-hidden="true">📅</span><span><b></b><small></small></span></a>`;
+      li.querySelector("b").textContent = t(...DAILY[key].name);
+      li.querySelector("small").textContent = dailyDateText(key);
+      $("past-list").append(li);
+    }
     $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });
     if (!day) {
       $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag");

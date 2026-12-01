@@ -1,6 +1,8 @@
 // The daily quizzes, by date: the player's own local date, so a new one starts at their midnight.
 // Every player gets the same quiz that day and can play it once (QUIZ.once); a day with no entry
-// shows "No quiz today". Used by daily/index.html and by the card on the root page.
+// shows "No quiz today". From the next day on, it's an ordinary quiz (no clock, play it as often as
+// you like) at daily/?day=<date>, listed by the root page under "Daily quizzes".
+// Used by daily/index.html and by the root page.
 //   name     [English, Danish]: what the quiz is
 //   prompt   [English, Danish]: the line above the input
 //   load     data scripts, from the site root, that define the answers (and the map for "map")
@@ -40,3 +42,8 @@ const DAILY = {
 function dailyDate(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+// The days whose daily quiz is over, newest first: they're ordinary quizzes now.
+const pastDailies = () => Object.keys(DAILY).filter((k) => k < dailyDate()).sort().reverse();
+// A date key as "Monday 30 November 2026" in the page's language.
+const dailyDateText = (key, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) =>
+  new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK"), opts);

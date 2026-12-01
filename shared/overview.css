@@ -44,3 +44,13 @@ li small { display: block; margin-top: .1rem; opacity: .7; font-size: .9rem; }
 .daily[href] { cursor: pointer; transition: transform .15s, box-shadow .15s; }
 .daily[href]:hover, .daily[href]:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 30px #2f6fde55; }
 .daily[href] .soon { background: #fff; color: #1d4fb0; border-color: #fff; }
+/* Earlier days' daily quizzes: a fold-out list under the daily card. */
+.home details.past { margin-top: .9rem; }
+.home details.past summary { cursor: pointer; padding: .55rem .9rem; border: 1px solid #8885; border-radius: 10px;
+                             font-weight: 600; list-style: none; display: flex; align-items: center; gap: .4rem; }
+.home details.past summary::-webkit-details-marker { display: none; }
+.home details.past summary::before { content: "▸"; transition: transform .15s; display: inline-block; }
+.home details.past[open] summary::before { transform: rotate(90deg); }
+.home details.past summary:hover { border-color: var(--accent); }
+.home details.past summary small { font-weight: 400; opacity: .6; }
+.home details.past ul { margin-top: .6rem; }
