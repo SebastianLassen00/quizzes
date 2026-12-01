@@ -306,8 +306,7 @@ function initQuiz(h = {}) {
 ${CLOCK && !state.start ? `<div id="startbox"><div>
   <h2>${document.title}</h2>
   <p>${QUIZ.rules || t(`You start with ${CLOCK.start} seconds. A right answer gives ${CLOCK.gain} more, a wrong one takes ${CLOCK.loss}.`,
-    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`)}
-    ${CLOCK.max ? t(`You can't have more than ${clockText(CLOCK.max * 1000)} left.`, `Du kan højst have ${clockText(CLOCK.max * 1000)} tilbage.`) : ""}</p>
+    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`)}</p>
   ${ONCE ? `<p>${t("You can play it once.", "Du kan spille den én gang.")}</p>` : ""}
   <button id="go">${t("Start", "Start")}</button>
 </div></div>` : ""}
