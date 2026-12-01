@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title data-da="Quizzer">Quizzes</title>
 <script src="shared/lang.js"></script>
-<link rel="stylesheet" href="shared/overview.css?v=4">
+<link rel="stylesheet" href="shared/overview.css?v=5">
 </head>
 <body class="home">
 <header>
@@ -42,6 +42,16 @@
       li.innerHTML = `<a href="daily/?day=${key}"><span class="icon" aria-hidden="true">📅</span><span><b></b><small></small></span></a>`;
       li.querySelector("b").textContent = t(...DAILY[key].name);
       li.querySelector("small").textContent = dailyDateText(key);
+      // Your try on the day it was the daily quiz, if you played it.
+      const st = JSON.parse(localStorage.getItem("daily-" + key) || "null");
+      if (st && st.end) {
+        const ids = DAILY[key].ids, n = st.found.length + (ids ? `/${ids.length}` : "");
+        const s = Math.round((st.end - st.start) / 1000), time = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+        const r = document.createElement("small");
+        r.className = "result";
+        r.textContent = t(`Your daily result: ${n} named · ❌ ${st.wrong || 0} · ⏱ ${time}`, `Dit resultat den dag: ${n} nævnt · ❌ ${st.wrong || 0} · ⏱ ${time}`);
+        li.querySelector("small").after(r);
+      }
       $("past-list").append(li);
     }
     $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });

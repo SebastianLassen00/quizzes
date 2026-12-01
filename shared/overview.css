@@ -54,3 +54,4 @@ li small { display: block; margin-top: .1rem; opacity: .7; font-size: .9rem; }
 .home details.past summary:hover { border-color: var(--accent); }
 .home details.past summary small { font-weight: 400; opacity: .6; }
 .home details.past ul { margin-top: .6rem; }
+.home small.result { opacity: .85; font-weight: 600; }
