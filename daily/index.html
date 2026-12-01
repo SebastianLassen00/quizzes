@@ -33,8 +33,8 @@ else if (!DAY) {
     <p>${ASKED ? "" : t("Come back tomorrow.", "Kom tilbage i morgen.")}</p><a href="../">${t("← All quizzes", "← Alle quizzer")}</a></div></div>`;
 } else {
   const day = dailyDateText(DAY_KEY, { day: "numeric", month: "short" });
-  // Today's: the page and the Start box just say "Daily quiz"; the share text adds the date and
-  // the theme. An earlier day's: the theme is no secret any more.
+  // Today's: the page and the Start box just say "Daily quiz", and the share text adds only the
+  // date: the theme stays a secret. An earlier day's shows its theme everywhere.
   if (PAST) document.title = `${t(...DAY.name)} (${day})`;
   css(`../shared/${DAY.game}-quiz.css?v=3`);
   (async () => {
@@ -49,7 +49,7 @@ else if (!DAY) {
       once: !PAST,
       blank: DAY.blank,
       lines: DAY.lines,
-      shareTitle: PAST ? document.title : `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`,
+      shareTitle: PAST ? document.title : `${t("Daily quiz", "Dagens quiz")} ${day}`, // today's: no theme, no spoilers
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
