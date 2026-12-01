@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
-<script src="days.js?v=4"></script>
+<script src="days.js?v=5"></script>
 <link rel="stylesheet" href="../shared/quiz-core.css?v=5">
 </head>
 <body>
@@ -45,7 +45,7 @@ else if (!DAY) {
       key: PAST ? `daily-past-${DAY_KEY}` : `daily-${DAY_KEY}`,
       answers,
       list: true,
-      clock: PAST ? null : DAY.clock,
+      clock: PAST ? null : dailyClock(DAY),
       once: !PAST,
       blank: DAY.blank,
       lines: DAY.lines,
@@ -54,7 +54,7 @@ else if (!DAY) {
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
     };
-    await load("../shared/quiz-core.js?v=5");
+    await load("../shared/quiz-core.js?v=7");
     await load(`../shared/${DAY.game}-quiz.js?v=3`);
   })();
 }

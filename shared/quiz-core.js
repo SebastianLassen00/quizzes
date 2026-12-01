@@ -34,10 +34,10 @@
 // List mode (QUIZ.list = true): nothing is asked for in turn. The box stays open with the prompt
 // and the input, and any open answer typed counts (one already found just says so).
 //
-// Against the clock (QUIZ.clock = { start, gain, loss } in seconds, with list mode): a Start box
-// first, then the clock runs from `start`; each right answer adds `gain`, each wrong one takes
-// `loss`. The time left is worked out from the saved progress, so a reload or a closed page never
-// stops it. At 0 the game ends; the end screen says how long you lasted.
+// Against the clock (QUIZ.clock = { start, gain, loss, max? } in seconds, with list mode): a Start
+// box first, then the clock runs from `start`; each right answer adds `gain` (but never past `max`
+// left), each wrong one takes `loss`. The deadline is saved with the progress, so a reload or a
+// closed page never stops the clock. At 0 the game ends; the end screen says how long you lasted.
 // Once only (QUIZ.once = true): no Restart or Play again, and the end screen has no Show answers.
 // The daily quiz uses both, with a key per day, and QUIZ.shareTitle: the first line of Share
 // when the page's title shouldn't give the quiz away. The Start box hides the game behind it.
@@ -100,7 +100,7 @@ function check(input, id) {
 const CLOCK = QUIZ.clock || null;
 const ONCE = !!QUIZ.once;
 // state.start: when the game began (against the clock: when Start was pressed; unset before);
-// state.last: the time of the last answer, against the clock.
+// state.last: the time of the last answer, and state.deadline: when the time runs out (against the clock).
 let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || (CLOCK ? { found: [] } : { found: [], start: Date.now() });
 const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
 const isFound = (id) => state.found.includes(id);
@@ -151,17 +151,18 @@ function tap(id) {
 }
 // A wrong guess: counted (saved with the progress, shown on the end screen and in Share) and shaken.
 function miss() {
+  if (CLOCK) addTime(-CLOCK.loss); // first: an older save works the deadline out from the counts
   state.wrong = (state.wrong || 0) + 1;
-  if (CLOCK) state.last = Date.now();
   save(); shake();
-  if (CLOCK) { flash(-CLOCK.loss); tick(); }
+  if (CLOCK) tick();
 }
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
 function correct(result, id = selected) {
   const label = QUIZ.label(id);
+  if (CLOCK) addTime(CLOCK.gain); // first: an older save works the deadline out from the counts
   state.found.push(id);
-  if (CLOCK) { state.last = Date.now(); flash(CLOCK.gain); }
   save();
+  tick(); // show the new time at once
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt")}: ${label}`);
   if (state.found.length === TOTAL) { end(); return; }
   if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); repaint(); return; }
@@ -183,8 +184,17 @@ function repaint() {
 }
 
 // ---------- the clock ----------
-// When the time runs out: the start, plus every gain, minus every loss.
-const deadline = () => state.start + 1000 * (CLOCK.start + CLOCK.gain * state.found.length - CLOCK.loss * (state.wrong || 0));
+// When the time runs out. (Progress saved before the deadline was: the start, plus every gain,
+// minus every loss.)
+const deadline = () => state.deadline ??
+  state.start + 1000 * (CLOCK.start + CLOCK.gain * state.found.length - CLOCK.loss * (state.wrong || 0));
+// Move the deadline by `seconds` (never past `max` from now) and flash what it really moved.
+function addTime(seconds) {
+  const was = deadline(), now = Date.now();
+  state.deadline = Math.min(was + seconds * 1000, CLOCK.max ? now + CLOCK.max * 1000 : Infinity);
+  state.last = now;
+  flash(Math.round((state.deadline - was) / 1000));
+}
 const clockText = (ms) => { const s = Math.ceil(Math.max(0, ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 function tick() {
   if (!CLOCK) return;
@@ -201,12 +211,13 @@ function tick() {
 let flashTimer;
 function flash(seconds) {
   const d = $("delta");
-  d.textContent = seconds > 0 ? `+${seconds}` : `−${-seconds}`;
-  d.className = seconds > 0 ? "on gain" : "on loss";
+  d.textContent = seconds >= 0 ? `+${seconds}` : `−${-seconds}`;
+  d.className = seconds >= 0 ? "on gain" : "on loss";
   clearTimeout(flashTimer); flashTimer = setTimeout(() => (d.className = ""), 900);
 }
 function begin() {
-  state = { found: [], wrong: 0, start: Date.now() }; save();
+  const now = Date.now();
+  state = { found: [], wrong: 0, start: now, deadline: now + CLOCK.start * 1000 }; save();
   $("startbox").remove();
   $("answer").disabled = false;
   $("answer").focus({ preventScroll: true });
@@ -295,7 +306,8 @@ function initQuiz(h = {}) {
 ${CLOCK && !state.start ? `<div id="startbox"><div>
   <h2>${document.title}</h2>
   <p>${QUIZ.rules || t(`You start with ${CLOCK.start} seconds. A right answer gives ${CLOCK.gain} more, a wrong one takes ${CLOCK.loss}.`,
-    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`)}</p>
+    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`)}
+    ${CLOCK.max ? t(`You can't have more than ${clockText(CLOCK.max * 1000)} left.`, `Du kan højst have ${clockText(CLOCK.max * 1000)} tilbage.`) : ""}</p>
   ${ONCE ? `<p>${t("You can play it once.", "Du kan spille den én gang.")}</p>` : ""}
   <button id="go">${t("Start", "Start")}</button>
 </div></div>` : ""}
@@ -335,6 +347,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   if (!FIND) $("form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!input.value.trim()) return;
+    if (CLOCK) { tick(); if (isOver()) return; } // the time may have run out since the last tick
     if (LIST) {
       if (isOver()) return;
       const m = matchAny(input.value);

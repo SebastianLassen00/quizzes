@@ -89,7 +89,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 `daily/index.html` plays today's entry in `daily/days.js` (by the player's local date; its header
 says what an entry holds). The root page's card reads the same file, links to it and says whether
 you've played it. A day is quiz-core in list mode against the clock (`QUIZ.clock`: start seconds,
-+ per right answer, − per wrong one) and once only (`QUIZ.once`: no Restart or Play again), saved
++ per right answer, − per wrong one, never more than `max` left: 60 s by `dailyClock()`) and once only (`QUIZ.once`: no Restart or Play again), saved
 under `daily-<date>`. The clock is worked out from the saved progress, so a reload never stops it.
 From the next day on, a day's quiz is an ordinary one (no clock, no once, its own progress under
 `daily-past-<date>`) at `daily/?day=<date>`; the root page lists those days by itself in a

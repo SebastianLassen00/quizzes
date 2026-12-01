@@ -9,7 +9,8 @@
 //   answers  the name of the answers object those scripts define, e.g. "EUROPE"
 //   ids      optional: only these of them are asked for (the rest of the map stays plain land)
 //   game     "map" (shared/map-quiz.js) or "list" (shared/list-quiz.js)
-//   clock    { start, gain, loss } in seconds (see quiz-core.js)
+//   clock    { start, gain, loss, max? } in seconds (see quiz-core.js); max (the most time you
+//            can have left) is 60 unless the day says otherwise: see dailyClock()
 //   blank    optional, map: no borders until a country is answered (see map-quiz.js)
 //   lines    optional, map: lines to draw, e.g. ["equator"]
 // The world's names come from every region: load them all, then world/world.js (WORLD_DATA).
@@ -47,3 +48,5 @@ const pastDailies = () => Object.keys(DAILY).filter((k) => k < dailyDate()).sort
 // A date key as "Monday 30 November 2026" in the page's language.
 const dailyDateText = (key, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) =>
   new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK"), opts);
+// A day's clock, with the daily rule that you can never have more than a minute left.
+const dailyClock = (day) => ({ max: 60, ...day.clock });
