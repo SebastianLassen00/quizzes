@@ -6,12 +6,19 @@
 //   which sets `MAP`), shared/quiz-core.js, then this file; plus quiz-core.css and map-quiz.css.
 // MAP = { w, h, other: "<path d>", countries: { id: { d: "<path d>", dot?: [x, y] } } }
 //   `other` is land drawn grey and not clickable. `dot` marks a place too small to click.
-// Every id in QUIZ.answers must be a country in MAP.
+// Every id in QUIZ.answers must be a country in MAP. Countries in MAP that aren't answers are drawn
+// as plain land, like `other`, so a quiz can ask for a few countries of a bigger map.
+// Options in QUIZ:
+//   blank   true: no borders until a country is answered. All land is one plain colour, nothing
+//           can be hovered or tapped, and a small place's dot shows only once it's answered.
+//   lines   lines to draw across the map, e.g. ["equator"] (needs MAP.equator, the y it runs at)
 
 document.body.insertAdjacentHTML("afterbegin", `
 <svg id="map" xmlns="http://www.w3.org/2000/svg">
   <path id="other"></path>
+  <g id="rest"></g>
   <g id="countries"></g>
+  <g id="lines"></g>
   <g id="dots"></g>
 </svg>`);
 
@@ -19,6 +26,20 @@ document.body.insertAdjacentHTML("afterbegin", `
 const NS = "http://www.w3.org/2000/svg";
 const svg = $("map");
 $("other").setAttribute("d", MAP.other);
+if (QUIZ.blank) document.body.classList.add("blank");
+for (const [id, c] of Object.entries(MAP.countries)) {
+  if (id in ANSWERS) continue;
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", c.d);
+  $("rest").append(p);
+}
+for (const name of QUIZ.lines || []) {
+  const y = MAP[name], l = document.createElementNS(NS, "line");
+  l.setAttribute("x1", -MAP.w); l.setAttribute("x2", 2 * MAP.w);
+  l.setAttribute("y1", y); l.setAttribute("y2", y);
+  l.setAttribute("class", "line " + name);
+  $("lines").append(l);
+}
 const shapes = {}; // id -> elements to colour
 for (const id of IDS) {
   const c = MAP.countries[id];
@@ -34,7 +55,7 @@ for (const id of IDS) {
     hit.setAttribute("cx", c.dot[0]); hit.setAttribute("cy", c.dot[1]);
     hit.setAttribute("class", "hit"); hit.dataset.id = id;
     $("dots").append(dot, hit);
-    shapes[id].push(dot);
+    shapes[id].push(dot, hit);
   }
 }
 

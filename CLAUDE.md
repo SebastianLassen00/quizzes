@@ -33,7 +33,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   end screen with Share and Show answers. It counts wrong guesses too (saved, shown at the end
   and in Share).
   Its header says what a page's `QUIZ` must contain.
-- `shared/map-quiz.js` + `.css`: the map game (drawing, zoom/pan, centring on the next place).
+- `shared/map-quiz.js` + `.css`: the map game (drawing, zoom/pan, centring on the next place). Options: `QUIZ.blank`
+  (no borders until a country is answered) and `QUIZ.lines` (e.g. `["equator"]`, at `MAP.equator`,
+  which `tools/world-map.mjs` writes). A map's countries that aren't answers are drawn as plain land.
 - `shared/flag-quiz.js` + `.css`: the flag game (big flag, overview tiles, Skip). The outline
   quizzes are this game too: `shared/outline.js` turns a country's outline into the picture.
 - `shared/globe-quiz.js` + `.css`: the map game on a globe you turn, projected live with d3-geo.

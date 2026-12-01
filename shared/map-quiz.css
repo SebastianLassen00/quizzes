@@ -11,3 +11,15 @@ path, circle { vector-effect: non-scaling-stroke; }
 .found { fill: var(--found); }
 .shown { fill: var(--missed); }
 .sel { fill: var(--sel); }
+
+/* Countries of the map that aren't asked for: plain land, like `other`. */
+#rest path { fill: var(--other); stroke: var(--line); stroke-width: .4; pointer-events: none; }
+/* Lines across the map (QUIZ.lines), e.g. the equator. */
+.line { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* QUIZ.blank: all land one colour with no borders until a country is answered. The stroke in the
+   land's own colour hides the hairline seams between neighbours. */
+.blank #other, .blank #rest path, .blank .c:not(.found):not(.shown) { fill: var(--land); stroke: var(--land); stroke-width: .7; }
+.blank .c:not(.found):not(.shown), .blank .dot:not(.found):not(.shown), .blank .hit:not(.found):not(.shown) { pointer-events: none; }
+.blank .dot:not(.found):not(.shown), .blank .hit:not(.found):not(.shown) { display: none; }
+.blank .c:hover { filter: none; }
+.hit.found, .hit.shown, .hit.sel { fill: transparent; } /* a dot's tap target stays invisible */

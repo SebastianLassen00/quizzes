@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
-<script src="days.js?v=2"></script>
-<link rel="stylesheet" href="../shared/quiz-core.css?v=4">
+<script src="days.js?v=3"></script>
+<link rel="stylesheet" href="../shared/quiz-core.css?v=5">
 </head>
 <body>
 <script>
@@ -28,23 +28,26 @@ if (!DAY) {
 } else {
   const day = new Date().toLocaleDateString(t("en-GB", "da-DK"), { day: "numeric", month: "short" });
   // The page and the Start box just say "Daily quiz"; the share text adds the date and the theme.
-  css(`../shared/${DAY.game}-quiz.css?v=2`);
+  css(`../shared/${DAY.game}-quiz.css?v=3`);
   (async () => {
-    for (const src of DAY.load) await load("../" + src);
-    const answers = new Function(`return ${DAY.answers}`)();
+    for (const src of DAY.load) await load(`../${src}?v=3`); // map data changes too (the equator)
+    const all = new Function(`return ${DAY.answers}`)();
+    const answers = DAY.ids ? Object.fromEntries(DAY.ids.map((id) => [id, all[id]])) : all;
     window.QUIZ = {
       key: `daily-${DAY_KEY}`,
       answers,
       list: true,
       clock: DAY.clock,
       once: true,
+      blank: DAY.blank,
+      lines: DAY.lines,
       shareTitle: `${t("Daily quiz", "Dagens quiz")} ${day}: ${t(...DAY.name)}`,
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
     };
-    await load("../shared/quiz-core.js?v=4");
-    await load(`../shared/${DAY.game}-quiz.js?v=2`);
+    await load("../shared/quiz-core.js?v=5");
+    await load(`../shared/${DAY.game}-quiz.js?v=3`);
   })();
 }
 </script>

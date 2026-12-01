@@ -70,6 +70,7 @@ function build(proj, W, H, file, about) {
     out.countries[id] = c;
   }
   out.other = compact(path(merge(topo, other)) || '');
+  out.equator = Math.round(proj([0, 0])[1] * 10) / 10; // the equator's y: a straight line on both maps
   const ids = new Set([...Object.values(SRC), ...Object.keys(MADE_UP)]);
   const missing = [...ids].filter((id) => !out.countries[id] || !out.countries[id].d);
   const json = JSON.stringify(out);
