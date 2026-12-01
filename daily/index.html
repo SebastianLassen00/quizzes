@@ -54,7 +54,7 @@ else if (!DAY) {
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
     };
-    await load("../shared/quiz-core.js?v=8");
+    await load("../shared/quiz-core.js?v=9");
     await load(`../shared/${DAY.game}-quiz.js?v=3`);
   })();
 }

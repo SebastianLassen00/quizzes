@@ -38,7 +38,7 @@
 // box first, then the clock runs from `start`; each right answer adds `gain` (but never past `max`
 // left), each wrong one takes `loss`. The deadline is saved with the progress, so a reload or a
 // closed page never stops the clock. At 0 the game ends; the end screen says how long you lasted.
-// Once only (QUIZ.once = true): no Restart or Play again, and the end screen has no Show answers.
+// Once only (QUIZ.once = true): no Restart or Play again. Show answers is still there once it's over.
 // The daily quiz uses both, with a key per day, and QUIZ.shareTitle: the first line of Share
 // when the page's title shouldn't give the quiz away. The Start box hides the game behind it.
 
@@ -248,7 +248,7 @@ function showEnd() {
   const n = state.found.length, all = n === TOTAL;
   $("wintitle").textContent = all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`);
   $("wintime").textContent = (CLOCK ? t("You lasted ", "Du holdt ") : t("Time: ", "Tid: ")) + duration() + " · " + mistakes();
-  $("reveal").textContent = all || state.shown || ONCE ? t("Close", "Luk") : t("Show answers", "Vis svarene");
+  $("reveal").textContent = all || state.shown ? t("Close", "Luk") : t("Show answers", "Vis svarene");
   $("win").hidden = false;
 }
 function setEndButton() {
@@ -372,7 +372,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   }
   if (ONCE) $("restart").remove(); else $("again").onclick = restart;
   $("share").onclick = share;
-  $("reveal").onclick = () => { if (!ONCE) state.shown = true; save(); $("win").hidden = true; repaint(); };
+  $("reveal").onclick = () => { state.shown = true; save(); $("win").hidden = true; repaint(); };
   if (CLOCK) {
     if (!state.start) { input.disabled = true; $("go").onclick = begin; }
     setInterval(tick, 200);
