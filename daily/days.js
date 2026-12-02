@@ -51,7 +51,6 @@ const DAILY = {
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
-    blank: true,
     route: { from: "poland", to: "northkorea" },
   },
 };
