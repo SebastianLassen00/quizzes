@@ -32,9 +32,6 @@ addNames(CHINA, {
 }, "zh", true);
 // Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(CHINA, { innermongolia: "Indre Mongoliet", hongkong: "Hongkong", macau: "Macao" });
-// Shown with Taiwan's name once it's answered.
-const CHINA_NOTE = { taiwan: () => t("claimed by the PRC, governed separately", "gøres krav på af Kina, styres for sig", "中华人民共和国主张主权，但单独治理", "中華人民共和国が領有を主張、別個に統治") };
-const chinaLabel = (id, text) => (CHINA_NOTE[id] ? `${text} (${CHINA_NOTE[id]()})` : text);
 // Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
 addNames(CHINA, {
   anhui: "安徽", beijing: ["北京", "ペキン"], chongqing: "重慶", fujian: "福建", gansu: "甘粛",
