@@ -85,8 +85,8 @@ function build(proj, W, H, file, about) {
 // Land borders, for the route quiz (shared/route-quiz.js), between the parts of countries: a part
 // is a piece of a country you can cross over land without leaving it, so Kaliningrad is a part
 // of Russia apart from the mainland. Two parts are neighbours when their shapes share a border
-// line in the source data; sea crossings don't count. A country's largest part is named by its
-// id, the others id#1, id#2, ... by size. Parts with no land neighbours are left out.
+// line in the source data; sea crossings don't count. Islands with no land border are left out;
+// of the parts left, a country's largest is named by its id, the others id#1, id#2, ... by size.
 // Written to world/borders.js.
 {
   const polys = []; // every polygon of a quiz country: its id, its border lines (arcs) and area
@@ -111,12 +111,18 @@ function build(proj, W, H, file, about) {
       if (polys[i].id === polys[j].id) root[find(i)] = find(j);
   const parts = {}; // root -> { id, area }
   polys.forEach((p, i) => { const r = find(i); (parts[r] ??= { id: p.id, area: 0 }).area += p.area; });
+  // Islands (any part with no land border to another country) never matter on a route: leave them
+  // out before naming, so the parts that are left are numbered 1, 2, ... among themselves.
+  const bordered = new Set();
+  for (const owners of Object.values(byArc))
+    for (const i of owners) for (const j of owners)
+      if (polys[i].id !== polys[j].id) bordered.add(find(i));
   // Parts joined by a road over the water, as if they were one: Turkey's two sides of the Bosporus.
   const JOINED = { 'turkey#1': 'turkey' };
   const name = {};
   const ids = [...new Set(Object.values(parts).map((p) => p.id))];
   for (const id of ids) {
-    Object.keys(parts).filter((r) => parts[r].id === id).sort((a, b) => parts[b].area - parts[a].area)
+    Object.keys(parts).filter((r) => parts[r].id === id && bordered.has(+r)).sort((a, b) => parts[b].area - parts[a].area)
       .forEach((r, k) => { const n = k ? `${id}#${k}` : id; name[r] = JOINED[n] ?? n; });
   }
   const out = {};
