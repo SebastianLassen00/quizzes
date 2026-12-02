@@ -56,10 +56,10 @@ Object.assign(QUIZ, {
   allowed: (id) => borders(reached(), id),
   notAllowed: (id) => t(`${QUIZ.label(id)} doesn't border your route`, `${QUIZ.label(id)} grænser ikke op til din rute`,
     `${QUIZ.label(id)}与你的路线不接壤`, `${QUIZ.label(id)}はあなたのルートと接していません`),
-  // A country you've only partly reached (Kaliningrad but not the rest of Russia) says so.
+  // A country whose main part you haven't reached (Kaliningrad but not the rest of Russia) says so.
+  // A far-off piece (French Guiana) doesn't matter.
   okText: (id) => {
-    const r = reached();
-    return partsOf(id).every((p) => r.includes(p)) ? QUIZ.label(id)
+    return !(id in BORDERS) || reached().includes(id) ? QUIZ.label(id)
       : t(`${QUIZ.label(id)}, only the part next to your route`, `${QUIZ.label(id)}, kun den del, der grænser op til din rute`,
         `${QUIZ.label(id)}，仅与你路线相邻的部分`, `${QUIZ.label(id)}（ルートに接する部分のみ）`);
   },

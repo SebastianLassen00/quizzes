@@ -15,6 +15,8 @@
 //            the other over land, one neighbouring country at a time. Load world/borders.js too. No clock: the score is how few
 //            countries you need, and the wrong guesses.
 //   blank    optional, map: no borders until a country is answered (see map-quiz.js)
+//   version  optional: raise it when a day's quiz is changed on the day, so earlier tries of it
+//            (saved under the old key, see dailyKey) don't count and everyone plays it fresh
 //   lines    optional, map: lines to draw, e.g. ["equator"]
 // The world's names come from every region: load them all, then world/world.js (WORLD_DATA).
 const WORLD_DATA = ["europe", "asia", "africa", "north-america", "south-america", "oceania"]
@@ -43,17 +45,20 @@ const DAILY = {
     clock: { start: 20, gain: 5, loss: 5 },
   },
   "2026-12-02": {
-    name: ["From Poland to North Korea", "Fra Polen til Nordkorea", "从波兰到朝鲜", "ポーランドから北朝鮮へ"],
-    prompt: ["Start in Poland and reach North Korea: name a country bordering your route so far.",
-             "Start i Polen og nå Nordkorea: nævn et land, der grænser op til din rute indtil nu.",
-             "从波兰出发到达朝鲜：说出一个与你目前路线接壤的国家。",
-             "ポーランドから北朝鮮へ：今のルートと国境を接する国を答えてください。"],
+    name: ["From Portugal to North Korea", "Fra Portugal til Nordkorea", "从葡萄牙到朝鲜", "ポルトガルから北朝鮮へ"],
+    prompt: ["Start in Portugal and reach North Korea: name a country bordering your route so far.",
+             "Start i Portugal og nå Nordkorea: nævn et land, der grænser op til din rute indtil nu.",
+             "从葡萄牙出发到达朝鲜：说出一个与你目前路线接壤的国家。",
+             "ポルトガルから北朝鮮へ：今のルートと国境を接する国を答えてください。"],
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
-    route: { from: "poland", to: "northkorea" },
+    route: { from: "portugal", to: "northkorea" },
+    version: 2, // it was Poland to North Korea at first: a fresh try for everyone
   },
 };
+// Where a day's daily try is saved.
+const dailyKey = (date) => `daily-${date}` + (DAILY[date] && DAILY[date].version ? `-v${DAILY[date].version}` : "");
 function dailyDate(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
