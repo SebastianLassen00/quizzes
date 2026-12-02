@@ -18,6 +18,8 @@
 //   version  optional: raise it when a day's quiz is changed on the day, so earlier tries of it
 //            (saved under the old key, see dailyKey) don't count and everyone plays it fresh
 //   lines    optional, map: lines to draw, e.g. ["equator"]
+//   outlined optional, map: countries that aren't answers but are drawn with their borders, marked
+//   focus    optional, map: countries to open the map on (see map-quiz.js)
 // The world's names come from every region: load them all, then world/world.js (WORLD_DATA).
 const WORLD_DATA = ["europe", "asia", "africa", "north-america", "south-america", "oceania"]
   .flatMap((r) => [`${r}/names.js`, `${r}/capitals.js`]).concat("world/world.js");
@@ -45,6 +47,22 @@ const DAILY = {
     clock: { start: 20, gain: 5, loss: 5 },
   },
   "2026-12-02": {
+    name: ["Name China's neighbours", "Nævn Kinas nabolande", "说出中国的邻国", "中国の隣国を答える"],
+    prompt: ["Name a country that borders China.", "Nævn et land, der grænser op til Kina.",
+             "说出一个与中国接壤的国家。", "中国と国境を接する国を答えてください。"],
+    load: [...WORLD_DATA, "world/map.js"],
+    answers: "WORLD",
+    // China's 14 land neighbours (world/borders.js agrees).
+    ids: ["afghanistan", "bhutan", "india", "kazakhstan", "kyrgyzstan", "laos", "mongolia", "myanmar",
+          "nepal", "northkorea", "pakistan", "russia", "tajikistan", "vietnam"],
+    game: "map",
+    blank: true,
+    outlined: ["china"],
+    focus: ["china"],
+    clock: { start: 20, gain: 5, loss: 5 },
+    version: 3, // it was a route quiz at first (now 3 December's): a fresh try for everyone
+  },
+  "2026-12-03": {
     name: ["From Portugal to North Korea", "Fra Portugal til Nordkorea", "从葡萄牙到朝鲜", "ポルトガルから北朝鮮へ"],
     prompt: ["Start in Portugal and reach North Korea: name a country bordering your route so far.",
              "Start i Portugal og nå Nordkorea: nævn et land, der grænser op til din rute indtil nu.",
@@ -54,7 +72,6 @@ const DAILY = {
     answers: "WORLD",
     game: "map",
     route: { from: "portugal", to: "northkorea" },
-    version: 2, // it was Poland to North Korea at first: a fresh try for everyone
   },
 };
 // Where a day's daily try is saved.

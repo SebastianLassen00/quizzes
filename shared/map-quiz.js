@@ -13,6 +13,8 @@
 //           can be hovered or tapped, and a small place's dot shows only once it's answered.
 //   lines   lines to draw across the map, e.g. ["equator"] (needs MAP.equator, the y it runs at)
 //   focus   ids to open the map on (and go back to with Reset view), instead of the whole map
+//   outlined ids of countries that aren't answers but are drawn with their borders and marked
+//           (also with `blank`), e.g. China in a quiz about its neighbours
 //   partOn  (part) => whether to colour a part of a country as answered, for a game that counts
 //           the parts on their own (shared/route-quiz.js): a country's main part is its id, its
 //           cut-off parts are in MAP.countries[id].parts ("russia#1": Kaliningrad). Default: the
@@ -33,11 +35,14 @@ const NS = "http://www.w3.org/2000/svg";
 const svg = $("map");
 $("other").setAttribute("d", MAP.other);
 if (QUIZ.blank) document.body.classList.add("blank");
+const restShapes = {};
 for (const [id, c] of Object.entries(MAP.countries)) {
   if (id in ANSWERS) continue;
   const p = document.createElementNS(NS, "path");
   p.setAttribute("d", c.d);
+  if ((QUIZ.outlined || []).includes(id)) p.setAttribute("class", "outlined");
   $("rest").append(p);
+  restShapes[id] = p;
 }
 for (const name of QUIZ.lines || []) {
   const y = MAP[name], l = document.createElementNS(NS, "line");
@@ -92,7 +97,7 @@ const START = (() => {
   if (!QUIZ.focus) return HOME;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const id of QUIZ.focus) {
-    const b = shapes[id][0].getBBox();
+    const b = (shapes[id] ? shapes[id][0] : restShapes[id]).getBBox();
     x0 = Math.min(x0, Math.max(b.x, HOME.x)); x1 = Math.max(x1, Math.min(b.x + b.width, HOME.x + HOME.w));
     y0 = Math.min(y0, Math.max(b.y, HOME.y)); y1 = Math.max(y1, Math.min(b.y + b.height, HOME.y + HOME.h));
   }

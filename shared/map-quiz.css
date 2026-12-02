@@ -26,3 +26,5 @@ path, circle { vector-effect: non-scaling-stroke; }
 /* QUIZ.given: places shown from the start, such as a route's two ends. */
 .given { fill: var(--sel); }
 .hit.given { fill: transparent; }
+/* QUIZ.outlined: a country that isn't asked for but is shown and marked, borders and all. */
+#rest path.outlined, .blank #rest path.outlined { fill: var(--sel); stroke: var(--line); stroke-width: .7; }
