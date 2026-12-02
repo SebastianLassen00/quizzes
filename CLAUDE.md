@@ -110,6 +110,8 @@ quiz-core's goal hooks (`given`, `allowed`, `done`, `counter`, `reveal`, `result
 the map game, with land borders from `world/borders.js` (written by `tools/world-map.mjs`), kept per
 part of a country: a cut-off piece such as Kaliningrad only joins a route where it touches it
 (the tool's `JOINED` lists pieces linked by road over water, such as Turkey across the Bosporus).
+To try a day as often as you like, open `daily/?practice` (or `?practice&day=<date>`, a later day
+too) on a local server: it only works on localhost, with Restart and its own saved try.
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
 keep a cached copy for 10 minutes.
 

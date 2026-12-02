@@ -64,7 +64,7 @@ Object.assign(QUIZ, {
         `${QUIZ.label(id)}，仅与你路线相邻的部分`, `${QUIZ.label(id)}（ルートに接する部分のみ）`);
   },
   counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`),
-  reveal: (id) => BEST.includes(id),
+  reveal: (id) => !QUIZ.done() && BEST.includes(id), // once you're there, your own route stands
   result: () => {
     const won = QUIZ.done(), n = state.found.length, perfect = won && n === MIN && !state.wrong;
     return {

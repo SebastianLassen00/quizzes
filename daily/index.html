@@ -14,12 +14,17 @@
 // Today's quiz from days.js: load its data, set QUIZ, then the core and the game, in that order.
 // With ?day=<date> of an earlier day: that day's quiz as an ordinary one, without the clock, played
 // as often as you like (its own progress, apart from the daily try). Today's or a later date: no.
+// Practice, only on a local server (localhost, never the real site): ?practice plays today's
+// quiz, or ?practice&day=<date> any day's (a later one too), by the daily rules but as often as you
+// like: Restart is there and the try is saved apart from the real one.
 // The shared files carry ?v=N: raise it when they change, or a browser may run a cached old copy
 // (GitHub Pages lets it keep one for 10 minutes).
-const ASKED = new URLSearchParams(location.search).get("day");
-const PAST = !!ASKED && ASKED < dailyDate();
-const DAY_KEY = PAST ? ASKED : dailyDate();
-const DAY = ASKED && !PAST ? null : DAILY[DAY_KEY];
+const PARAMS = new URLSearchParams(location.search);
+const PRACTICE = PARAMS.has("practice") && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const ASKED = PARAMS.get("day");
+const PAST = !PRACTICE && !!ASKED && ASKED < dailyDate();
+const DAY_KEY = PRACTICE ? ASKED || dailyDate() : PAST ? ASKED : dailyDate();
+const DAY = ASKED && !PAST && !PRACTICE ? null : DAILY[DAY_KEY];
 const load = (src) => new Promise((ok, fail) => {
   const s = document.createElement("script");
   s.src = src; s.onload = ok; s.onerror = fail;
@@ -27,7 +32,7 @@ const load = (src) => new Promise((ok, fail) => {
 });
 const css = (href) => document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${href}">`);
 document.title = t("Daily quiz", "Dagens quiz", "每日测验", "今日のクイズ"); // set here: lang.js would reset a data-da title once the page has loaded
-if (ASKED === dailyDate()) location.replace("./"); // today's is the daily one
+if (ASKED === dailyDate() && !PRACTICE) location.replace("./"); // today's is the daily one
 else if (!DAY) {
   document.body.innerHTML = `<div id="win"><div><h2>${ASKED ? t("No such quiz", "Den quiz findes ikke", "没有这个测验", "そのクイズはありません") : t("No quiz today", "Ingen quiz i dag", "今天没有测验", "今日のクイズはありません")}</h2>
     <p>${ASKED ? "" : t("Come back tomorrow.", "Kom tilbage i morgen.", "明天再来。", "また明日。")}</p><a href="../">${t("← All quizzes", "← Alle quizzer", "← 所有测验", "← すべてのクイズ")}</a></div></div>`;
@@ -42,11 +47,11 @@ else if (!DAY) {
     const all = new Function(`return ${DAY.answers}`)();
     const answers = DAY.ids ? Object.fromEntries(DAY.ids.map((id) => [id, all[id]])) : all;
     window.QUIZ = {
-      key: PAST ? `daily-past-${DAY_KEY}` : `daily-${DAY_KEY}`,
+      key: PRACTICE ? `daily-practice-${DAY_KEY}` : PAST ? `daily-past-${DAY_KEY}` : `daily-${DAY_KEY}`,
       answers,
       list: true,
       clock: PAST ? null : dailyClock(DAY),
-      once: !PAST,
+      once: !PAST && !PRACTICE,
       blank: DAY.blank,
       lines: DAY.lines,
       route: DAY.route,
@@ -55,8 +60,8 @@ else if (!DAY) {
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
     };
-    if (DAY.route) await load("../shared/route-quiz.js?v=3");
-    await load("../shared/quiz-core.js?v=13");
+    if (DAY.route) await load("../shared/route-quiz.js?v=4");
+    await load("../shared/quiz-core.js?v=14");
     await load(`../shared/${DAY.game}-quiz.js?v=4`);
   })();
 }

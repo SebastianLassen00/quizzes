@@ -392,7 +392,12 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   }
   if (ONCE) $("restart").remove(); else $("again").onclick = restart;
   $("share").onclick = share;
-  $("reveal").onclick = () => { state.shown = true; save(); $("win").hidden = true; repaint(); };
+  // Show answers, or just Close when there's nothing left to show (everything found, or won).
+  $("reveal").onclick = () => {
+    const r = QUIZ.result && QUIZ.result();
+    if (!(r ? r.won : state.found.length === TOTAL)) { state.shown = true; save(); }
+    $("win").hidden = true; repaint();
+  };
   if (CLOCK) {
     if (!state.start) { input.disabled = true; $("go").onclick = begin; }
     setInterval(tick, 200);
