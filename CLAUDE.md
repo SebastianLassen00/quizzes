@@ -107,7 +107,9 @@ fold-out "Daily quizzes" section, so adding a day to `days.js` is all it takes.
 A day can instead be the route game (`route: { from, to }`, no clock; each answer must border the
 start or a country already named, or it's a wrong guess): `shared/route-quiz.js` sets
 quiz-core's goal hooks (`given`, `allowed`, `done`, `counter`, `reveal`, `result`; see quiz-core's header) on
-the map game, with land borders from `world/borders.js` (written by `tools/world-map.mjs`).
+the map game, with land borders from `world/borders.js` (written by `tools/world-map.mjs`), kept per
+part of a country: a cut-off piece such as Kaliningrad only joins a route where it touches it
+(the tool's `JOINED` lists pieces linked by road over water, such as Turkey across the Bosporus).
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
 keep a cached copy for 10 minutes.
 

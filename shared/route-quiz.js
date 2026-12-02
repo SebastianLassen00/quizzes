@@ -1,46 +1,68 @@
 // The route game: get from one country to another over land. You start in the first one and may
 // only name a country that borders it or one you've already named; any other is a wrong guess
-// and nothing is marked. You're there once a country you've named borders the second one.
+// and nothing is marked. You're there once your route borders the second one.
+// Travel is by the parts of countries (world/borders.js): a piece cut off from the rest of its
+// country, such as Kaliningrad, only joins your route where it touches it. Name Russia from Poland
+// and you're in Kaliningrad; mainland Russia joins once your route reaches it, e.g. via Belarus.
 // The best score names no more countries than the shortest route needs, with no wrong guesses.
 // A neighbour that leads nowhere isn't wrong, it just costs a country.
 // It's the map game in list mode (quiz-core.js + map-quiz.js) with its own goal. A page sets QUIZ
 // (key, answers: every country, label, prompt, list: true, and `blank` to keep borders hidden) plus
-//   route  { from, to }: ids in BORDERS (world/borders.js, made by tools/world-map.mjs)
+//   route  { from, to }: country ids (BORDERS is world/borders.js, made by tools/world-map.mjs)
 // then loads world/borders.js, this file, quiz-core.js and map-quiz.js. The two ends show from the
 // start, and the map opens on them. Show answers fills in one shortest route.
 
 const ROUTE = QUIZ.route;
-// Every country's steps from `start`, over land, through `allowed` ones only (all of them if unset).
-function steps(start, allowed) {
-  const d = { [start]: 0 }, queue = [start];
+const countryOf = (part) => part.split("#")[0];
+const partsOf = (id) => Object.keys(BORDERS).filter((p) => countryOf(p) === id);
+// Every part's steps from the `starts` parts, over land, into parts that `ok` lets in (all if unset).
+function steps(starts, ok) {
+  const d = {}, queue = [...starts];
+  for (const p of starts) d[p] = 0;
   while (queue.length) {
     const a = queue.shift();
     for (const b of BORDERS[a] || []) {
-      if (b in d || (allowed && !allowed.has(b))) continue;
+      if (b in d || (ok && !ok(b))) continue;
       d[b] = d[a] + 1;
       queue.push(b);
     }
   }
   return d;
 }
-const FROM = steps(ROUTE.from), TO = steps(ROUTE.to);
-const MIN = FROM[ROUTE.to] - 1; // countries between the two on the shortest route
+// The parts your route has reached: from the start, through the countries you've named.
+const reached = () => {
+  const named = new Set(state.found);
+  return Object.keys(steps(partsOf(ROUTE.from), (p) => named.has(countryOf(p))));
+};
+const borders = (parts, id) => parts.some((p) => BORDERS[p].some((q) => countryOf(q) === id));
+
+const FROM = steps(partsOf(ROUTE.from)), TO = steps(partsOf(ROUTE.to));
+const D = Math.min(...partsOf(ROUTE.to).map((p) => FROM[p] ?? Infinity));
+const MIN = D - 1; // countries between the two on the shortest route
 // The countries on some shortest route, and one such route to show at the end.
-const ON_BEST = new Set(Object.keys(FROM).filter((id) => FROM[id] + (TO[id] ?? Infinity) === MIN + 1));
+const BEST_PARTS = Object.keys(FROM).filter((p) => FROM[p] + (TO[p] ?? Infinity) === D);
+const ON_BEST = new Set(BEST_PARTS.map(countryOf));
 const BEST = [];
-for (let id = ROUTE.from; id !== ROUTE.to;) {
-  id = BORDERS[id].find((b) => ON_BEST.has(b) && FROM[b] === FROM[id] + 1);
-  if (id !== ROUTE.to) BEST.push(id);
+for (let p = BEST_PARTS.find((q) => FROM[q] === 0); FROM[p] < D - 1;) {
+  p = BORDERS[p].find((q) => FROM[q] === FROM[p] + 1 && BEST_PARTS.includes(q));
+  BEST.push(countryOf(p));
 }
 
 Object.assign(QUIZ, {
   given: [ROUTE.from, ROUTE.to],
   focus: [ROUTE.from, ROUTE.to],
-  done: () => ROUTE.to in steps(ROUTE.from, new Set([ROUTE.from, ROUTE.to, ...state.found])),
-  // Only a neighbour of the route so far (the start and every country named).
-  allowed: (id) => [ROUTE.from, ...state.found].some((c) => (BORDERS[c] || []).includes(id)),
+  done: () => borders(reached(), ROUTE.to),
+  // Only a neighbour of the route so far (the start and every country named, where reached).
+  allowed: (id) => borders(reached(), id),
   notAllowed: (id) => t(`${QUIZ.label(id)} doesn't border your route`, `${QUIZ.label(id)} grænser ikke op til din rute`,
     `${QUIZ.label(id)}与你的路线不接壤`, `${QUIZ.label(id)}はあなたのルートと接していません`),
+  // A country you've only partly reached (Kaliningrad but not the rest of Russia) says so.
+  okText: (id) => {
+    const r = reached();
+    return partsOf(id).every((p) => r.includes(p)) ? QUIZ.label(id)
+      : t(`${QUIZ.label(id)}, only the part next to your route`, `${QUIZ.label(id)}, kun den del, der grænser op til din rute`,
+        `${QUIZ.label(id)}，仅与你路线相邻的部分`, `${QUIZ.label(id)}（ルートに接する部分のみ）`);
+  },
   counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`),
   reveal: (id) => BEST.includes(id),
   result: () => {

@@ -38,7 +38,7 @@ else if (!DAY) {
   if (PAST) document.title = `${t(...DAY.name)} (${day})`;
   css(`../shared/${DAY.game}-quiz.css?v=4`);
   (async () => {
-    for (const src of DAY.load) await load(`../${src}?v=4`); // map data changes too (the equator, borders)
+    for (const src of DAY.load) await load(`../${src}?v=5`); // map data changes too (the equator, borders)
     const all = new Function(`return ${DAY.answers}`)();
     const answers = DAY.ids ? Object.fromEntries(DAY.ids.map((id) => [id, all[id]])) : all;
     window.QUIZ = {
@@ -55,8 +55,8 @@ else if (!DAY) {
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
     };
-    if (DAY.route) await load("../shared/route-quiz.js?v=2");
-    await load("../shared/quiz-core.js?v=12");
+    if (DAY.route) await load("../shared/route-quiz.js?v=3");
+    await load("../shared/quiz-core.js?v=13");
     await load(`../shared/${DAY.game}-quiz.js?v=4`);
   })();
 }

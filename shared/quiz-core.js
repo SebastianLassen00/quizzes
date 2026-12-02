@@ -46,6 +46,7 @@
 //   given     ids that count as found from the start, and aren't counted
 //   allowed(id) whether a typed answer may count now; if not, it's a wrong guess and the
 //             toast says why (notAllowed(id))
+//   okText(id) the text in the ✓ message after it's found (default: label(id))
 //   done()    true when the game is won (default: everything found)
 //   counter() the counter's text (default: "found / total")
 //   reveal(id) whether Show answers fills in this open one (default: all of them)
@@ -169,9 +170,9 @@ function miss() {
 }
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
 function correct(result, id = selected) {
-  const label = QUIZ.label(id);
   if (CLOCK) addTime(CLOCK.gain); // first: an older save works the deadline out from the counts
   state.found.push(id);
+  const label = QUIZ.okText ? QUIZ.okText(id) : QUIZ.label(id);
   save();
   tick(); // show the new time at once
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt", "接受", "正解")}: ${label}`);
