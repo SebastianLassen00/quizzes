@@ -84,8 +84,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `tools/crimea.mjs` (Crimea to Ukraine) and `tools/western-sahara.mjs` (Morocco's border).
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
   `capitals/`), `japan/` (`prefectures/`, `capitals/`) and `china/` (`provinces/`, `capitals/`: the
-  34 provincial-level divisions, Taiwan included with a note that it is governed separately; no
-  `cities/` yet). Their map tools share
+  34 provincial-level divisions, Taiwan included with a note that it is governed separately).
+  Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
   neighbours keep identical borders. Denmark has two maps, `map-regions.js` (each region joined
   from its kommuner) and `map-kommuner.js`; its kommuner come from geoBoundaries (public domain),
