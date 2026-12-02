@@ -18,6 +18,7 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 - Denmark quizzes: the 5 regions and the 98 kommuner.
 - USA quizzes: the 50 states and their capitals.
 - Japan quizzes: the 47 prefectures and their capitals.
+- Germany quizzes: the 16 Länder, their capitals and the 10 largest cities.
 - China quizzes: the 34 provincial-level divisions, their capitals and the 10 largest cities.
 - Flag on a map: every continent, the Greater Middle East and the world show a flag, and you tap
   its country on the map (or globe) instead of typing.

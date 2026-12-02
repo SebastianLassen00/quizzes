@@ -97,7 +97,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `africa/`; `tools/middle-east-map.mjs` reads that list too. Map fixes every tool needs live in
   `tools/crimea.mjs` (Crimea to Ukraine) and `tools/western-sahara.mjs` (Morocco's border).
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
-  `capitals/`), `japan/` (`prefectures/`, `capitals/`) and `china/` (`provinces/`, `capitals/`: the
+  `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`: the 16 Länder) and `china/` (`provinces/`, `capitals/`: the
   34 provincial-level divisions, Taiwan included).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
