@@ -5,6 +5,8 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 ## Next
 
 ## Someday
+- China: tap each province on a blank map; sort them into the four types; the one-character
+  abbreviations (粤 Guangdong, 川 Sichuan); its 10 largest cities.
 
 ## Bugs / annoyances
 
@@ -16,6 +18,7 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 - Denmark quizzes: the 5 regions and the 98 kommuner.
 - USA quizzes: the 50 states and their capitals.
 - Japan quizzes: the 47 prefectures and their capitals.
+- China quizzes: the 34 provincial-level divisions and their capitals.
 - Flag on a map: every continent, the Greater Middle East and the world show a flag, and you tap
   its country on the map (or globe) instead of typing.
 - Largest cities: every region and country has a top ten list; type any city, and a correct
