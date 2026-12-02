@@ -32,3 +32,13 @@ addNames(NORTH_AMERICA, {
   jamaica: "牙买加", mexico: "墨西哥", nicaragua: "尼加拉瓜", panama: "巴拿马", stkitts: "圣基茨和尼维斯",
   stlucia: "圣卢西亚", stvincent: "圣文森特和格林纳丁斯", trinidad: "特立尼达和多巴哥", usa: ["美国", "美利坚合众国"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(NORTH_AMERICA, {
+  antigua: ["アンティグア・バーブーダ", "アンティグアバーブーダ"], bahamas: "バハマ", barbados: "バルバドス",
+  belize: "ベリーズ", canada: "カナダ", costarica: "コスタリカ", cuba: "キューバ", dominica: "ドミニカ国",
+  dominicanrep: "ドミニカ共和国", elsalvador: "エルサルバドル", grenada: "グレナダ", guatemala: "グアテマラ",
+  haiti: "ハイチ", honduras: "ホンジュラス", jamaica: "ジャマイカ", mexico: "メキシコ", nicaragua: "ニカラグア",
+  panama: "パナマ", stkitts: ["セントクリストファー・ネービス", "セントクリストファーネービス"], stlucia: "セントルシア",
+  stvincent: ["セントビンセント・グレナディーン", "セントビンセントグレナディーン"],
+  trinidad: ["トリニダード・トバゴ", "トリニダードトバゴ"], usa: ["アメリカ", "アメリカ合衆国", "米国"],
+}, "ja");

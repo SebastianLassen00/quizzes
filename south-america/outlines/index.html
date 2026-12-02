@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Sydamerika: genkend lande ud fra deres omrids" data-zh="南美洲：从轮廓认国家">South America: recognize countries from their outline</title>
+<title data-da="Sydamerika: genkend lande ud fra deres omrids" data-zh="南美洲：从轮廓认国家" data-ja="南アメリカ：形から国を当てる">South America: recognize countries from their outline</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
@@ -19,9 +19,9 @@ const QUIZ = {
   key: "south-america-outlines-v1",
   answers: SOUTH_AMERICA,
   flag: (id) => outlineImage(SOUTH_AMERICA_OUTLINES[id]),
-  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?", "哪个国家是这个形状？"),
+  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?", "哪个国家是这个形状？", "この形の国は？"),
   label: (id) => SOUTH_AMERICA[id][0],
-  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`, `你认出了全部${n}个轮廓！`),
+  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`, `你认出了全部${n}个轮廓！`, `${n}の形をすべて当てました！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

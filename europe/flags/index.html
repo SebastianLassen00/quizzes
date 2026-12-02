@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Europa: genkend lande ud fra deres flag" data-zh="欧洲：从国旗认国家">Europe: recognize countries from flags</title>
+<title data-da="Europa: genkend lande ud fra deres flag" data-zh="欧洲：从国旗认国家" data-ja="ヨーロッパ：国旗から国を当てる">Europe: recognize countries from flags</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
@@ -17,9 +17,9 @@ const QUIZ = {
   key: "europe-flags-v1",
   answers: EUROPE,
   flag: (id) => `../flag-svg/${id}.svg`,
-  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?", "这是哪个国家的国旗？"),
+  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?", "这是哪个国家的国旗？", "どの国の国旗？"),
   label: (id) => EUROPE[id][0],
-  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面国旗！`),
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面国旗！`, `${n}の国旗をすべて当てました！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

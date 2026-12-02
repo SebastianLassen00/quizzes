@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
-<script src="days.js?v=6"></script>
-<link rel="stylesheet" href="../shared/quiz-core.css?v=6">
+<script src="days.js?v=7"></script>
+<link rel="stylesheet" href="../shared/quiz-core.css?v=7">
 </head>
 <body>
 <script>
@@ -26,11 +26,11 @@ const load = (src) => new Promise((ok, fail) => {
   document.body.append(s);
 });
 const css = (href) => document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="${href}">`);
-document.title = t("Daily quiz", "Dagens quiz", "每日测验"); // set here: lang.js would reset a data-da title once the page has loaded
+document.title = t("Daily quiz", "Dagens quiz", "每日测验", "今日のクイズ"); // set here: lang.js would reset a data-da title once the page has loaded
 if (ASKED === dailyDate()) location.replace("./"); // today's is the daily one
 else if (!DAY) {
-  document.body.innerHTML = `<div id="win"><div><h2>${ASKED ? t("No such quiz", "Den quiz findes ikke", "没有这个测验") : t("No quiz today", "Ingen quiz i dag", "今天没有测验")}</h2>
-    <p>${ASKED ? "" : t("Come back tomorrow.", "Kom tilbage i morgen.", "明天再来。")}</p><a href="../">${t("← All quizzes", "← Alle quizzer", "← 所有测验")}</a></div></div>`;
+  document.body.innerHTML = `<div id="win"><div><h2>${ASKED ? t("No such quiz", "Den quiz findes ikke", "没有这个测验", "そのクイズはありません") : t("No quiz today", "Ingen quiz i dag", "今天没有测验", "今日のクイズはありません")}</h2>
+    <p>${ASKED ? "" : t("Come back tomorrow.", "Kom tilbage i morgen.", "明天再来。", "また明日。")}</p><a href="../">${t("← All quizzes", "← Alle quizzer", "← 所有测验", "← すべてのクイズ")}</a></div></div>`;
 } else {
   const day = dailyDateText(DAY_KEY, { day: "numeric", month: "short" });
   // Today's: the page and the Start box just say "Daily quiz", and the share text adds only the
@@ -49,10 +49,10 @@ else if (!DAY) {
       once: !PAST,
       blank: DAY.blank,
       lines: DAY.lines,
-      shareTitle: PAST ? document.title : `${t("Daily quiz", "Dagens quiz", "每日测验")} ${day}`, // today's: no theme, no spoilers
+      shareTitle: PAST ? document.title : `${t("Daily quiz", "Dagens quiz", "每日测验", "今日のクイズ")} ${day}`, // today's: no theme, no spoilers
       prompt: () => t(...DAY.prompt),
       label: (id) => answers[id][0],
-      winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`),
+      winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
     };
     await load("../shared/quiz-core.js?v=9");
     await load(`../shared/${DAY.game}-quiz.js?v=3`);

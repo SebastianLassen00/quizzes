@@ -39,3 +39,19 @@ addNames(ASIA_CAPITALS, {
   thailand: "曼谷", timorleste: "帝力", turkey: "安卡拉", turkmenistan: "阿什哈巴德", uae: "阿布扎比",
   uzbekistan: "塔什干", vietnam: "河内", yemen: "萨那",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(ASIA_CAPITALS, {
+  afghanistan: "カブール", armenia: "エレバン", azerbaijan: "バクー", bahrain: "マナーマ",
+  bangladesh: "ダッカ", bhutan: "ティンプー", brunei: "バンダルスリブガワン", cambodia: "プノンペン",
+  china: ["北京", "ペキン"], cyprus: "ニコシア", georgia: "トビリシ", india: "ニューデリー",
+  indonesia: "ジャカルタ", iran: "テヘラン", iraq: "バグダッド", israel: "エルサレム",
+  japan: ["東京", "とうきょう"], jordan: "アンマン", kazakhstan: "アスタナ", kuwait: ["クウェート市", "クウェート"],
+  kyrgyzstan: "ビシュケク", laos: "ビエンチャン", lebanon: "ベイルート", malaysia: "クアラルンプール",
+  maldives: "マレ", mongolia: "ウランバートル", myanmar: "ネピドー", nepal: "カトマンズ",
+  northkorea: ["平壌", "ピョンヤン"], oman: "マスカット", pakistan: "イスラマバード", palestine: "ラマッラ",
+  philippines: "マニラ", qatar: "ドーハ", russia: "モスクワ", saudiarabia: "リヤド",
+  singapore: "シンガポール", southkorea: "ソウル", srilanka: ["スリジャヤワルダナプラコッテ", "コッテ"],
+  syria: "ダマスカス", taiwan: ["台北", "タイペイ"], tajikistan: "ドゥシャンベ", thailand: "バンコク",
+  timorleste: "ディリ", turkey: "アンカラ", turkmenistan: "アシガバート", uae: "アブダビ",
+  uzbekistan: "タシケント", vietnam: "ハノイ", yemen: "サヌア",
+}, "ja");

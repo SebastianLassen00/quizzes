@@ -18,7 +18,8 @@ const CHINA = {
   tibet: ["Tibet", "Xizang"], xinjiang: ["Xinjiang", "Xinjiang Uyghur", "Xinjiang Uygur", "Sinkiang"],
   yunnan: ["Yunnan"], zhejiang: ["Zhejiang", "Chekiang"],
 };
-// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese. Simplified
+// Chinese names, the places' own (see shared/lang.js): shown first in Chinese, accepted in every
+// language. Simplified
 // characters, plus traditional ones where they differ (Hong Kong, Macau and Taiwan write those).
 addNames(CHINA, {
   anhui: "安徽", beijing: "北京", chongqing: ["重庆", "重慶"], fujian: "福建", gansu: ["甘肃", "甘肅"],
@@ -28,16 +29,26 @@ addNames(CHINA, {
   macau: ["澳门", "澳門"], ningxia: ["宁夏", "寧夏"], qinghai: "青海", shaanxi: ["陕西", "陝西"], shandong: ["山东", "山東"],
   shanghai: "上海", shanxi: "山西", sichuan: "四川", taiwan: ["台湾", "臺灣", "台灣"], tianjin: "天津",
   tibet: "西藏", xinjiang: "新疆", yunnan: ["云南", "雲南"], zhejiang: "浙江",
-}, "zh");
-// In Chinese the type after a name is optional too: 四川省, 北京市, 西藏自治区, 香港特别行政区.
-if (LANG === "zh") {
+}, "zh", true);
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
+addNames(CHINA, { innermongolia: "Indre Mongoliet", hongkong: "Hongkong", macau: "Macao" });
+// Shown with Taiwan's name once it's answered.
+const CHINA_NOTE = { taiwan: () => t("claimed by the PRC, governed separately", "gøres krav på af Kina, styres for sig", "中华人民共和国主张主权，但单独治理", "中華人民共和国が領有を主張、別個に統治") };
+const chinaLabel = (id, text) => (CHINA_NOTE[id] ? `${text} (${CHINA_NOTE[id]()})` : text);
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(CHINA, {
+  anhui: "安徽", beijing: ["北京", "ペキン"], chongqing: "重慶", fujian: "福建", gansu: "甘粛",
+  guangdong: "広東", guangxi: "広西", guizhou: "貴州", hainan: "海南", hebei: "河北",
+  heilongjiang: "黒竜江", henan: "河南", hongkong: ["香港", "ホンコン"], hubei: "湖北", hunan: "湖南",
+  innermongolia: ["内モンゴル", "内蒙古"], jiangsu: "江蘇", jiangxi: "江西", jilin: "吉林",
+  liaoning: "遼寧", macau: ["マカオ", "澳門"], ningxia: "寧夏", qinghai: "青海", shaanxi: "陝西",
+  shandong: "山東", shanghai: ["上海", "シャンハイ"], shanxi: "山西", sichuan: "四川", taiwan: "台湾",
+  tianjin: "天津", tibet: ["チベット", "西蔵"], xinjiang: "新疆", yunnan: "雲南", zhejiang: "浙江",
+}, "ja");
+// The type after a Chinese or Japanese name is optional too: 四川省, 北京市, 西藏自治区, 香港特别行政区.
+{
   const type = (id) => ({ beijing: "市", tianjin: "市", shanghai: "市", chongqing: "市", hongkong: "特别行政区",
     macau: "特别行政区", innermongolia: "自治区", guangxi: "自治区", tibet: "自治区", ningxia: "自治区",
     xinjiang: "自治区", taiwan: "" })[id] ?? "省";
   for (const id in CHINA) if (type(id)) CHINA[id].push(...CHINA[id].filter((n) => /^\p{Script=Han}+$/u.test(n)).map((n) => n + type(id)));
 }
-// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
-addNames(CHINA, { innermongolia: "Indre Mongoliet", hongkong: "Hongkong", macau: "Macao" });
-// Shown with Taiwan's name once it's answered.
-const CHINA_NOTE = { taiwan: () => t("claimed by the PRC, governed separately", "gøres krav på af Kina, styres for sig", "中华人民共和国主张主权，但单独治理") };
-const chinaLabel = (id, text) => (CHINA_NOTE[id] ? `${text} (${CHINA_NOTE[id]()})` : text);

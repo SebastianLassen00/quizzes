@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Verden: nævn landene" data-zh="世界：说出国家">World: name the countries</title>
+<title data-da="Verden: nævn landene" data-zh="世界：说出国家" data-ja="世界：国を答える">World: name the countries</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -28,10 +28,10 @@
 const QUIZ = {
   key: "world-countries-v1",
   answers: WORLD,
-  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？"),
+  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？", "この国は？"),
   label: (id) => WORLD[id][0],
   tools: [WORLD_VIEW_TOOL],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
 };
 </script>
 <script>loadWorldGame();</script>

@@ -42,3 +42,18 @@ addNames(AFRICA_CAPITALS, {
   tanzania: "多多马", togo: "洛美", tunisia: ["突尼斯", "突尼斯市"], uganda: "坎帕拉", westernsahara: "阿尤恩",
   zambia: "卢萨卡", zimbabwe: "哈拉雷",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(AFRICA_CAPITALS, {
+  algeria: "アルジェ", angola: "ルアンダ", benin: "ポルトノボ", botswana: "ハボローネ",
+  burkinafaso: "ワガドゥグー", burundi: "ギテガ", capeverde: "プライア", cameroon: "ヤウンデ", car: "バンギ",
+  chad: "ンジャメナ", comoros: "モロニ", congo: "ブラザビル", drc: "キンシャサ", ivorycoast: "ヤムスクロ",
+  djibouti: "ジブチ", egypt: "カイロ", eqguinea: "マラボ", eritrea: "アスマラ", eswatini: "ムババーネ",
+  ethiopia: "アディスアベバ", gabon: "リーブルビル", gambia: "バンジュール", ghana: "アクラ", guinea: "コナクリ",
+  guineabissau: "ビサウ", kenya: "ナイロビ", lesotho: "マセル", liberia: "モンロビア", libya: "トリポリ",
+  madagascar: "アンタナナリボ", malawi: "リロングウェ", mali: "バマコ", mauritania: "ヌアクショット",
+  mauritius: "ポートルイス", morocco: "ラバト", mozambique: "マプト", namibia: "ウィントフック",
+  niger: "ニアメ", nigeria: "アブジャ", rwanda: "キガリ", saotome: "サントメ", senegal: "ダカール",
+  seychelles: "ビクトリア", sierraleone: "フリータウン", somalia: "モガディシュ", southafrica: "プレトリア",
+  southsudan: "ジュバ", sudan: "ハルツーム", tanzania: "ドドマ", togo: "ロメ", tunisia: "チュニス",
+  uganda: "カンパラ", westernsahara: ["ラユーン", "アイウン"], zambia: "ルサカ", zimbabwe: "ハラレ",
+}, "ja");

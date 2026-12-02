@@ -40,13 +40,14 @@ const DK_KOMMUNER = {
   vallensbaek: ["Vallensbæk"], varde: ["Varde"], vejen: ["Vejen"], vejle: ["Vejle"],
   vesthimmerland: ["Vesthimmerland"], viborg: ["Viborg"], vordingborg: ["Vordingborg"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
+// Danish names, the places' own (see shared/lang.js): shown first in Danish, accepted in every
+// language.
 addNames(DK_REGIONS, {
   hovedstaden: ["Region Hovedstaden", "Hovedstaden"], sjaelland: ["Region Sjælland", "Sjælland"],
   syddanmark: ["Region Syddanmark", "Syddanmark"], midtjylland: ["Region Midtjylland", "Midtjylland"],
   nordjylland: ["Region Nordjylland", "Nordjylland"],
-});
-addNames(DK_KOMMUNER, { kobenhavn: ["København", "Københavns Kommune"] });
+}, "da", true);
+addNames(DK_KOMMUNER, { kobenhavn: ["København", "Københavns Kommune"] }, "da", true);
 // Each kommune's official code (kommunekode), as Statistics Denmark lists them.
 const DK_KOMMUNE_CODES = {
   aabenraa: "0580", aalborg: "0851", aarhus: "0751", aero: "0492", albertslund: "0165",
@@ -75,3 +76,8 @@ addNames(DK_REGIONS, {
   hovedstaden: ["首都大区", "首都"], sjaelland: ["西兰大区", "西兰"], syddanmark: ["南丹麦大区", "南丹麦"],
   midtjylland: ["中日德兰大区", "中日德兰"], nordjylland: ["北日德兰大区", "北日德兰"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(DK_REGIONS, {
+  hovedstaden: "首都地域", sjaelland: "シェラン地域", syddanmark: "南デンマーク地域",
+  midtjylland: "中央ユラン地域", nordjylland: "北ユラン地域",
+}, "ja");

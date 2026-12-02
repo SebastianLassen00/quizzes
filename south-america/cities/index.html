@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Sydamerika: de 10 største byer" data-zh="南美洲：10个最大城市">South America: the 10 largest cities</title>
+<title data-da="Sydamerika: de 10 største byer" data-zh="南美洲：10个最大城市" data-ja="南アメリカ：人口上位10都市">South America: the 10 largest cities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/list-quiz.css">
@@ -18,10 +18,10 @@ const QUIZ = {
   list: true,
   value: (id) => SOUTH_AMERICA_CITY_POP[id],
   detail: (id) => SOUTH_AMERICA_CITY_DETAIL[id],
-  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025.", "整个建成区，按联合国2025年的统计。"),
-  prompt: () => t("Name the 10 largest cities of South America, in any order.", "Nævn de 10 største byer i Sydamerika, i vilkårlig rækkefølge.", "说出南美洲10个最大的城市，顺序不限。"),
+  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025.", "整个建成区，按联合国2025年的统计。", "市街地全体、国連による2025年の推計。"),
+  prompt: () => t("Name the 10 largest cities of South America, in any order.", "Nævn de 10 største byer i Sydamerika, i vilkårlig rækkefølge.", "说出南美洲10个最大的城市，顺序不限。", "南アメリカの人口上位10都市を答えてください（順不同）。"),
   label: (id) => SOUTH_AMERICA_CITIES[id][0],
-  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`),
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

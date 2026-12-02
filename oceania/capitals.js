@@ -14,3 +14,10 @@ addNames(OCEANIA_CAPITALS, {
   nauru: "亚伦", newzealand: "惠灵顿", palau: "恩吉鲁穆德", png: "莫尔兹比港", samoa: "阿皮亚", solomon: "霍尼亚拉",
   tonga: "努库阿洛法", tuvalu: "富纳富提", vanuatu: "维拉港",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(OCEANIA_CAPITALS, {
+  australia: "キャンベラ", fiji: "スバ", kiribati: ["タラワ", "南タラワ"], marshall: "マジュロ",
+  micronesia: "パリキール", nauru: "ヤレン", newzealand: "ウェリントン", palau: ["ガルルムド", "マルキョク"],
+  png: "ポートモレスビー", samoa: "アピア", solomon: "ホニアラ", tonga: "ヌクアロファ", tuvalu: "フナフティ",
+  vanuatu: "ポートビラ",
+}, "ja");

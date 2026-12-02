@@ -35,3 +35,9 @@ addNames(NORTH_AMERICA_CITIES, {
   mexico_city: "墨西哥城", new_york: "纽约", los_angeles: "洛杉矶", toronto: "多伦多", santo_domingo: "圣多明各",
   guadalajara: "瓜达拉哈拉", houston: "休斯敦", monterrey: "蒙特雷", chicago: "芝加哥", washington: "华盛顿",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(NORTH_AMERICA_CITIES, {
+  mexico_city: "メキシコシティ", new_york: "ニューヨーク", los_angeles: "ロサンゼルス", toronto: "トロント",
+  santo_domingo: "サントドミンゴ", guadalajara: "グアダラハラ", houston: "ヒューストン", monterrey: "モンテレイ",
+  chicago: "シカゴ", washington: ["ワシントンD.C.", "ワシントン"],
+}, "ja");

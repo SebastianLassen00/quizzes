@@ -3,20 +3,20 @@
 // Population: the 2025 census (国勢調査, 1 October 2025), legal population (法定人口), as listed on
 // Japanese Wikipedia's 日本の市の人口順位.
 const JAPAN_CITIES = {
-  tokyo: ["Tokyo", "Tokio"],
-  yokohama: ["Yokohama"],
-  osaka: ["Osaka"],
-  nagoya: ["Nagoya"],
-  sapporo: ["Sapporo"],
-  fukuoka: ["Fukuoka"],
-  kawasaki: ["Kawasaki"],
-  kobe: ["Kobe"],
-  kyoto: ["Kyoto", "Kioto"],
-  saitama: ["Saitama"],
+  tokyo: ["Tokyo", "Tokio", "東京", "とうきょう", "東京23区", "特別区部"],
+  yokohama: ["Yokohama", "横浜", "よこはま"],
+  osaka: ["Osaka", "大阪", "おおさか"],
+  nagoya: ["Nagoya", "名古屋", "なごや"],
+  sapporo: ["Sapporo", "札幌", "さっぽろ"],
+  fukuoka: ["Fukuoka", "福岡", "ふくおか"],
+  kawasaki: ["Kawasaki", "川崎", "かわさき"],
+  kobe: ["Kobe", "神戸", "こうべ"],
+  kyoto: ["Kyoto", "Kioto", "京都", "きょうと"],
+  saitama: ["Saitama", "さいたま"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const JAPAN_CITY_DETAIL = {
-  tokyo: t("its 23 special wards together", "de 23 bydele samlet", "23个特别区合计"),
+  tokyo: t("its 23 special wards together", "de 23 bydele samlet", "23个特别区合计", "23区の合計"),
 };
 const JAPAN_CITY_POP = {
   tokyo: 9944109, yokohama: 3750952, osaka: 2805371, nagoya: 2345186, sapporo: 1961996,
@@ -29,3 +29,12 @@ addNames(JAPAN_CITIES, {
   nagoya: ["名古屋", "名古屋市"], sapporo: ["札幌", "札幌市"], fukuoka: ["福冈", "福冈市"], kawasaki: ["川崎", "川崎市"],
   kobe: ["神户", "神户市"], kyoto: ["京都", "京都市"], saitama: ["埼玉", "埼玉市"],
 }, "zh");
+// Japanese names, the places' own (see shared/lang.js): shown first in Japanese, accepted in every language.
+// Kanji or hiragana; "市" (city) after a name is optional.
+addNames(JAPAN_CITIES, {
+  tokyo: ["東京", "とうきょう", "東京23区", "特別区部"], yokohama: ["横浜", "横浜市", "よこはま"],
+  osaka: ["大阪", "大阪市", "おおさか"], nagoya: ["名古屋", "名古屋市", "なごや"],
+  sapporo: ["札幌", "札幌市", "さっぽろ"], fukuoka: ["福岡", "福岡市", "ふくおか"],
+  kawasaki: ["川崎", "川崎市", "かわさき"], kobe: ["神戸", "神戸市", "こうべ"],
+  kyoto: ["京都", "京都市", "きょうと"], saitama: ["さいたま", "さいたま市"],
+}, "ja", true);

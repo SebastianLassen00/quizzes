@@ -13,3 +13,9 @@ addNames(SOUTH_AMERICA, {
   argentina: "阿根廷", bolivia: "玻利维亚", brazil: "巴西", chile: "智利", colombia: "哥伦比亚", ecuador: "厄瓜多尔",
   guyana: "圭亚那", paraguay: "巴拉圭", peru: "秘鲁", suriname: "苏里南", uruguay: "乌拉圭", venezuela: "委内瑞拉",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(SOUTH_AMERICA, {
+  argentina: "アルゼンチン", bolivia: "ボリビア", brazil: "ブラジル", chile: "チリ", colombia: "コロンビア",
+  ecuador: "エクアドル", guyana: "ガイアナ", paraguay: "パラグアイ", peru: "ペルー", suriname: "スリナム",
+  uruguay: "ウルグアイ", venezuela: "ベネズエラ",
+}, "ja");

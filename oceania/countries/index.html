@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Oceanien: nævn landene" data-zh="大洋洲：说出国家">Oceania: name the countries</title>
+<title data-da="Oceanien: nævn landene" data-zh="大洋洲：说出国家" data-ja="オセアニア：国を答える">Oceania: name the countries</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -15,9 +15,9 @@
 const QUIZ = {
   key: "oceania-countries-v1",
   answers: OCEANIA,
-  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？"),
+  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？", "この国は？"),
   label: (id) => OCEANIA[id][0],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
 };
 </script>
 <script src="../map.js"></script>

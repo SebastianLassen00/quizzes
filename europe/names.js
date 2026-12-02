@@ -47,3 +47,18 @@ addNames(EUROPE, {
   slovenia: "斯洛文尼亚", spain: "西班牙", sweden: "瑞典", switzerland: "瑞士", turkey: "土耳其", ukraine: "乌克兰",
   uk: ["英国", "联合王国"], vatican: ["梵蒂冈", "梵蒂冈城"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(EUROPE, {
+  albania: "アルバニア", andorra: "アンドラ", armenia: "アルメニア", austria: "オーストリア",
+  azerbaijan: "アゼルバイジャン", belarus: "ベラルーシ", belgium: "ベルギー",
+  bosnia: ["ボスニア・ヘルツェゴビナ", "ボスニア", "ボスニアヘルツェゴビナ"], bulgaria: "ブルガリア", croatia: "クロアチア",
+  cyprus: "キプロス", czechia: "チェコ", denmark: "デンマーク", estonia: "エストニア", finland: "フィンランド",
+  france: "フランス", georgia: ["ジョージア", "グルジア"], germany: "ドイツ", greece: ["ギリシャ", "ギリシア"],
+  hungary: "ハンガリー", iceland: "アイスランド", ireland: "アイルランド", italy: "イタリア", kosovo: "コソボ",
+  latvia: "ラトビア", liechtenstein: "リヒテンシュタイン", lithuania: "リトアニア", luxembourg: "ルクセンブルク",
+  malta: "マルタ", moldova: "モルドバ", monaco: "モナコ", montenegro: "モンテネグロ", netherlands: "オランダ",
+  macedonia: ["北マケドニア", "マケドニア"], norway: "ノルウェー", poland: "ポーランド", portugal: "ポルトガル",
+  romania: "ルーマニア", russia: "ロシア", sanmarino: "サンマリノ", serbia: "セルビア", slovakia: "スロバキア",
+  slovenia: "スロベニア", spain: "スペイン", sweden: "スウェーデン", switzerland: "スイス", turkey: "トルコ",
+  ukraine: "ウクライナ", uk: ["イギリス", "英国"], vatican: ["バチカン", "バチカン市国"],
+}, "ja");

@@ -15,7 +15,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <div id="stage"><div id="ask-slot"></div></div>
 <div id="listwrap"><ol id="list"></ol><p id="note"></p></div>`);
 
-const fmt = new Intl.NumberFormat(t("en-US", "da-DK", "zh-CN"));
+const fmt = new Intl.NumberFormat(t("en-US", "da-DK", "zh-CN", "ja-JP"));
 const detail = (id) => QUIZ.detail && QUIZ.detail(id);
 const rows = {};
 for (const id of IDS) {

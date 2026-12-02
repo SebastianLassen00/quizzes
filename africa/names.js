@@ -47,3 +47,20 @@ addNames(AFRICA, {
   southafrica: "南非", southsudan: "南苏丹", sudan: "苏丹", tanzania: "坦桑尼亚", togo: "多哥", tunisia: "突尼斯",
   uganda: "乌干达", westernsahara: "西撒哈拉", zambia: "赞比亚", zimbabwe: "津巴布韦",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(AFRICA, {
+  algeria: "アルジェリア", angola: "アンゴラ", benin: "ベナン", botswana: "ボツワナ",
+  burkinafaso: "ブルキナファソ", burundi: "ブルンジ", capeverde: "カーボベルデ", cameroon: "カメルーン",
+  car: ["中央アフリカ共和国", "中央アフリカ"], chad: "チャド", comoros: "コモロ", congo: ["コンゴ共和国", "コンゴ"],
+  drc: "コンゴ民主共和国", ivorycoast: "コートジボワール", djibouti: "ジブチ", egypt: "エジプト",
+  eqguinea: "赤道ギニア", eritrea: "エリトリア", eswatini: ["エスワティニ", "スワジランド"], ethiopia: "エチオピア",
+  gabon: "ガボン", gambia: "ガンビア", ghana: "ガーナ", guinea: "ギニア", guineabissau: "ギニアビサウ",
+  kenya: "ケニア", lesotho: "レソト", liberia: "リベリア", libya: "リビア", madagascar: "マダガスカル",
+  malawi: "マラウイ", mali: "マリ", mauritania: "モーリタニア", mauritius: "モーリシャス", morocco: "モロッコ",
+  mozambique: "モザンビーク", namibia: "ナミビア", niger: "ニジェール", nigeria: "ナイジェリア",
+  rwanda: "ルワンダ", saotome: ["サントメ・プリンシペ", "サントメプリンシペ"], senegal: "セネガル",
+  seychelles: "セーシェル", sierraleone: "シエラレオネ", somalia: "ソマリア",
+  southafrica: ["南アフリカ", "南アフリカ共和国"], southsudan: "南スーダン", sudan: "スーダン",
+  tanzania: "タンザニア", togo: "トーゴ", tunisia: "チュニジア", uganda: "ウガンダ", westernsahara: "西サハラ",
+  zambia: "ザンビア", zimbabwe: "ジンバブエ",
+}, "ja");

@@ -40,3 +40,28 @@ addNames(USA, {
   vermont: ["佛蒙特", "佛蒙特州"], virginia: ["弗吉尼亚", "弗吉尼亚州"], washington: ["华盛顿", "华盛顿州"],
   westvirginia: ["西弗吉尼亚", "西弗吉尼亚州"], wisconsin: ["威斯康星", "威斯康星州"], wyoming: ["怀俄明", "怀俄明州"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+// "州" (state) after a name is optional.
+addNames(USA, {
+  alabama: ["アラバマ", "アラバマ州"], alaska: ["アラスカ", "アラスカ州"], arizona: ["アリゾナ", "アリゾナ州"],
+  arkansas: ["アーカンソー", "アーカンソー州"], california: ["カリフォルニア", "カリフォルニア州"],
+  colorado: ["コロラド", "コロラド州"], connecticut: ["コネチカット", "コネチカット州"],
+  delaware: ["デラウェア", "デラウェア州"], florida: ["フロリダ", "フロリダ州"], georgia: ["ジョージア", "ジョージア州"],
+  hawaii: ["ハワイ", "ハワイ州"], idaho: ["アイダホ", "アイダホ州"], illinois: ["イリノイ", "イリノイ州"],
+  indiana: ["インディアナ", "インディアナ州"], iowa: ["アイオワ", "アイオワ州"], kansas: ["カンザス", "カンザス州"],
+  kentucky: ["ケンタッキー", "ケンタッキー州"], louisiana: ["ルイジアナ", "ルイジアナ州"], maine: ["メイン", "メイン州"],
+  maryland: ["メリーランド", "メリーランド州"], massachusetts: ["マサチューセッツ", "マサチューセッツ州"],
+  michigan: ["ミシガン", "ミシガン州"], minnesota: ["ミネソタ", "ミネソタ州"],
+  mississippi: ["ミシシッピ", "ミシシッピ州"], missouri: ["ミズーリ", "ミズーリ州"],
+  montana: ["モンタナ", "モンタナ州"], nebraska: ["ネブラスカ", "ネブラスカ州"], nevada: ["ネバダ", "ネバダ州"],
+  newhampshire: ["ニューハンプシャー", "ニューハンプシャー州"], newjersey: ["ニュージャージー", "ニュージャージー州"],
+  newmexico: ["ニューメキシコ", "ニューメキシコ州"], newyork: ["ニューヨーク", "ニューヨーク州"],
+  northcarolina: ["ノースカロライナ", "ノースカロライナ州"], northdakota: ["ノースダコタ", "ノースダコタ州"],
+  ohio: ["オハイオ", "オハイオ州"], oklahoma: ["オクラホマ", "オクラホマ州"], oregon: ["オレゴン", "オレゴン州"],
+  pennsylvania: ["ペンシルベニア", "ペンシルベニア州"], rhodeisland: ["ロードアイランド", "ロードアイランド州"],
+  southcarolina: ["サウスカロライナ", "サウスカロライナ州"], southdakota: ["サウスダコタ", "サウスダコタ州"],
+  tennessee: ["テネシー", "テネシー州"], texas: ["テキサス", "テキサス州"], utah: ["ユタ", "ユタ州"],
+  vermont: ["バーモント", "バーモント州"], virginia: ["バージニア", "バージニア州"],
+  washington: ["ワシントン", "ワシントン州"], westvirginia: ["ウェストバージニア", "ウェストバージニア州"],
+  wisconsin: ["ウィスコンシン", "ウィスコンシン州"], wyoming: ["ワイオミング", "ワイオミング州"],
+}, "ja");

@@ -38,3 +38,18 @@ addNames(EUROPE_CAPITALS, {
   serbia: "贝尔格莱德", slovakia: "布拉迪斯拉发", slovenia: "卢布尔雅那", spain: "马德里", sweden: "斯德哥尔摩",
   switzerland: "伯尔尼", turkey: "安卡拉", ukraine: "基辅", uk: "伦敦", vatican: ["梵蒂冈城", "梵蒂冈"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(EUROPE_CAPITALS, {
+  albania: "ティラナ", andorra: ["アンドラ・ラ・ベリャ", "アンドララベリャ"], armenia: "エレバン", austria: "ウィーン",
+  azerbaijan: "バクー", belarus: "ミンスク", belgium: "ブリュッセル", bosnia: "サラエボ", bulgaria: "ソフィア",
+  croatia: "ザグレブ", cyprus: "ニコシア", czechia: "プラハ", denmark: "コペンハーゲン", estonia: "タリン",
+  finland: "ヘルシンキ", france: "パリ", georgia: "トビリシ", germany: "ベルリン", greece: "アテネ",
+  hungary: "ブダペスト", iceland: "レイキャビク", ireland: "ダブリン", italy: "ローマ", kosovo: "プリシュティナ",
+  latvia: "リガ", liechtenstein: "ファドゥーツ", lithuania: ["ビリニュス", "ヴィリニュス"],
+  luxembourg: "ルクセンブルク", malta: "バレッタ", moldova: "キシナウ", monaco: "モナコ",
+  montenegro: "ポドゴリツァ", netherlands: "アムステルダム", macedonia: "スコピエ", norway: "オスロ",
+  poland: "ワルシャワ", portugal: "リスボン", romania: "ブカレスト", russia: "モスクワ", sanmarino: "サンマリノ",
+  serbia: "ベオグラード", slovakia: "ブラチスラバ", slovenia: "リュブリャナ", spain: "マドリード",
+  sweden: "ストックホルム", switzerland: "ベルン", turkey: "アンカラ", ukraine: ["キーウ", "キエフ"],
+  uk: "ロンドン", vatican: ["バチカン", "バチカン市国"],
+}, "ja");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Danmarks 10 største byer" data-zh="丹麦：10个最大城市">Denmark: the 10 largest cities</title>
+<title data-da="Danmarks 10 største byer" data-zh="丹麦：10个最大城市" data-ja="デンマーク：人口上位10都市">Denmark: the 10 largest cities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/list-quiz.css">
@@ -18,10 +18,10 @@ const QUIZ = {
   list: true,
   value: (id) => DENMARK_CITY_POP[id],
   detail: (id) => DENMARK_CITY_DETAIL[id],
-  note: t("Urban areas, 1 January 2026. Source: Statistics Denmark.", "Byområder, 1. januar 2026. Kilde: Danmarks Statistik.", "城区，2026年1月1日。来源：丹麦统计局。"),
-  prompt: () => t("Name the 10 largest cities of Denmark, in any order.", "Nævn Danmarks 10 største byer, i vilkårlig rækkefølge.", "说出丹麦10个最大的城市，顺序不限。"),
+  note: t("Urban areas, 1 January 2026. Source: Statistics Denmark.", "Byområder, 1. januar 2026. Kilde: Danmarks Statistik.", "城区，2026年1月1日。来源：丹麦统计局。", "市街地、2026年1月1日。出典：デンマーク統計局。"),
+  prompt: () => t("Name the 10 largest cities of Denmark, in any order.", "Nævn Danmarks 10 største byer, i vilkårlig rækkefølge.", "说出丹麦10个最大的城市，顺序不限。", "デンマークの人口上位10都市を答えてください（順不同）。"),
   label: (id) => DENMARK_CITIES[id][0],
-  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`),
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

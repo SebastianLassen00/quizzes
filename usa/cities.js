@@ -23,3 +23,9 @@ addNames(USA_CITIES, {
   philadelphia: ["费城", "费拉德尔菲亚"], san_antonio: "圣安东尼奥", san_diego: ["圣迭戈", "圣地亚哥"], dallas: "达拉斯",
   fort_worth: "沃思堡",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(USA_CITIES, {
+  new_york: "ニューヨーク", los_angeles: "ロサンゼルス", chicago: "シカゴ", houston: "ヒューストン",
+  phoenix: "フェニックス", philadelphia: "フィラデルフィア", san_antonio: "サンアントニオ",
+  san_diego: "サンディエゴ", dallas: "ダラス", fort_worth: "フォートワース",
+}, "ja");

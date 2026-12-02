@@ -35,3 +35,9 @@ addNames(SOUTH_AMERICA_CITIES, {
   sao_paulo: "圣保罗", buenos_aires: "布宜诺斯艾利斯", bogota: "波哥大", lima: "利马", rio: ["里约热内卢", "里约"],
   santiago: "圣地亚哥", belo_horizonte: "贝洛奥里藏特", recife: "累西腓", medellin: "麦德林", fortaleza: "福塔莱萨",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(SOUTH_AMERICA_CITIES, {
+  sao_paulo: "サンパウロ", buenos_aires: "ブエノスアイレス", bogota: "ボゴタ", lima: "リマ",
+  rio: ["リオデジャネイロ", "リオ"], santiago: "サンティアゴ", belo_horizonte: "ベロオリゾンテ", recife: "レシフェ",
+  medellin: "メデジン", fortaleza: "フォルタレザ",
+}, "ja");

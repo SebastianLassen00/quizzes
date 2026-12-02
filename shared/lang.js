@@ -1,19 +1,22 @@
-// English, Danish or Chinese (Mandarin, simplified characters), for every page. Load it first, in
-// <head>, before any other script. The language is the one picked with the flag button (saved),
-// else the first of the three the browser prefers, else English. The button sits at the top right
-// of every page and shows the current language's flag; tapping it lists all three by their flags.
+// English, Danish, Chinese (Mandarin, simplified characters) or Japanese, for every page. Load it
+// first, in <head>, before any other script. The language is the one picked with the flag button
+// (saved), else the first of these the browser prefers, else English. The button sits at the top
+// right of every page and shows the current language's flag; tapping it lists them all by flag.
 // Picking one saves it and reloads; quiz progress is kept.
 //
-//   LANG                    "en", "da" or "zh"
-//   t(en, da, zh)           the text for the current language (zh left out: English)
-//   addNames(obj, names, lang = "da")
+//   LANG                    "en", "da", "zh" or "ja"
+//   t(en, da, zh, ja)       the text for the current language (zh or ja left out: English)
+//   addNames(obj, names, lang = "da", native = false)
 //                           a region's names.js/capitals.js/cities.js adds its names in another
 //                           language: { id: "Name" or ["Name", "other spelling"] }. Answers count
-//                           in the current language or English only: names in the current language
-//                           are added (and shown first), the others are ignored. The names in
-//                           `obj` itself are the English ones (with any accepted spellings).
-//   data-da="..." data-zh="..."
-//                           on an element of a plain page (or <title>): its Danish/Chinese text
+//                           in the current language or English, plus the place's own language:
+//                           names in the current language are added and shown first; names marked
+//                           `native` (the places' own language: Chinese for China's provinces,
+//                           Japanese for Japan's, Danish for Denmark's) are accepted in every
+//                           language; the others are ignored. The names in `obj` itself always
+//                           count: the English ones, and local spellings such as Wien or 東京.
+//   data-da="..." data-zh="..." data-ja="..."
+//                           on an element of a plain page (or <title>): its text in that language
 //   langButton()            the flag button; quiz-core.js puts it next to the counter, other pages
 //                           get it fixed at the top right by this file.
 
@@ -22,6 +25,7 @@ const LANGS = [
   { id: "en", name: "English", flag: "europe/flag-svg/uk.svg" },
   { id: "da", name: "Dansk", flag: "europe/flag-svg/denmark.svg" },
   { id: "zh", name: "中文", flag: "asia/flag-svg/china.svg" },
+  { id: "ja", name: "日本語", flag: "asia/flag-svg/japan.svg" },
 ];
 const LANG = (() => {
   const ok = (l) => LANGS.some((x) => x.id === l);
@@ -34,13 +38,14 @@ const LANG = (() => {
   return "en";
 })();
 document.documentElement.lang = LANG === "zh" ? "zh-Hans" : LANG;
-const t = (en, da, zh = en) => (LANG === "da" ? da : LANG === "zh" ? zh : en);
+const t = (en, da, zh = en, ja = en) => ({ da, zh, ja })[LANG] ?? en;
 
-function addNames(obj, names, lang = "da") {
-  if (lang !== LANG) return;
+function addNames(obj, names, lang = "da", native = false) {
+  if (lang !== LANG && !native) return;
   for (const [id, v] of Object.entries(names)) {
     const own = [].concat(v);
-    obj[id] = [...own, ...obj[id].filter((n) => !own.includes(n))];
+    obj[id] = lang === LANG ? [...own, ...obj[id].filter((n) => !own.includes(n))]
+                            : [...obj[id], ...own.filter((n) => !obj[id].includes(n))];
   }
 }
 

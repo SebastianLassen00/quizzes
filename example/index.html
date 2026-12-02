@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Eksempelquiz" data-zh="示例测验">Example quiz</title>
+<title data-da="Eksempelquiz" data-zh="示例测验" data-ja="サンプルクイズ">Example quiz</title>
 <script src="../shared/lang.js"></script>
 <style>
   :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
@@ -17,19 +17,19 @@
 </style>
 </head>
 <body>
-<p><a href="../" data-da="← Alle quizzer" data-zh="← 所有测验">← All quizzes</a></p>
+<p><a href="../" data-da="← Alle quizzer" data-zh="← 所有测验" data-ja="← すべてのクイズ">← All quizzes</a></p>
 <h1 id="question"></h1>
 <div id="answers"></div>
-<button id="next" hidden data-da="Næste" data-zh="下一题">Next</button>
+<button id="next" hidden data-da="Næste" data-zh="下一题" data-ja="次へ">Next</button>
 <p id="score"></p>
 <script>
-  // Replace these with your own questions (t(english, danish, chinese) from shared/lang.js, or just one language). `answer` is the index of the right choice.
+  // Replace these with your own questions (t(english, danish, chinese, japanese) from shared/lang.js, or just one language). `answer` is the index of the right choice.
   const QUESTIONS = [
-    { q: t("What do plants mostly take in through their roots?", "Hvad optager planter mest gennem rødderne?", "植物主要通过根吸收什么？"),
-      choices: t(["Sugar", "Water", "Oxygen", "Light"], ["Sukker", "Vand", "Ilt", "Lys"], ["糖", "水", "氧气", "光"]), answer: 1 },
-    { q: t("Which gas do plants take in for photosynthesis?", "Hvilken gas optager planter til fotosyntese?", "植物进行光合作用时吸收哪种气体？"),
-      choices: t(["Nitrogen", "Helium", "Carbon dioxide", "Hydrogen"], ["Kvælstof", "Helium", "Kuldioxid", "Brint"], ["氮气", "氦气", "二氧化碳", "氢气"]), answer: 2 },
-    { q: t("What colour is chlorophyll?", "Hvilken farve har klorofyl?", "叶绿素是什么颜色？"), choices: t(["Green", "Red", "Blue", "Yellow"], ["Grøn", "Rød", "Blå", "Gul"], ["绿色", "红色", "蓝色", "黄色"]), answer: 0 },
+    { q: t("What do plants mostly take in through their roots?", "Hvad optager planter mest gennem rødderne?", "植物主要通过根吸收什么？", "植物が根から主に吸収するものは？"),
+      choices: t(["Sugar", "Water", "Oxygen", "Light"], ["Sukker", "Vand", "Ilt", "Lys"], ["糖", "水", "氧气", "光"], ["砂糖", "水", "酸素", "光"]), answer: 1 },
+    { q: t("Which gas do plants take in for photosynthesis?", "Hvilken gas optager planter til fotosyntese?", "植物进行光合作用时吸收哪种气体？", "植物が光合成のために取り込む気体は？"),
+      choices: t(["Nitrogen", "Helium", "Carbon dioxide", "Hydrogen"], ["Kvælstof", "Helium", "Kuldioxid", "Brint"], ["氮气", "氦气", "二氧化碳", "氢气"], ["窒素", "ヘリウム", "二酸化炭素", "水素"]), answer: 2 },
+    { q: t("What colour is chlorophyll?", "Hvilken farve har klorofyl?", "叶绿素是什么颜色？", "葉緑素の色は？"), choices: t(["Green", "Red", "Blue", "Yellow"], ["Grøn", "Rød", "Blå", "Gul"], ["绿色", "红色", "蓝色", "黄色"], ["緑", "赤", "青", "黄"]), answer: 0 },
   ];
 
   let i = 0, score = 0;
@@ -53,16 +53,16 @@
       return b;
     }));
     $("next").hidden = true;
-    $("score").textContent = t(`Question ${i + 1} of ${QUESTIONS.length} · Score ${score}`, `Spørgsmål ${i + 1} af ${QUESTIONS.length} · Point ${score}`, `第${i + 1}题，共${QUESTIONS.length}题 · 得分${score}`);
+    $("score").textContent = t(`Question ${i + 1} of ${QUESTIONS.length} · Score ${score}`, `Spørgsmål ${i + 1} af ${QUESTIONS.length} · Point ${score}`, `第${i + 1}题，共${QUESTIONS.length}题 · 得分${score}`, `第${i + 1}問／全${QUESTIONS.length}問 · 得点${score}`);
   }
 
   $("next").onclick = () => {
     i++;
     if (i < QUESTIONS.length) return show();
-    $("question").textContent = t(`Done! ${score} / ${QUESTIONS.length}`, `Færdig! ${score} / ${QUESTIONS.length}`, `完成！${score} / ${QUESTIONS.length}`);
+    $("question").textContent = t(`Done! ${score} / ${QUESTIONS.length}`, `Færdig! ${score} / ${QUESTIONS.length}`, `完成！${score} / ${QUESTIONS.length}`, `終了！${score} / ${QUESTIONS.length}`);
     $("answers").replaceChildren();
     $("score").textContent = "";
-    $("next").textContent = t("Play again", "Spil igen", "再玩一次");
+    $("next").textContent = t("Play again", "Spil igen", "再玩一次", "もう一度");
     $("next").onclick = () => location.reload();
   };
 

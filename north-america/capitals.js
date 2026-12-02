@@ -20,3 +20,12 @@ addNames(NORTH_AMERICA_CAPITALS, {
   nicaragua: "马那瓜", panama: "巴拿马城", stkitts: "巴斯特尔", stlucia: "卡斯特里", stvincent: "金斯敦",
   trinidad: "西班牙港", usa: ["华盛顿", "华盛顿特区"],
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(NORTH_AMERICA_CAPITALS, {
+  antigua: "セントジョンズ", bahamas: "ナッソー", barbados: "ブリッジタウン", belize: "ベルモパン",
+  canada: "オタワ", costarica: "サンホセ", cuba: "ハバナ", dominica: "ロゾー", dominicanrep: "サントドミンゴ",
+  elsalvador: "サンサルバドル", grenada: "セントジョージズ", guatemala: "グアテマラシティ", haiti: "ポルトープランス",
+  honduras: "テグシガルパ", jamaica: "キングストン", mexico: "メキシコシティ", nicaragua: "マナグア",
+  panama: "パナマシティ", stkitts: "バセテール", stlucia: "カストリーズ", stvincent: "キングスタウン",
+  trinidad: "ポートオブスペイン", usa: ["ワシントンD.C.", "ワシントン"],
+}, "ja");

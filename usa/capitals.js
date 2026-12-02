@@ -30,3 +30,19 @@ addNames(USA_CAPITALS, {
   vermont: "蒙彼利埃", virginia: "里士满", washington: "奥林匹亚", westvirginia: "查尔斯顿", wisconsin: "麦迪逊",
   wyoming: "夏延",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(USA_CAPITALS, {
+  alabama: "モンゴメリー", alaska: "ジュノー", arizona: "フェニックス", arkansas: "リトルロック",
+  california: "サクラメント", colorado: "デンバー", connecticut: "ハートフォード", delaware: "ドーバー",
+  florida: "タラハシー", georgia: "アトランタ", hawaii: "ホノルル", idaho: "ボイシ",
+  illinois: "スプリングフィールド", indiana: "インディアナポリス", iowa: "デモイン", kansas: "トピカ",
+  kentucky: "フランクフォート", louisiana: "バトンルージュ", maine: "オーガスタ", maryland: "アナポリス",
+  massachusetts: "ボストン", michigan: "ランシング", minnesota: "セントポール", mississippi: "ジャクソン",
+  missouri: "ジェファーソンシティ", montana: "ヘレナ", nebraska: "リンカーン", nevada: "カーソンシティ",
+  newhampshire: "コンコード", newjersey: "トレントン", newmexico: "サンタフェ",
+  newyork: ["オールバニ", "オルバニー"], northcarolina: "ローリー", northdakota: "ビスマーク", ohio: "コロンバス",
+  oklahoma: "オクラホマシティ", oregon: "セーラム", pennsylvania: "ハリスバーグ", rhodeisland: "プロビデンス",
+  southcarolina: "コロンビア", southdakota: "ピア", tennessee: "ナッシュビル", texas: "オースティン",
+  utah: "ソルトレイクシティ", vermont: "モントピリア", virginia: "リッチモンド", washington: "オリンピア",
+  westvirginia: "チャールストン", wisconsin: "マディソン", wyoming: "シャイアン",
+}, "ja");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="USA: nævn delstaternes hovedstæder" data-zh="美国：说出州首府">USA: name the state capitals</title>
+<title data-da="USA: nævn delstaternes hovedstæder" data-zh="美国：说出州首府" data-ja="アメリカ：州都を答える">USA: name the state capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -16,9 +16,9 @@
 const QUIZ = {
   key: "usa-capitals-v1",
   answers: USA_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${USA[id][0]}?`, `Hvad er hovedstaden i ${USA[id][0]}?`, `${USA[id][0]}的首府是哪里？`),
+  prompt: (id) => t(`What is the capital of ${USA[id][0]}?`, `Hvad er hovedstaden i ${USA[id][0]}?`, `${USA[id][0]}的首府是哪里？`, `${USA[id][0]}の州都は？`),
   label: (id) => `${QUIZ.answers[id][0]} (${USA[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`),
 };
 </script>
 <script src="../map.js"></script>

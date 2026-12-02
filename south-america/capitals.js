@@ -13,3 +13,9 @@ addNames(SOUTH_AMERICA_CAPITALS, {
   ecuador: "基多", guyana: "乔治敦", paraguay: "亚松森", peru: "利马", suriname: "帕拉马里博", uruguay: "蒙得维的亚",
   venezuela: "加拉加斯",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(SOUTH_AMERICA_CAPITALS, {
+  argentina: "ブエノスアイレス", bolivia: "スクレ", brazil: "ブラジリア", chile: "サンティアゴ",
+  colombia: "ボゴタ", ecuador: "キト", guyana: "ジョージタウン", paraguay: "アスンシオン", peru: "リマ",
+  suriname: "パラマリボ", uruguay: "モンテビデオ", venezuela: "カラカス",
+}, "ja");

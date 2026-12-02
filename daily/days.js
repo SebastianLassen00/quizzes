@@ -3,8 +3,8 @@
 // shows "No quiz today". From the next day on, it's an ordinary quiz (no clock, play it as often as
 // you like) at daily/?day=<date>, listed by the root page under "Daily quizzes".
 // Used by daily/index.html and by the root page.
-//   name     [English, Danish, Chinese]: what the quiz is
-//   prompt   [English, Danish, Chinese]: the line above the input
+//   name     [English, Danish, Chinese, Japanese]: what the quiz is
+//   prompt   [English, Danish, Chinese, Japanese]: the line above the input
 //   load     data scripts, from the site root, that define the answers (and the map for "map")
 //   answers  the name of the answers object those scripts define, e.g. "EUROPE"
 //   ids      optional: only these of them are asked for (the rest of the map stays plain land)
@@ -17,8 +17,8 @@
 const WORLD_DATA = ["europe", "asia", "africa", "north-america", "south-america", "oceania"]
   .flatMap((r) => [`${r}/names.js`, `${r}/capitals.js`]).concat("world/world.js");
 const EUROPE_CLOCK = {
-    name: ["Name the countries of Europe", "Nævn Europas lande", "说出欧洲的国家"],
-    prompt: ["Name a country in Europe, in any order.", "Nævn et land i Europa, i vilkårlig rækkefølge.", "说出一个欧洲国家，顺序不限。"],
+    name: ["Name the countries of Europe", "Nævn Europas lande", "说出欧洲的国家", "ヨーロッパの国を答える"],
+    prompt: ["Name a country in Europe, in any order.", "Nævn et land i Europa, i vilkårlig rækkefølge.", "说出一个欧洲国家，顺序不限。", "ヨーロッパの国を答えてください（順不同）。"],
     load: ["europe/names.js", "europe/map.js"],
     answers: "EUROPE",
     game: "map",
@@ -27,8 +27,8 @@ const EUROPE_CLOCK = {
 const DAILY = {
   "2026-11-30": EUROPE_CLOCK,
   "2026-12-01": {
-    name: ["Name the countries on the equator", "Nævn landene på ækvator", "说出赤道穿过的国家"],
-    prompt: ["Name a country the equator runs through.", "Nævn et land, som ækvator går igennem.", "说出一个赤道穿过的国家。"],
+    name: ["Name the countries on the equator", "Nævn landene på ækvator", "说出赤道穿过的国家", "赤道が通る国を答える"],
+    prompt: ["Name a country the equator runs through.", "Nævn et land, som ækvator går igennem.", "说出一个赤道穿过的国家。", "赤道が通る国を答えてください。"],
     load: [...WORLD_DATA, "world/map-mercator.js"],
     answers: "WORLD",
     // The 13 usually listed. In the Maldives and Kiribati it crosses only their waters.
@@ -47,6 +47,6 @@ function dailyDate(d = new Date()) {
 const pastDailies = () => Object.keys(DAILY).filter((k) => k < dailyDate()).sort().reverse();
 // A date key as "Monday 30 November 2026" in the page's language.
 const dailyDateText = (key, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) =>
-  new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK", "zh-CN"), opts);
+  new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP"), opts);
 // A day's clock, with the daily rule that you can never have more than a minute left.
 const dailyClock = (day) => ({ max: 60, ...day.clock });

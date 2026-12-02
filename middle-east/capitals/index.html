@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Det store Mellemøsten: nævn hovedstæderne" data-zh="大中东：说出首都">Greater Middle East: name the capitals</title>
+<title data-da="Det store Mellemøsten: nævn hovedstæderne" data-zh="大中东：说出首都" data-ja="拡大中東：首都を答える">Greater Middle East: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -20,9 +20,9 @@
 const QUIZ = {
   key: "middle-east-capitals-v1",
   answers: MIDDLE_EAST_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${middleEastName(id)}?`, `Hvad er hovedstaden i ${middleEastName(id)}?`, `${middleEastName(id)}的首都是哪里？`),
+  prompt: (id) => t(`What is the capital of ${middleEastName(id)}?`, `Hvad er hovedstaden i ${middleEastName(id)}?`, `${middleEastName(id)}的首都是哪里？`, `${middleEastName(id)}の首都は？`),
   label: (id) => `${QUIZ.answers[id][0]} (${MIDDLE_EAST[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`),
 };
 </script>
 <script src="../map.js"></script>

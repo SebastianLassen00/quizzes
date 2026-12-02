@@ -4,14 +4,14 @@
 // the same way in every country from population grids. That's why some are larger than their own
 // statistics say.
 const AFRICA_CITIES = {
-  cairo: ["Cairo", "Kairo", "Al-Qahirah"],
+  cairo: ["Cairo", "Kairo", "Al-Qahirah", "القاهرة"],
   lagos: ["Lagos"],
   luanda: ["Luanda"],
   kinshasa: ["Kinshasa"],
   dar_es_salaam: ["Dar es Salaam", "Dar"],
-  alexandria: ["Alexandria", "Alexandrien", "Iskandariya"],
+  alexandria: ["Alexandria", "Alexandrien", "Iskandariya", "الإسكندرية"],
   johannesburg: ["Johannesburg", "Joburg", "Jo'burg", "Jozi"],
-  khartoum: ["Khartoum", "Khartum"],
+  khartoum: ["Khartoum", "Khartum", "الخرطوم"],
   addis_ababa: ["Addis Ababa", "Addis Abeba", "Addis"],
   abidjan: ["Abidjan"],
 };
@@ -37,3 +37,9 @@ addNames(AFRICA_CITIES, {
   alexandria: ["亚历山大", "亚历山大港"], johannesburg: "约翰内斯堡", khartoum: "喀土穆", addis_ababa: "亚的斯亚贝巴",
   abidjan: "阿比让",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(AFRICA_CITIES, {
+  cairo: "カイロ", lagos: "ラゴス", luanda: "ルアンダ", kinshasa: "キンシャサ",
+  dar_es_salaam: "ダルエスサラーム", alexandria: "アレクサンドリア", johannesburg: "ヨハネスブルグ",
+  khartoum: "ハルツーム", addis_ababa: "アディスアベバ", abidjan: "アビジャン",
+}, "ja");

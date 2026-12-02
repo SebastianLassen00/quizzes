@@ -6,7 +6,7 @@
 // Naples (2,767,923) is just out.
 const EUROPE_CITIES = {
   istanbul: ["Istanbul", "İstanbul"],
-  moscow: ["Moscow", "Moskva", "Moskau"],
+  moscow: ["Moscow", "Moskva", "Moskau", "Москва"],
   london: ["London"],
   paris: ["Paris"],
   madrid: ["Madrid"],
@@ -14,12 +14,12 @@ const EUROPE_CITIES = {
   barcelona: ["Barcelona", "Barça"],
   ankara: ["Ankara"],
   berlin: ["Berlin"],
-  athens: ["Athens", "Athen", "Athina", "Athína"],
+  athens: ["Athens", "Athen", "Athina", "Athína", "Αθήνα"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const EUROPE_CITY_DETAIL = {
-  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus", "博斯普鲁斯海峡两岸"),
-  paris: t("with all its suburbs", "med alle forstæderne", "含所有郊区"),
+  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus", "博斯普鲁斯海峡两岸", "ボスポラス海峡の両岸"),
+  paris: t("with all its suburbs", "med alle forstæderne", "含所有郊区", "郊外をすべて含む"),
 };
 const EUROPE_CITY_POP = {
   istanbul: 15014763, moscow: 14524753, london: 10416420, paris: 9381921, madrid: 5583601,
@@ -31,3 +31,9 @@ addNames(EUROPE_CITIES, {
   istanbul: "伊斯坦布尔", moscow: "莫斯科", london: "伦敦", paris: "巴黎", madrid: "马德里", st_petersburg: "圣彼得堡",
   barcelona: "巴塞罗那", ankara: "安卡拉", berlin: "柏林", athens: "雅典",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(EUROPE_CITIES, {
+  istanbul: "イスタンブール", moscow: "モスクワ", london: "ロンドン", paris: "パリ", madrid: "マドリード",
+  st_petersburg: "サンクトペテルブルク", barcelona: "バルセロナ", ankara: "アンカラ", berlin: "ベルリン",
+  athens: "アテネ",
+}, "ja");

@@ -43,3 +43,18 @@ addNames(ASIA, {
   taiwan: ["台湾", "臺灣"], tajikistan: "塔吉克斯坦", thailand: "泰国", timorleste: "东帝汶", turkey: "土耳其",
   turkmenistan: "土库曼斯坦", uae: ["阿拉伯联合酋长国", "阿联酋"], uzbekistan: "乌兹别克斯坦", vietnam: "越南", yemen: "也门",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(ASIA, {
+  afghanistan: "アフガニスタン", armenia: "アルメニア", azerbaijan: "アゼルバイジャン", bahrain: "バーレーン",
+  bangladesh: "バングラデシュ", bhutan: "ブータン", brunei: "ブルネイ", cambodia: "カンボジア", china: "中国",
+  cyprus: "キプロス", georgia: ["ジョージア", "グルジア"], india: "インド", indonesia: "インドネシア",
+  iran: "イラン", iraq: "イラク", israel: "イスラエル", japan: ["日本", "にほん", "にっぽん"], jordan: "ヨルダン",
+  kazakhstan: "カザフスタン", kuwait: "クウェート", kyrgyzstan: "キルギス", laos: "ラオス", lebanon: "レバノン",
+  malaysia: "マレーシア", maldives: "モルディブ", mongolia: "モンゴル", myanmar: "ミャンマー", nepal: "ネパール",
+  northkorea: "北朝鮮", oman: "オマーン", pakistan: "パキスタン", palestine: "パレスチナ",
+  philippines: "フィリピン", qatar: "カタール", russia: "ロシア", saudiarabia: "サウジアラビア",
+  singapore: "シンガポール", southkorea: "韓国", srilanka: "スリランカ", syria: "シリア", taiwan: "台湾",
+  tajikistan: "タジキスタン", thailand: "タイ", timorleste: "東ティモール", turkey: "トルコ",
+  turkmenistan: "トルクメニスタン", uae: "アラブ首長国連邦", uzbekistan: "ウズベキスタン", vietnam: "ベトナム",
+  yemen: "イエメン",
+}, "ja");

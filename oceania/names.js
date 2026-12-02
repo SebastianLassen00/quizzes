@@ -22,3 +22,10 @@ addNames(OCEANIA, {
   micronesia: ["密克罗尼西亚联邦", "密克罗尼西亚"], nauru: "瑙鲁", newzealand: "新西兰", palau: "帕劳", png: "巴布亚新几内亚",
   samoa: "萨摩亚", solomon: "所罗门群岛", tonga: "汤加", tuvalu: "图瓦卢", vanuatu: "瓦努阿图",
 }, "zh");
+// Japanese names (see shared/lang.js): shown first in Japanese, accepted only in Japanese.
+addNames(OCEANIA, {
+  australia: ["オーストラリア", "豪州"], fiji: "フィジー", kiribati: "キリバス", marshall: "マーシャル諸島",
+  micronesia: ["ミクロネシア連邦", "ミクロネシア"], nauru: "ナウル", newzealand: "ニュージーランド", palau: "パラオ",
+  png: "パプアニューギニア", samoa: "サモア", solomon: "ソロモン諸島", tonga: "トンガ", tuvalu: "ツバル",
+  vanuatu: "バヌアツ",
+}, "ja");

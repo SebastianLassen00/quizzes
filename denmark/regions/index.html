@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Danmark: nævn regionerne" data-zh="丹麦：说出大区">Denmark: name the regions</title>
+<title data-da="Danmark: nævn regionerne" data-zh="丹麦：说出大区" data-ja="デンマーク：地域を答える">Denmark: name the regions</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -15,9 +15,9 @@
 const QUIZ = {
   key: "denmark-regions-v1",
   answers: DK_REGIONS,
-  prompt: () => t("Which region is this?", "Hvilken region er det?", "这是哪个大区？"),
+  prompt: () => t("Which region is this?", "Hvilken region er det?", "这是哪个大区？", "この地域は？"),
   label: (id) => DK_REGIONS[id][0],
-  winText: (n) => t(`You found all ${n} regions!`, `Du fandt alle ${n} regioner!`, `你找到了全部${n}个大区！`),
+  winText: (n) => t(`You found all ${n} regions!`, `Du fandt alle ${n} regioner!`, `你找到了全部${n}个大区！`, `${n}の地域をすべて見つけました！`),
 };
 </script>
 <script src="../map-regions.js"></script>

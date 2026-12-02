@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Verden: nævn hovedstæderne" data-zh="世界：说出首都">World: name the capitals</title>
+<title data-da="Verden: nævn hovedstæderne" data-zh="世界：说出首都" data-ja="世界：首都を答える">World: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -28,10 +28,10 @@
 const QUIZ = {
   key: "world-capitals-v1",
   answers: WORLD_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${worldName(id)}?`, `Hvad er hovedstaden i ${worldName(id)}?`, `${worldName(id)}的首都是哪里？`),
+  prompt: (id) => t(`What is the capital of ${worldName(id)}?`, `Hvad er hovedstaden i ${worldName(id)}?`, `${worldName(id)}的首都是哪里？`, `${worldName(id)}の首都は？`),
   label: (id) => `${QUIZ.answers[id][0]} (${WORLD[id][0]})`,
   tools: [WORLD_VIEW_TOOL],
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`),
 };
 </script>
 <script>loadWorldGame();</script>

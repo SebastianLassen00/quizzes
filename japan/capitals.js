@@ -33,3 +33,29 @@ addNames(JAPAN_CAPITALS, {
   wakayama: ["和歌山", "和歌山市"], yamagata: ["山形", "山形市"], yamaguchi: ["山口", "山口市"],
   yamanashi: ["甲府", "甲府市"],
 }, "zh");
+// Japanese names, the places' own (see shared/lang.js): shown first in Japanese, accepted in every language.
+// Kanji or hiragana; "市" (city) after a name is optional.
+addNames(JAPAN_CAPITALS, {
+  aichi: ["名古屋", "名古屋市", "なごや"], akita: ["秋田", "秋田市", "あきた"],
+  aomori: ["青森", "青森市", "あおもり"], chiba: ["千葉", "千葉市", "ちば"], ehime: ["松山", "松山市", "まつやま"],
+  fukui: ["福井", "福井市", "ふくい"], fukuoka: ["福岡", "福岡市", "ふくおか"],
+  fukushima: ["福島", "福島市", "ふくしま"], gifu: ["岐阜", "岐阜市", "ぎふ"],
+  gunma: ["前橋", "前橋市", "まえばし"], hiroshima: ["広島", "広島市", "ひろしま"],
+  hokkaido: ["札幌", "札幌市", "さっぽろ"], hyogo: ["神戸", "神戸市", "こうべ"],
+  ibaraki: ["水戸", "水戸市", "みと"], ishikawa: ["金沢", "金沢市", "かなざわ"],
+  iwate: ["盛岡", "盛岡市", "もりおか"], kagawa: ["高松", "高松市", "たかまつ"],
+  kagoshima: ["鹿児島", "鹿児島市", "かごしま"], kanagawa: ["横浜", "横浜市", "よこはま"],
+  kochi: ["高知", "高知市", "こうち"], kumamoto: ["熊本", "熊本市", "くまもと"],
+  kyoto: ["京都", "京都市", "きょうと"], mie: ["津", "津市", "つ"], miyagi: ["仙台", "仙台市", "せんだい"],
+  miyazaki: ["宮崎", "宮崎市", "みやざき"], nagano: ["長野", "長野市", "ながの"],
+  nagasaki: ["長崎", "長崎市", "ながさき"], nara: ["奈良", "奈良市", "なら"],
+  niigata: ["新潟", "新潟市", "にいがた"], oita: ["大分", "大分市", "おおいた"],
+  okayama: ["岡山", "岡山市", "おかやま"], okinawa: ["那覇", "那覇市", "なは"],
+  osaka: ["大阪", "大阪市", "おおさか"], saga: ["佐賀", "佐賀市", "さが"], saitama: ["さいたま", "さいたま市"],
+  shiga: ["大津", "大津市", "おおつ"], shimane: ["松江", "松江市", "まつえ"],
+  shizuoka: ["静岡", "静岡市", "しずおか"], tochigi: ["宇都宮", "宇都宮市", "うつのみや"],
+  tokushima: ["徳島", "徳島市", "とくしま"], tokyo: ["東京", "とうきょう", "新宿", "新宿区", "しんじゅく"],
+  tottori: ["鳥取", "鳥取市", "とっとり"], toyama: ["富山", "富山市", "とやま"],
+  wakayama: ["和歌山", "和歌山市", "わかやま"], yamagata: ["山形", "山形市", "やまがた"],
+  yamaguchi: ["山口", "山口市", "やまぐち"], yamanashi: ["甲府", "甲府市", "こうふ"],
+}, "ja", true);
