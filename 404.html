@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-da="Siden findes ikke" data-zh="页面不存在" data-ja="ページが見つかりません">Page not found</title>
+<script>
+// GitHub Pages serves this page at any address that doesn't exist, so relative links would point
+// anywhere: set the base to the site root first. On github.io the site is /quizzes/; on its own
+// domain it's /.
+document.write(`<base href="${location.hostname.endsWith("github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/"}">`);
+</script>
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<script src="shared/lang.js"></script>
+<link rel="stylesheet" href="shared/overview.css">
+</head>
+<body>
+<h1 data-da="Siden findes ikke" data-zh="页面不存在" data-ja="ページが見つかりません">Page not found</h1>
+<p class="lead" data-da="Adressen er forkert, eller quizzen er flyttet." data-zh="地址有误，或者这个测验已经移动了。" data-ja="アドレスが間違っているか、クイズが移動しました。">The address is wrong, or the quiz has moved.</p>
+<ul>
+  <li><a href="./"><b data-da="← Alle quizzer" data-zh="← 所有测验" data-ja="← すべてのクイズ">← All quizzes</b></a></li>
+  <li><a href="daily/"><b data-da="Dagens quiz" data-zh="每日测验" data-ja="今日のクイズ">Daily quiz</b></a></li>
+</ul>
+</body>
+</html>

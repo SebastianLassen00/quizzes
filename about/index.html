@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About the quizzes: your data, how the maps draw borders, and where the maps, flags and numbers come from.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="About">
+<meta property="og:description" content="About the quizzes: your data, how the maps draw borders, and where the maps, flags and numbers come from.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<title data-da="Om quizzerne" data-zh="关于" data-ja="このサイトについて">About</title>
+<script src="../shared/lang.js"></script>
+<link rel="stylesheet" href="../shared/overview.css">
+</head>
+<body>
+<a class="back" href="../" data-da="← Alle quizzer" data-zh="← 所有测验" data-ja="← すべてのクイズ">← All quizzes</a>
+<h1 data-da="Om quizzerne" data-zh="关于" data-ja="このサイトについて">About</h1>
+<div class="about" id="about"></div>
+<script>
+// Written with t() rather than data-da: the paragraphs hold links, which textContent would remove.
+const a = (href, text) => `<a href="${href}">${text}</a>`;
+const GH = "https://github.com/SebastianLassen00/quizzes";
+document.getElementById("about").innerHTML = [
+  `<p class="lead">${t(
+    "Free geography quizzes: find places on the map, name capitals, recognize flags, and a new daily quiz every day. In English, Danish, Chinese and Japanese.",
+    "Gratis geografiquizzer: find steder på kortet, nævn hovedstæder, genkend flag, og en ny dagens quiz hver dag. På engelsk, dansk, kinesisk og japansk.",
+    "免费的地理测验：在地图上找地方、说出首都、认出国旗，每天还有一个新的每日测验。支持英语、丹麦语、中文和日语。",
+    "無料の地理クイズ：地図で場所を探し、首都を答え、国旗を見分けよう。毎日新しいデイリークイズもあります。英語・デンマーク語・中国語・日本語に対応。")}</p>`,
+
+  `<h2>${t("Your data", "Dine data", "你的数据", "データについて")}</h2>`,
+  `<p>${t(
+    "No account, no cookies, no ads and no tracking. Your progress and your language are saved only in this browser, on your device, and are never sent anywhere. Clearing the site's data in your browser resets them, and Safari clears them by itself after 7 days without a visit.",
+    "Ingen konto, ingen cookies, ingen reklamer og ingen sporing. Dine fremskridt og dit sprog gemmes kun i denne browser, på din enhed, og sendes aldrig nogen steder hen. Rydder du sidens data i browseren, nulstilles de, og Safari rydder dem selv efter 7 dage uden besøg.",
+    "无需账户，没有 Cookie、没有广告，也不做任何追踪。你的进度和语言只保存在这个浏览器里、你的设备上，绝不会发送到任何地方。在浏览器中清除本站数据会将其重置；Safari 在 7 天没有访问后会自行清除。",
+    "アカウント不要、Cookie・広告・トラッキングは一切ありません。進行状況と言語はこのブラウザ（あなたの端末）にだけ保存され、どこにも送信されません。ブラウザでサイトのデータを消去するとリセットされます。Safari は 7 日間アクセスがないと自動的に消去します。")}</p>`,
+  `<p>${t(
+    `The site is hosted on GitHub Pages. Like any web host, GitHub logs visitors' IP addresses for security: see ${a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub's privacy statement")}.`,
+    `Siden ligger på GitHub Pages. Som alle webhoteller logger GitHub besøgendes IP-adresser af sikkerhedshensyn: se ${a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHubs privatlivserklæring")}.`,
+    `本站托管在 GitHub Pages 上。和所有网站托管服务一样，GitHub 出于安全原因会记录访问者的 IP 地址：见 ${a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub 隐私声明")}。`,
+    `このサイトは GitHub Pages でホストされています。他のホスティングと同様に、GitHub はセキュリティのため訪問者の IP アドレスを記録します：${a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub のプライバシーステートメント")}をご覧ください。`)}</p>`,
+
+  `<h2>${t("Maps and borders", "Kort og grænser", "地图和边界", "地図と国境")}</h2>`,
+  `<p>${t(
+    "Borders and names can be disputed. The maps follow Natural Earth, which draws borders as they are on the ground, except that Crimea is shown as part of Ukraine. Some places whose status is disputed are asked for on their own: Kosovo, Palestine, Taiwan and Western Sahara. China's quizzes count Taiwan among its 34 provincial-level divisions, as China does. None of this takes a side in any dispute.",
+    "Grænser og navne kan være omstridte. Kortene følger Natural Earth, som tegner grænserne, som de er i praksis, bortset fra at Krim vises som en del af Ukraine. Nogle steder med omstridt status spørges der om for sig: Kosovo, Palæstina, Taiwan og Vestsahara. Kinas quizzer regner Taiwan med blandt de 34 enheder på provinsniveau, som Kina selv gør. Intet af dette tager stilling i nogen strid.",
+    "边界和名称可能存在争议。地图依据 Natural Earth，按实际控制情况绘制边界，但克里米亚显示为乌克兰的一部分。一些地位有争议的地方会单独出题：科索沃、巴勒斯坦、台湾和西撒哈拉。中国的测验按中国的划分，把台湾算作34个省级行政区之一。以上内容均不代表对任何争议的立场。",
+    "国境や名称には争いのあるものもあります。地図は実効支配に基づいて国境を描く Natural Earth に従っていますが、クリミアはウクライナの一部として表示しています。地位に争いのある一部の地域は単独で出題します：コソボ、パレスチナ、台湾、西サハラ。中国のクイズでは、中国の区分に従い台湾を34の省級行政区の一つに数えています。いずれも、どの争いについても立場を示すものではありません。")}</p>`,
+
+  `<h2>${t("Sources and credits", "Kilder og tak", "来源和致谢", "出典とクレジット")}</h2>`,
+  `<ul class="credits">
+    <li>${t("Maps", "Kort", "地图", "地図")}: ${a("https://www.naturalearthdata.com/", "Natural Earth")} (${t("public domain", "public domain", "公有领域", "パブリックドメイン")});
+      ${t("US states", "USA's stater", "美国各州", "アメリカの州")}: US Census Bureau, via ${a("https://github.com/topojson/us-atlas", "us-atlas")};
+      ${t("Danish municipalities", "Danske kommuner", "丹麦市镇", "デンマークの自治体")}: ${a("https://www.geoboundaries.org/", "geoBoundaries")}.</li>
+    <li>${t("Flags", "Flag", "国旗", "国旗")}: ${a("https://github.com/lipis/flag-icons", "flag-icons")} © Panayiotis Lipiridis, ${a("../europe/flag-svg/LICENSE", "MIT License")}.</li>
+    <li>${t("Globe", "Globus", "地球仪", "地球儀")}: ${a("https://github.com/d3/d3-geo", "d3-geo")} ${t("and", "og", "和", "と")} ${a("https://github.com/d3/d3-array", "d3-array")} © Mike Bostock, ${a("../shared/vendor/d3-geo.LICENSE", "ISC License")}.</li>
+    <li>${t("City populations", "Byernes indbyggertal", "城市人口", "都市の人口")}: UN World Urbanization Prospects 2025; Statistics Denmark; US Census Bureau; ${t("Japan's 2025 census", "Japans folketælling 2025", "日本2025年国势调查", "2025年国勢調査")}; ${t("China's 2020 census", "Kinas folketælling 2020", "中国第七次全国人口普查（2020年）", "中国2020年国勢調査")}; Australian Bureau of Statistics; Stats NZ.</li>
+  </ul>`,
+
+  `<h2>${t("Found a mistake?", "Fundet en fejl?", "发现错误？", "間違いを見つけたら")}</h2>`,
+  `<p>${t(`Report it on ${a(GH + "/issues", "GitHub")}.`, `Meld den på ${a(GH + "/issues", "GitHub")}.`, `请在 ${a(GH + "/issues", "GitHub")} 上反馈。`, `${a(GH + "/issues", "GitHub")} でお知らせください。`)}</p>`,
+].join("\n");
+</script>
+</body>
+</html>

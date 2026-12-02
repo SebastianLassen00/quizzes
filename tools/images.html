@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Draws the site's picture files; the browser's headless screenshot turns them into PNGs.
+     ?icon=<size>: the app icon full-bleed (shared/icon-180.png, icon-192.png, icon-512.png).
+     No query: the link-preview picture, 1200x630 (shared/og.png). From the repo root, e.g.:
+       msedge --headless --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=shared/og.png file:///<repo>/tools/images.html
+       msedge --headless --hide-scrollbars --allow-file-access-from-files --window-size=180,180 --screenshot=shared/icon-180.png "file:///<repo>/tools/images.html?icon=180" -->
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>
+html, body { margin: 0; overflow: hidden; }
+.icon { background: linear-gradient(135deg, #2f6fde, #12a39a); }
+.icon img { width: 100%; height: 100%; display: block; }
+.og { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif; background: linear-gradient(135deg, #2f6fde, #12a39a); }
+.og .text { position: absolute; left: 80px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column;
+  justify-content: center; z-index: 1; }
+.og .logo { width: 96px; height: 96px; margin-bottom: 28px; border-radius: 22px; box-shadow: 0 8px 30px #0003; }
+.og h1 { margin: 0; font-size: 104px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+.og p { margin: 22px 0 0; font-size: 38px; line-height: 1.25; opacity: .95; font-weight: 600; }
+.og .langs { margin-top: 30px; font-size: 26px; opacity: .85; font-weight: 600; }
+.og .flags { position: absolute; left: 640px; top: -90px; display: grid; grid-template-columns: repeat(4, 150px);
+  gap: 22px; transform: rotate(-12deg); }
+.og .flags img { width: 150px; height: 100px; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 18px #0004; }
+</style></head><body><script>
+const size = new URLSearchParams(location.search).get("icon");
+if (size) document.body.innerHTML = `<div class="icon" style="width:${size}px;height:${size}px"><img src="../shared/icon.svg" alt=""></div>`;
+else {
+  const flags = ["europe/denmark", "asia/japan", "south-america/brazil", "africa/kenya", "europe/germany", "north-america/canada",
+    "asia/southkorea", "oceania/australia", "africa/southafrica", "europe/italy", "north-america/mexico", "asia/india",
+    "europe/sweden", "south-america/argentina", "africa/nigeria", "asia/china", "europe/greece", "oceania/newzealand",
+    "africa/ghana", "north-america/jamaica", "europe/switzerland", "asia/thailand", "south-america/chile", "europe/france"];
+  document.body.innerHTML = `<div class="og"><div class="text"><img class="logo" src="../shared/icon.svg" alt="">
+    <h1>Quizzes</h1><p>Maps, capitals, flags and a new daily quiz</p><div class="langs">English · Dansk · 中文 · 日本語</div></div>
+    <div class="flags">${flags.map((f) => `<img src="../${f.replace("/", "/flag-svg/")}.svg" alt="">`).join("")}</div></div>`;
+}
+</script></body></html>

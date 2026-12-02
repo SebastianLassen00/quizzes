@@ -55,3 +55,12 @@ li small { display: block; margin-top: .1rem; opacity: .7; font-size: .9rem; }
 .home details.past summary small { font-weight: 400; opacity: .6; }
 .home details.past ul { margin-top: .6rem; }
 .home small.result { opacity: .85; font-weight: 600; }
+
+/* ---------- the About page and the 404 page: plain text with ordinary links ---------- */
+.about p { margin: .4rem 0 .8rem; }
+.about ul.credits { list-style: disc; padding-left: 1.2rem; }
+.about ul.credits li { margin: .35rem 0; }
+.about li a { display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; color: LinkText; text-decoration: underline; }
+.about li a:hover { background: none; }
+/* The root page's footer: About. */
+.foot { margin: 2.5rem 0 1rem; font-size: .9rem; opacity: .75; }

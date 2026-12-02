@@ -19,6 +19,7 @@
 //                           on an element of a plain page (or <title>): its text in that language
 //   langButton()            the flag button; quiz-core.js puts it next to the counter, other pages
 //                           get it fixed at the top right by this file.
+// It also registers the service worker (sw.js), as every page loads this file.
 
 const LANG_ROOT = document.currentScript.src.replace(/shared\/lang\.js.*$/, "");
 const LANGS = [
@@ -98,3 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;top:10px;right:12px;z-index:9";
   document.body.append(b);
 });
+// The service worker (sw.js at the site root): every page fresh after a deploy, and offline play.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  addEventListener("load", () => navigator.serviceWorker.register(LANG_ROOT + "sw.js").catch(() => {}));
+}

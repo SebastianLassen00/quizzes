@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sebastianlassen00.github.io/quizzes/sitemap.xml

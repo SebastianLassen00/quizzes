@@ -1,6 +1,6 @@
 # Quizzes
 
-Small, fun quiz games for Sebastian's own use. Nothing here is part of Standard Botanical, and none
+Small, fun quiz games, public on the web. Nothing here is part of Standard Botanical, and none
 of its rules (issues, worktrees, i18n, tests, emulator) apply. Keep it simple.
 
 Ideas for later live in `IDEAS.md`. When one ships, remove it there or move it to Done.
@@ -9,7 +9,21 @@ Ideas for later live in `IDEAS.md`. When one ships, remove it there or move it t
 - One folder per quiz with its own `index.html`, e.g. `capitals/index.html`. Add a link to it on the
   root `index.html`.
 - Plain HTML, CSS and JavaScript. No build step, no npm, no frameworks. A quiz is usually one file.
-- Every page carries `<meta name="robots" content="noindex">`.
+- Search engines may index every page except the `outlines/` quizzes, `example/` and `404.html`,
+  which carry `<meta name="robots" content="noindex">`. Every page's `<head>` has a description, the
+  link-preview tags (`og:*`, `twitter:card`, all with `shared/og.png`), the icons and the manifest:
+  copy them from a sibling page for a new one, write its own description and `og:title`, and add
+  it to `sitemap.xml`.
+- The site's address (https://sebastianlassen00.github.io/quizzes/) is written out in every page's
+  `og:image`, in `sitemap.xml` and `robots.txt`: change it everywhere when the site gets its own
+  domain. A `robots.txt` only counts at the root of a domain, so this one waits for that too.
+- `sw.js` (registered by `shared/lang.js`) is a network-first service worker: every file is
+  fetched fresh when online, so a deploy reaches everyone at once, and pages already opened work
+  offline. `manifest.webmanifest` makes the site installable. Icons and `shared/og.png` are drawn
+  by `tools/images.html` (its header has the commands); never hand-edit the PNGs.
+- `about/` says what's saved (only `localStorage`, no cookies or tracking), how borders are drawn
+  and where maps, flags and numbers come from: credit a new data source or library there. The root
+  page's footer links it. `404.html` is GitHub Pages' page for any missing address.
 - Should work on a phone.
 - English, Danish, Chinese (Mandarin, simplified characters) and Japanese: every page loads
   `shared/lang.js` first in `<head>` (right after `<title>`). It picks the saved choice or the
@@ -116,8 +130,8 @@ cut-off parts' outlines as `MAP.countries[id].parts`)
 (the tool's `JOINED` lists pieces linked by road over water, such as Turkey across the Bosporus).
 To try a day as often as you like, open `daily/?practice` (or `?practice&day=<date>`, a later day
 too) on a local server: it only works on localhost, with Restart and its own saved try.
-The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
-keep a cached copy for 10 minutes.
+The daily page loads the shared files with `?v=N`; raise it when they change, as a browser without
+the service worker (some in-app browsers) may keep a cached copy for 10 minutes.
 
 ## Publishing
 GitHub Pages serves the `main` branch of SebastianLassen00/quizzes at
