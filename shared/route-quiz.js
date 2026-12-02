@@ -1,7 +1,8 @@
-// The route game: get from one country to another over land, naming the countries on the way, in
-// any order. You're there once the countries you've named join the two up through land borders.
+// The route game: get from one country to another over land. You start in the first one and may
+// only name a country that borders it or one you've already named; any other is a wrong guess
+// and nothing is marked. You're there once a country you've named borders the second one.
 // The best score names no more countries than the shortest route needs, with no wrong guesses.
-// A real country that isn't on the way isn't wrong, it just costs a country.
+// A neighbour that leads nowhere isn't wrong, it just costs a country.
 // It's the map game in list mode (quiz-core.js + map-quiz.js) with its own goal. A page sets QUIZ
 // (key, answers: every country, label, prompt, list: true, and `blank` to keep borders hidden) plus
 //   route  { from, to }: ids in BORDERS (world/borders.js, made by tools/world-map.mjs)
@@ -36,6 +37,10 @@ Object.assign(QUIZ, {
   given: [ROUTE.from, ROUTE.to],
   focus: [ROUTE.from, ROUTE.to],
   done: () => ROUTE.to in steps(ROUTE.from, new Set([ROUTE.from, ROUTE.to, ...state.found])),
+  // Only a neighbour of the route so far (the start and every country named).
+  allowed: (id) => [ROUTE.from, ...state.found].some((c) => (BORDERS[c] || []).includes(id)),
+  notAllowed: (id) => t(`${QUIZ.label(id)} doesn't border your route`, `${QUIZ.label(id)} grænser ikke op til din rute`,
+    `${QUIZ.label(id)}与你的路线不接壤`, `${QUIZ.label(id)}はあなたのルートと接していません`),
   counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`),
   reveal: (id) => BEST.includes(id),
   result: () => {

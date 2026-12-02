@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Daily quiz</title>
 <script src="../shared/lang.js"></script>
-<script src="days.js?v=9"></script>
+<script src="days.js?v=10"></script>
 <link rel="stylesheet" href="../shared/quiz-core.css?v=7">
 </head>
 <body>
@@ -55,8 +55,8 @@ else if (!DAY) {
       label: (id) => answers[id][0],
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
     };
-    if (DAY.route) await load("../shared/route-quiz.js?v=1");
-    await load("../shared/quiz-core.js?v=11");
+    if (DAY.route) await load("../shared/route-quiz.js?v=2");
+    await load("../shared/quiz-core.js?v=12");
     await load(`../shared/${DAY.game}-quiz.js?v=4`);
   })();
 }

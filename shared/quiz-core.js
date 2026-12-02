@@ -44,6 +44,8 @@
 //
 // A game with its own goal (shared/route-quiz.js) sets these in QUIZ, all optional:
 //   given     ids that count as found from the start, and aren't counted
+//   allowed(id) whether a typed answer may count now; if not, it's a wrong guess and the
+//             toast says why (notAllowed(id))
 //   done()    true when the game is won (default: everything found)
 //   counter() the counter's text (default: "found / total")
 //   reveal(id) whether Show answers fills in this open one (default: all of them)
@@ -363,6 +365,11 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
       if (isOver()) return;
       const m = matchAny(input.value);
       if (m && isFound(m[0])) { toast(t(`Already found: ${QUIZ.label(m[0])}`, `Allerede fundet: ${QUIZ.label(m[0])}`, `已经答过：${QUIZ.label(m[0])}`, `回答済み：${QUIZ.label(m[0])}`)); input.value = ""; return; }
+      if (m && QUIZ.allowed && !QUIZ.allowed(m[0])) {
+        input.classList.add("wrong"); miss(); input.select();
+        toast(`✗ ${QUIZ.notAllowed(m[0])}`, true);
+        return;
+      }
       if (m) { correct(m[1], m[0]); return; }
     }
     else if (!selected) return;

@@ -30,7 +30,7 @@
   <summary><span data-da="Daglige quizzer" data-zh="每日测验" data-ja="デイリークイズ">Daily quizzes</span> <small id="past-count"></small></summary>
   <ul class="grid" id="past-list"></ul>
 </details>
-<script src="daily/days.js?v=9"></script>
+<script src="daily/days.js?v=10"></script>
 <script>
   addEventListener("DOMContentLoaded", () => {
     const $ = (id) => document.getElementById(id), day = DAILY[dailyDate()];
@@ -66,10 +66,10 @@
     // What the quiz is about stays a surprise until you've played it.
     $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar", "今天的测验已准备好", "今日のクイズができました");
     const c = dailyClock(day);
-    if (day.route) $("daily-text").textContent = t("Travel from one country to another over land, naming as few countries on the way as you can. One try.",
-      "Rejs fra ét land til et andet over land, og nævn så få lande på vejen som muligt. Ét forsøg.",
-      "经陆路从一个国家前往另一个国家，途经的国家说得越少越好。只有一次机会。",
-      "陸路である国から別の国へ。途中の国はできるだけ少なく答えましょう。チャンスは1回。");
+    if (day.route) $("daily-text").textContent = t("Travel from one country to another over land, one neighbour at a time, with as few countries as you can. One try.",
+      "Rejs fra ét land til et andet over land, ét naboland ad gangen, med så få lande som muligt. Ét forsøg.",
+      "经陆路从一个国家前往另一个国家，每次走到一个邻国，途经的国家越少越好。只有一次机会。",
+      "陸路である国から別の国へ。隣の国へ一つずつ進み、できるだけ少ない国数で。チャンスは1回。");
     else $("daily-text").textContent = t(`You start with ${c.start} seconds, +${c.gain} for each right answer, −${c.loss} for each wrong one. One try.`,
       `Du starter med ${c.start} sekunder, +${c.gain} for hvert rigtigt svar, −${c.loss} for hvert forkert. Ét forsøg.`, `开始时有${c.start}秒，每答对一个+${c.gain}秒，每答错一个−${c.loss}秒。只有一次机会。`, `持ち時間は${c.start}秒、正解ごとに+${c.gain}秒、不正解ごとに−${c.loss}秒。チャンスは1回。`);
     $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`, `已玩：答出${st.found.length}个 · 查看成绩`, `プレイ済み：${st.found.length}個正解 · 結果を見る`)

@@ -12,7 +12,7 @@
 //   clock    optional: { start, gain, loss, max? } in seconds (see quiz-core.js); max (the most
 //            time you can have left) is 60 unless the day says otherwise: see dailyClock()
 //   route    optional, map: { from, to }, the route game (shared/route-quiz.js): get from one to
-//            the other over land. Load world/borders.js too. No clock: the score is how few
+//            the other over land, one neighbouring country at a time. Load world/borders.js too. No clock: the score is how few
 //            countries you need, and the wrong guesses.
 //   blank    optional, map: no borders until a country is answered (see map-quiz.js)
 //   lines    optional, map: lines to draw, e.g. ["equator"]
@@ -44,10 +44,10 @@ const DAILY = {
   },
   "2026-12-02": {
     name: ["From Poland to North Korea", "Fra Polen til Nordkorea", "从波兰到朝鲜", "ポーランドから北朝鮮へ"],
-    prompt: ["Get from Poland to North Korea over land: name the countries on the way.",
-             "Kom fra Polen til Nordkorea over land: nævn landene på vejen.",
-             "经陆路从波兰到朝鲜：说出途经的国家。",
-             "陸路でポーランドから北朝鮮へ：途中の国を答えてください。"],
+    prompt: ["Start in Poland and reach North Korea: name a country bordering your route so far.",
+             "Start i Polen og nå Nordkorea: nævn et land, der grænser op til din rute indtil nu.",
+             "从波兰出发到达朝鲜：说出一个与你目前路线接壤的国家。",
+             "ポーランドから北朝鮮へ：今のルートと国境を接する国を答えてください。"],
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
