@@ -103,7 +103,9 @@ you've played it. A day is quiz-core in list mode against the clock (`QUIZ.clock
 under `daily-<date>`. The clock is worked out from the saved progress, so a reload never stops it.
 From the next day on, a day's quiz is an ordinary one (no clock, no once, its own progress under
 `daily-past-<date>`) at `daily/?day=<date>`; the root page lists those days by itself in a
-fold-out "Daily quizzes" section, so adding a day to `days.js` is all it takes.
+fold-out "Daily quizzes" section, and a day with `also: ["china"]` is listed on that overview
+page too (`shared/daily-links.js`, loaded at the end of the page). Adding a day to `days.js` is
+all it takes.
 A day can instead be the route game (`route: { from, to }`, no clock; each answer must border the
 start or a country already named, or it's a wrong guess): `shared/route-quiz.js` sets
 quiz-core's goal hooks (`given`, `allowed`, `done`, `counter`, `reveal`, `result`; see quiz-core's header) on

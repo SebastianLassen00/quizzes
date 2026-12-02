@@ -20,6 +20,8 @@
 //   lines    optional, map: lines to draw, e.g. ["equator"]
 //   outlined optional, map: countries that aren't answers but are drawn with their borders, marked
 //   focus    optional, map: countries to open the map on (see map-quiz.js)
+//   also     optional: overview pages (their folders) that list the day once it's over, besides
+//            the root page's "Daily quizzes", e.g. ["china"]; see shared/daily-links.js
 // The world's names come from every region: load them all, then world/world.js (WORLD_DATA).
 const WORLD_DATA = ["europe", "asia", "africa", "north-america", "south-america", "oceania"]
   .flatMap((r) => [`${r}/names.js`, `${r}/capitals.js`]).concat("world/world.js");
@@ -59,6 +61,7 @@ const DAILY = {
     blank: true,
     outlined: ["china"],
     focus: ["china"],
+    also: ["china"],
     clock: { start: 20, gain: 5, loss: 5 },
     version: 3, // it was a route quiz at first (now 3 December's): a fresh try for everyone
   },
