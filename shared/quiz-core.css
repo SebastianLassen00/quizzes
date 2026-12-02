@@ -34,8 +34,10 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #toast.on { opacity: 1; }
 #toast.bad { background: var(--bad); }
 #toast img { display: block; height: 64px; max-width: 60vw; margin: 2px auto 8px; border-radius: 3px; outline: 1px solid #fff6; }
-#ask .findrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
-#askflag { height: 56px; max-width: 70%; border-radius: 3px; outline: 1px solid #8886; }
+/* Find mode: the question and Skip on one line, the flag big below them. */
+#ask .findrow { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+#ask .findrow p { flex: 1; margin: 0; }
+#askflag { display: block; margin: 0 auto; height: clamp(84px, 17vh, 150px); max-width: 100%; border-radius: 4px; outline: 1px solid #8886; }
 #win, #startbox { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
 #win div, #startbox div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
 #win h2, #startbox h2 { margin: 0 0 8px; }

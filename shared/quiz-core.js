@@ -334,8 +334,8 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   ask.id = "ask"; ask.hidden = !LIST;
   if (!h.askSlot) ask.className = "floating";
   ask.innerHTML = FIND ? `
-  <p id="prompt"></p>
-  <div class="findrow"><img id="askflag" alt=""><button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ")}</button></div>` : `
+  <div class="findrow"><p id="prompt"></p><button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ")}</button></div>
+  <img id="askflag" alt="">` : `
   ${CLOCK ? `<div class="cluerow"><p id="prompt"></p><span id="delta"></span><span id="clock"></span></div>` : `<p id="prompt"></p>`}
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
