@@ -67,6 +67,10 @@ function build(proj, W, H, file, about) {
       const p = proj(DOT_AT[id] || d3.geoCentroid(m));
       c.dot = [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
     }
+    // A country's cut-off parts (see the borders below), drawn on their own too, so the route game
+    // can colour Kaliningrad apart from the rest of Russia.
+    if (PART_SHAPES[id]) c.parts = Object.fromEntries(Object.entries(PART_SHAPES[id])
+      .map(([n, polys]) => [n, compact(path({ type: 'MultiPolygon', coordinates: polys }) || '')]));
     out.countries[id] = c;
   }
   out.other = compact(path(merge(topo, other)) || '');
@@ -87,7 +91,9 @@ function build(proj, W, H, file, about) {
 // of Russia apart from the mainland. Two parts are neighbours when their shapes share a border
 // line in the source data; sea crossings don't count. Islands with no land border are left out;
 // of the parts left, a country's largest is named by its id, the others id#1, id#2, ... by size.
-// Written to world/borders.js.
+// Written to world/borders.js; the cut-off parts' shapes (all but a country's main part) go in
+// PART_SHAPES, for the maps.
+const PART_SHAPES = {}; // id -> { "russia#1": [polygon coordinates, ...] }
 {
   const polys = []; // every polygon of a quiz country: its id, its border lines (arcs) and area
   for (const g of geoms) {
@@ -97,7 +103,7 @@ function build(proj, W, H, file, about) {
     const f = feature(topo, g).geometry;
     const coords = f.type === 'Polygon' ? [f.coordinates] : f.coordinates;
     arcs.forEach((p, k) => polys.push({
-      id, arcs: new Set(p.flat().map((a) => (a < 0 ? ~a : a))),
+      id, arcs: new Set(p.flat().map((a) => (a < 0 ? ~a : a))), coords: coords[k],
       area: d3.geoArea({ type: 'Polygon', coordinates: coords[k] }),
     }));
   }
@@ -125,6 +131,10 @@ function build(proj, W, H, file, about) {
     Object.keys(parts).filter((r) => parts[r].id === id && bordered.has(+r)).sort((a, b) => parts[b].area - parts[a].area)
       .forEach((r, k) => { const n = k ? `${id}#${k}` : id; name[r] = JOINED[n] ?? n; });
   }
+  polys.forEach((p, i) => {
+    const n = name[find(i)];
+    if (n && n.includes('#')) ((PART_SHAPES[p.id] ??= {})[n] ??= []).push(p.coords);
+  });
   const out = {};
   for (const owners of Object.values(byArc))
     for (const i of owners) for (const j of owners) {

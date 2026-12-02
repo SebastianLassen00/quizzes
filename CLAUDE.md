@@ -108,7 +108,9 @@ A day can instead be the route game (`route: { from, to }`, no clock; each answe
 start or a country already named, or it's a wrong guess): `shared/route-quiz.js` sets
 quiz-core's goal hooks (`given`, `allowed`, `done`, `counter`, `reveal`, `result`; see quiz-core's header) on
 the map game, with land borders from `world/borders.js` (written by `tools/world-map.mjs`), kept per
-part of a country: a cut-off piece such as Kaliningrad only joins a route where it touches it
+part of a country: an answer only enters (and colours) the parts touching the route, so Russia from
+Poland is Kaliningrad, and Russia must be named again from the mainland side (the maps carry
+cut-off parts' outlines as `MAP.countries[id].parts`)
 (the tool's `JOINED` lists pieces linked by road over water, such as Turkey across the Bosporus).
 To try a day as often as you like, open `daily/?practice` (or `?practice&day=<date>`, a later day
 too) on a local server: it only works on localhost, with Restart and its own saved try.

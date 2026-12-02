@@ -13,6 +13,10 @@
 //           can be hovered or tapped, and a small place's dot shows only once it's answered.
 //   lines   lines to draw across the map, e.g. ["equator"] (needs MAP.equator, the y it runs at)
 //   focus   ids to open the map on (and go back to with Reset view), instead of the whole map
+//   partOn  (part) => whether to colour a part of a country as answered, for a game that counts
+//           the parts on their own (shared/route-quiz.js): a country's main part is its id, its
+//           cut-off parts are in MAP.countries[id].parts ("russia#1": Kaliningrad). Default: the
+//           whole country is answered or not.
 // Places in QUIZ.given (see quiz-core.js) are coloured apart from the ones you answered.
 
 document.body.insertAdjacentHTML("afterbegin", `
@@ -43,12 +47,19 @@ for (const name of QUIZ.lines || []) {
   $("lines").append(l);
 }
 const shapes = {}; // id -> elements to colour
+const partShapes = {}; // cut-off part -> { el, id }, drawn over the country
 for (const id of IDS) {
   const c = MAP.countries[id];
   const p = document.createElementNS(NS, "path");
   p.setAttribute("d", c.d); p.setAttribute("class", "c"); p.dataset.id = id;
   $("countries").append(p);
   shapes[id] = [p];
+  for (const [part, d] of Object.entries(c.parts || {})) {
+    const el = document.createElementNS(NS, "path");
+    el.setAttribute("d", d); el.setAttribute("class", "c part"); el.dataset.id = id;
+    $("countries").append(el);
+    partShapes[part] = { el, id };
+  }
   if (c.dot) {
     const dot = document.createElementNS(NS, "circle");
     dot.setAttribute("cx", c.dot[0]); dot.setAttribute("cy", c.dot[1]);
@@ -61,13 +72,16 @@ for (const id of IDS) {
   }
 }
 
+function paintEl(el, id, on) {
+  el.classList.toggle("found", on);
+  el.classList.toggle("given", GIVEN.includes(id));
+  el.classList.toggle("shown", isShown(id));
+  el.classList.toggle("sel", isSel(id));
+}
 function paint() {
-  for (const id of IDS) for (const el of shapes[id]) {
-    el.classList.toggle("found", isFound(id));
-    el.classList.toggle("given", GIVEN.includes(id));
-    el.classList.toggle("shown", isShown(id));
-    el.classList.toggle("sel", isSel(id));
-  }
+  const on = QUIZ.partOn || ((part) => isFound(part.split("#")[0]));
+  for (const id of IDS) for (const el of shapes[id]) paintEl(el, id, on(id));
+  for (const [part, { el, id }] of Object.entries(partShapes)) paintEl(el, id, on(part));
 }
 
 // ---------- view (zoom and pan through the viewBox) ----------
