@@ -4,16 +4,16 @@
 // the same way in every country from population grids. That's why some are larger than their own
 // statistics say.
 const MIDDLE_EAST_CITIES = {
-  cairo: ["Cairo", "Kairo", "Al-Qahirah", "القاهرة"],
+  cairo: ["Cairo", "Kairo", "Al-Qahirah"],
   karachi: ["Karachi"],
   lahore: ["Lahore"],
   istanbul: ["Istanbul", "İstanbul"],
-  tehran: ["Tehran", "Teheran", "تهران"],
-  alexandria: ["Alexandria", "Alexandrien", "Iskandariya", "الإسكندرية"],
-  riyadh: ["Riyadh", "Riyad", "Ar-Riyad", "الرياض"],
-  khartoum: ["Khartoum", "Khartum", "الخرطوم"],
-  amman: ["Amman", "عمان"],
-  baghdad: ["Baghdad", "Bagdad", "بغداد"],
+  tehran: ["Tehran", "Teheran"],
+  alexandria: ["Alexandria", "Alexandrien", "Iskandariya"],
+  riyadh: ["Riyadh", "Riyad", "Ar-Riyad"],
+  khartoum: ["Khartoum", "Khartum"],
+  amman: ["Amman"],
+  baghdad: ["Baghdad", "Bagdad"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const MIDDLE_EAST_CITY_DETAIL = {
@@ -31,3 +31,8 @@ const MIDDLE_EAST_CITY_POP = {
   baghdad: 6390735,
 };
 addNames(MIDDLE_EAST_CITIES, { cairo: "Kairo", tehran: "Teheran", baghdad: "Bagdad" });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(MIDDLE_EAST_CITIES, {
+  cairo: "开罗", karachi: "卡拉奇", lahore: "拉合尔", istanbul: "伊斯坦布尔", tehran: "德黑兰",
+  alexandria: ["亚历山大", "亚历山大港"], riyadh: "利雅得", khartoum: "喀土穆", amman: "安曼", baghdad: "巴格达",
+}, "zh");

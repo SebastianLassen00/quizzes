@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Kina: nævn provinserne">China: name the provinces</title>
+<title data-da="Kina: nævn provinserne" data-zh="中国：说出省份">China: name the provinces</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -15,9 +15,9 @@
 const QUIZ = {
   key: "china-provinces-v1",
   answers: CHINA,
-  prompt: () => t("Which province or region is this?", "Hvilken provins eller region er det?"),
+  prompt: () => t("Which province or region is this?", "Hvilken provins eller region er det?", "这是哪个省级行政区？"),
   label: (id) => chinaLabel(id, CHINA[id][0]),
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`),
 };
 </script>
 <script src="../map.js"></script>

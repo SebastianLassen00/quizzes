@@ -18,10 +18,10 @@ const OCEANIA_CITIES = {
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const OCEANIA_CITY_DETAIL = {
-  gold_coast: t("with Tweed Heads, across the state border", "med Tweed Heads, på den anden side af delstatsgrænsen"),
-  port_moresby: t("the 2024 census", "folketællingen 2024"),
-  newcastle: t("with Maitland", "med Maitland"),
-  canberra: t("with Queanbeyan, just across the border in New South Wales", "med Queanbeyan, lige over grænsen i New South Wales"),
+  gold_coast: t("with Tweed Heads, across the state border", "med Tweed Heads, på den anden side af delstatsgrænsen", "含州界另一侧的特威德黑兹"),
+  port_moresby: t("the 2024 census", "folketællingen 2024", "2024年人口普查"),
+  newcastle: t("with Maitland", "med Maitland", "含梅特兰"),
+  canberra: t("with Queanbeyan, just across the border in New South Wales", "med Queanbeyan, lige over grænsen i New South Wales", "含新南威尔士州边界另一侧的昆比恩"),
 };
 const OCEANIA_CITY_POP = {
   melbourne: 5328274,
@@ -35,3 +35,8 @@ const OCEANIA_CITY_POP = {
   newcastle: 541634,
   canberra: 521049,
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(OCEANIA_CITIES, {
+  melbourne: "墨尔本", sydney: "悉尼", brisbane: "布里斯班", perth: "珀斯", auckland: "奥克兰", adelaide: "阿德莱德",
+  gold_coast: "黄金海岸", port_moresby: "莫尔兹比港", newcastle: "纽卡斯尔", canberra: "堪培拉",
+}, "zh");

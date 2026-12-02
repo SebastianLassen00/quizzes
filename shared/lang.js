@@ -1,54 +1,95 @@
-// English or Danish, for every page. Load it first, in <head>, before any other script.
-// The language is the one picked with the button (saved), else the browser's own: Danish when the
-// browser prefers Danish over English, otherwise English. The button sits at the top right of
-// every page; switching saves the choice and reloads, and quiz progress is kept.
+// English, Danish or Chinese (Mandarin, simplified characters), for every page. Load it first, in
+// <head>, before any other script. The language is the one picked with the flag button (saved),
+// else the first of the three the browser prefers, else English. The button sits at the top right
+// of every page and shows the current language's flag; tapping it lists all three by their flags.
+// Picking one saves it and reloads; quiz progress is kept.
 //
-//   LANG               "en" or "da"
-//   t(en, da)          the text for the current language
-//   addNames(obj, da)  a region's names.js/capitals.js adds its Danish names: { id: "Navn" or
-//                      ["Navn", "other spelling"] }. In Danish they are shown first; in both
-//                      languages every name of either language is accepted.
-//   data-da="..."      on an element of a plain page (or <title>): its Danish text
-//   langButton()       the switch button; quiz-core.js puts it next to the counter, other pages
-//                      get it fixed at the top right by this file.
+//   LANG                    "en", "da" or "zh"
+//   t(en, da, zh)           the text for the current language (zh left out: English)
+//   addNames(obj, names, lang = "da")
+//                           a region's names.js/capitals.js/cities.js adds its names in another
+//                           language: { id: "Name" or ["Name", "other spelling"] }. Answers count
+//                           in the current language or English only: names in the current language
+//                           are added (and shown first), the others are ignored. The names in
+//                           `obj` itself are the English ones (with any accepted spellings).
+//   data-da="..." data-zh="..."
+//                           on an element of a plain page (or <title>): its Danish/Chinese text
+//   langButton()            the flag button; quiz-core.js puts it next to the counter, other pages
+//                           get it fixed at the top right by this file.
 
+const LANG_ROOT = document.currentScript.src.replace(/shared\/lang\.js.*$/, "");
+const LANGS = [
+  { id: "en", name: "English", flag: "europe/flag-svg/uk.svg" },
+  { id: "da", name: "Dansk", flag: "europe/flag-svg/denmark.svg" },
+  { id: "zh", name: "中文", flag: "asia/flag-svg/china.svg" },
+];
 const LANG = (() => {
+  const ok = (l) => LANGS.some((x) => x.id === l);
   const saved = localStorage.getItem("lang");
-  if (saved === "en" || saved === "da") return saved;
+  if (ok(saved)) return saved;
   for (const l of navigator.languages || [navigator.language || ""]) {
-    if (/^(da|en)\b/i.test(l)) return l.slice(0, 2).toLowerCase();
+    const id = l.slice(0, 2).toLowerCase();
+    if (ok(id)) return id;
   }
   return "en";
 })();
-document.documentElement.lang = LANG;
-const t = (en, da) => (LANG === "da" ? da : en);
+document.documentElement.lang = LANG === "zh" ? "zh-Hans" : LANG;
+const t = (en, da, zh = en) => (LANG === "da" ? da : LANG === "zh" ? zh : en);
 
-function addNames(obj, da) {
-  for (const [id, v] of Object.entries(da)) {
-    const dan = [].concat(v), en = obj[id];
-    obj[id] = LANG === "da" ? [...dan, ...en.filter((n) => !dan.includes(n))]
-                            : [...en, ...dan.filter((n) => !en.includes(n))];
+function addNames(obj, names, lang = "da") {
+  if (lang !== LANG) return;
+  for (const [id, v] of Object.entries(names)) {
+    const own = [].concat(v);
+    obj[id] = [...own, ...obj[id].filter((n) => !own.includes(n))];
   }
 }
 
 function langButton() {
-  const b = document.createElement("button");
-  b.className = "lang-switch";
-  b.textContent = t("DA", "EN");
-  b.title = t("Dansk", "English");
-  b.setAttribute("aria-label", b.title);
-  b.onclick = () => { localStorage.setItem("lang", t("da", "en")); location.reload(); };
-  return b;
+  const wrap = document.createElement("span");
+  wrap.className = "lang-switch";
+  const flag = (l) => `<img src="${LANG_ROOT}${l.flag}" alt="">`;
+  const cur = LANGS.find((l) => l.id === LANG);
+  wrap.innerHTML = `<button type="button" class="lang-cur" aria-haspopup="true" aria-expanded="false"
+    title="${cur.name}" aria-label="${cur.name}">${flag(cur)}</button>
+    <span class="lang-menu" hidden>${LANGS.map((l) =>
+      `<button type="button" data-lang="${l.id}"${l.id === LANG ? ' aria-current="true"' : ""}>${flag(l)}<span>${l.name}</span></button>`).join("")}</span>`;
+  const btn = wrap.querySelector(".lang-cur"), menu = wrap.querySelector(".lang-menu");
+  const show = (on) => { menu.hidden = !on; btn.setAttribute("aria-expanded", on); };
+  btn.onclick = (e) => { e.stopPropagation(); show(menu.hidden); };
+  menu.onclick = (e) => {
+    const b = e.target.closest("[data-lang]");
+    if (!b) return;
+    if (b.dataset.lang === LANG) { show(false); return; }
+    localStorage.setItem("lang", b.dataset.lang);
+    location.reload();
+  };
+  document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) show(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+  return wrap;
 }
 
-if (LANG === "da") document.title = document.querySelector("title")?.dataset.da || document.title;
+document.head.insertAdjacentHTML("beforeend", `<style>
+.lang-switch { position: relative; display: inline-block; }
+.lang-switch button { font: inherit; cursor: pointer; color: inherit; margin: 0; width: auto; }
+.lang-switch .lang-cur { display: flex; align-items: center; padding: 5px 7px; border-radius: 8px;
+  border: 1px solid #8888; background: Canvas; }
+.lang-switch img { display: block; width: 26px; height: 18px; object-fit: cover; border-radius: 2px;
+  box-shadow: 0 0 0 1px #0003; }
+.lang-switch .lang-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 10px;
+  border: 1px solid #8888; background: Canvas; color: CanvasText; box-shadow: 0 4px 16px #0004; }
+.lang-switch .lang-menu[hidden] { display: none; }
+.lang-switch .lang-menu button { display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  border: 0; border-radius: 6px; background: none; white-space: nowrap; font-size: .95rem; }
+.lang-switch .lang-menu button:hover, .lang-switch .lang-menu [aria-current] { background: #8883; }
+</style>`);
+if (LANG !== "en") document.title = document.querySelector("title")?.dataset[LANG] || document.title;
 document.addEventListener("DOMContentLoaded", () => {
-  if (LANG === "da") {
-    for (const el of document.querySelectorAll("[data-da]")) el.textContent = el.dataset.da;
+  if (LANG !== "en") {
+    for (const el of document.querySelectorAll(`[data-${LANG}]`)) el.textContent = el.dataset[LANG];
   }
   if (document.querySelector(".lang-switch")) return; // a quiz placed it already
   const b = langButton();
-  b.style.cssText = "position:fixed;top:10px;right:12px;z-index:9;width:auto;margin:0;font:inherit;font-size:.95rem;" +
-    "padding:4px 10px;border-radius:8px;border:1px solid #8888;background:Canvas;color:CanvasText;cursor:pointer";
+  b.style.cssText = "position:fixed;top:10px;right:12px;z-index:9";
   document.body.append(b);
 });

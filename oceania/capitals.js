@@ -8,3 +8,9 @@ const OCEANIA_CAPITALS = {
   samoa: ["Apia"], solomon: ["Honiara"], tonga: ["Nukuʻalofa", "Nukualofa", "Nuku'alofa"],
   tuvalu: ["Funafuti"], vanuatu: ["Port Vila", "Port-Vila"],
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(OCEANIA_CAPITALS, {
+  australia: "堪培拉", fiji: "苏瓦", kiribati: ["塔拉瓦", "南塔拉瓦"], marshall: "马朱罗", micronesia: "帕利基尔",
+  nauru: "亚伦", newzealand: "惠灵顿", palau: "恩吉鲁穆德", png: "莫尔兹比港", samoa: "阿皮亚", solomon: "霍尼亚拉",
+  tonga: "努库阿洛法", tuvalu: "富纳富提", vanuatu: "维拉港",
+}, "zh");

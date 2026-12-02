@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Japan: nævn præfekturerne">Japan: name the prefectures</title>
+<title data-da="Japan: nævn præfekturerne" data-zh="日本：说出都道府县">Japan: name the prefectures</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -15,9 +15,9 @@
 const QUIZ = {
   key: "japan-prefectures-v1",
   answers: JAPAN,
-  prompt: () => t("Which prefecture is this?", "Hvilket præfektur er det?"),
+  prompt: () => t("Which prefecture is this?", "Hvilket præfektur er det?", "这是哪个都道府县？"),
   label: (id) => JAPAN[id][0],
-  winText: (n) => t(`You found all ${n} prefectures!`, `Du fandt alle ${n} præfekturer!`),
+  winText: (n) => t(`You found all ${n} prefectures!`, `Du fandt alle ${n} præfekturer!`, `你找到了全部${n}个都道府县！`),
 };
 </script>
 <script src="../map.js"></script>

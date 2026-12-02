@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Quizzer">Quizzes</title>
+<title data-da="Quizzer" data-zh="测验">Quizzes</title>
 <script src="shared/lang.js"></script>
 <link rel="stylesheet" href="shared/overview.css?v=5">
 </head>
 <body class="home">
 <header>
-  <h1 data-da="Quizzer">Quizzes</h1>
-  <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag.">Find places on the map, name capitals and recognize flags.</p>
+  <h1 data-da="Quizzer" data-zh="测验">Quizzes</h1>
+  <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag." data-zh="在地图上找地方、说出首都、认出国旗。">Find places on the map, name capitals and recognize flags.</p>
 </header>
 
 <!-- The daily quiz: today's from daily/days.js, the same for everyone. The card links to it and
      says whether you've played it; on a day with none it just says so. -->
 <a class="daily" id="daily" aria-labelledby="daily-title">
   <div class="daily-top">
-    <span class="eyebrow" data-da="Dagens quiz">Daily quiz</span>
+    <span class="eyebrow" data-da="Dagens quiz" data-zh="每日测验">Daily quiz</span>
     <span class="daily-date" id="daily-date"></span>
   </div>
   <h2 id="daily-title"></h2>
@@ -27,7 +27,7 @@
 </a>
 <!-- Earlier days' quizzes, as ordinary quizzes (no clock): filled in from daily/days.js. -->
 <details class="past" id="past" hidden>
-  <summary><span data-da="Daglige quizzer">Daily quizzes</span> <small id="past-count"></small></summary>
+  <summary><span data-da="Daglige quizzer" data-zh="每日测验">Daily quizzes</span> <small id="past-count"></small></summary>
   <ul class="grid" id="past-list"></ul>
 </details>
 <script src="daily/days.js?v=5"></script>
@@ -49,55 +49,55 @@
         const s = Math.round((st.end - st.start) / 1000), time = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
         const r = document.createElement("small");
         r.className = "result";
-        r.textContent = t(`Your daily result: ${n} named · ❌ ${st.wrong || 0} · ⏱ ${time}`, `Dit resultat den dag: ${n} nævnt · ❌ ${st.wrong || 0} · ⏱ ${time}`);
+        r.textContent = t(`Your daily result: ${n} named · ❌ ${st.wrong || 0} · ⏱ ${time}`, `Dit resultat den dag: ${n} nævnt · ❌ ${st.wrong || 0} · ⏱ ${time}`, `你当天的成绩：答出${n}个 · ❌ ${st.wrong || 0} · ⏱ ${time}`);
         li.querySelector("small").after(r);
       }
       $("past-list").append(li);
     }
-    $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK"), { weekday: "long", day: "numeric", month: "long" });
+    $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK", "zh-CN"), { weekday: "long", day: "numeric", month: "long" });
     if (!day) {
-      $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag");
-      $("daily-text").textContent = t("A new one comes soon.", "Der kommer snart en ny.");
-      $("daily-badge").textContent = t("Come back tomorrow", "Kom tilbage i morgen");
+      $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag", "今天没有测验");
+      $("daily-text").textContent = t("A new one comes soon.", "Der kommer snart en ny.", "新的测验即将推出。");
+      $("daily-badge").textContent = t("Come back tomorrow", "Kom tilbage i morgen", "明天再来");
       return;
     }
     const st = JSON.parse(localStorage.getItem("daily-" + dailyDate()) || "null");
     $("daily").href = "daily/";
     // What the quiz is about stays a surprise until you've played it.
-    $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar");
+    $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar", "今天的测验已准备好");
     const c = dailyClock(day);
     $("daily-text").textContent = t(`You start with ${c.start} seconds, +${c.gain} for each right answer, −${c.loss} for each wrong one. One try.`,
-      `Du starter med ${c.start} sekunder, +${c.gain} for hvert rigtigt svar, −${c.loss} for hvert forkert. Ét forsøg.`);
-    $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`)
-      : st && st.start ? t("Continue ▸", "Fortsæt ▸") : t("Play ▸", "Spil ▸");
+      `Du starter med ${c.start} sekunder, +${c.gain} for hvert rigtigt svar, −${c.loss} for hvert forkert. Ét forsøg.`, `开始时有${c.start}秒，每答对一个+${c.gain}秒，每答错一个−${c.loss}秒。只有一次机会。`);
+    $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`, `已玩：答出${st.found.length}个 · 查看成绩`)
+      : st && st.start ? t("Continue ▸", "Fortsæt ▸", "继续 ▸") : t("Play ▸", "Spil ▸", "开始 ▸");
   });
 </script>
 
-<h2 data-da="Verden">World</h2>
+<h2 data-da="Verden" data-zh="世界">World</h2>
 <ul>
-  <li><a class="big" href="world/"><span class="icon" aria-hidden="true">🌐</span><span><b data-da="Hele verden">The whole world</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere">All 198 countries, their capitals, flags and more</small></span></a></li>
+  <li><a class="big" href="world/"><span class="icon" aria-hidden="true">🌐</span><span><b data-da="Hele verden" data-zh="全世界">The whole world</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere" data-zh="全部198个国家、首都、国旗等">All 198 countries, their capitals, flags and more</small></span></a></li>
 </ul>
-<h2 data-da="Verdensdele og regioner">Continents and regions</h2>
+<h2 data-da="Verdensdele og regioner" data-zh="大洲和地区">Continents and regions</h2>
 <ul class="grid">
-  <li><a href="europe/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Europa">Europe</b><small data-da="50 lande">50 countries</small></span></a></li>
-  <li><a href="asia/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Asien">Asia</b><small data-da="50 lande">50 countries</small></span></a></li>
-  <li><a href="africa/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Afrika">Africa</b><small data-da="55 lande">55 countries</small></span></a></li>
-  <li><a href="north-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Nordamerika">North America</b><small data-da="23 lande">23 countries</small></span></a></li>
-  <li><a href="south-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Sydamerika">South America</b><small data-da="12 lande">12 countries</small></span></a></li>
-  <li><a href="oceania/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Oceanien">Oceania</b><small data-da="14 lande">14 countries</small></span></a></li>
-  <li><a href="middle-east/"><span class="icon" aria-hidden="true">🕌</span><span><b data-da="Det store Mellemøsten">Greater Middle East</b><small data-da="29 lande">29 countries</small></span></a></li>
+  <li><a href="europe/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Europa" data-zh="欧洲">Europe</b><small data-da="50 lande" data-zh="50个国家">50 countries</small></span></a></li>
+  <li><a href="asia/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Asien" data-zh="亚洲">Asia</b><small data-da="50 lande" data-zh="50个国家">50 countries</small></span></a></li>
+  <li><a href="africa/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Afrika" data-zh="非洲">Africa</b><small data-da="55 lande" data-zh="55个国家">55 countries</small></span></a></li>
+  <li><a href="north-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Nordamerika" data-zh="北美洲">North America</b><small data-da="23 lande" data-zh="23个国家">23 countries</small></span></a></li>
+  <li><a href="south-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Sydamerika" data-zh="南美洲">South America</b><small data-da="12 lande" data-zh="12个国家">12 countries</small></span></a></li>
+  <li><a href="oceania/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Oceanien" data-zh="大洋洲">Oceania</b><small data-da="14 lande" data-zh="14个国家">14 countries</small></span></a></li>
+  <li><a href="middle-east/"><span class="icon" aria-hidden="true">🕌</span><span><b data-da="Det store Mellemøsten" data-zh="大中东">Greater Middle East</b><small data-da="29 lande" data-zh="29个国家">29 countries</small></span></a></li>
 </ul>
-<p class="hint" data-da="Hver har landene, hovedstæderne, flagene, flag på kortet og de største byer.">Each has the countries, capitals, flags, flags on the map and largest cities.</p>
-<h2 data-da="Lande">Countries</h2>
+<p class="hint" data-da="Hver har landene, hovedstæderne, flagene, flag på kortet og de største byer." data-zh="每个都有国家、首都、国旗、地图上的国旗和最大城市。">Each has the countries, capitals, flags, flags on the map and largest cities.</p>
+<h2 data-da="Lande" data-zh="国家">Countries</h2>
 <ul class="grid">
-  <li><a href="china/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/china.svg" alt=""><span><b data-da="Kina">China</b><small data-da="Provinser og hovedstæder">Provinces and capitals</small></span></a></li>
-  <li><a href="denmark/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/denmark.svg" alt=""><span><b data-da="Danmark">Denmark</b><small data-da="Regioner, kommuner og mere">Regions, municipalities and more</small></span></a></li>
-  <li><a href="japan/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/japan.svg" alt=""><span><b data-da="Japan">Japan</b><small data-da="Præfekturer, hovedstæder og mere">Prefectures, capitals and more</small></span></a></li>
-  <li><a href="usa/"><img class="icon flag" width="32" height="22" src="north-america/flag-svg/usa.svg" alt=""><span><b data-da="USA">USA</b><small data-da="Stater, hovedstæder og mere">States, capitals and more</small></span></a></li>
+  <li><a href="china/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/china.svg" alt=""><span><b data-da="Kina" data-zh="中国">China</b><small data-da="Provinser og hovedstæder" data-zh="省份和省会">Provinces and capitals</small></span></a></li>
+  <li><a href="denmark/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/denmark.svg" alt=""><span><b data-da="Danmark" data-zh="丹麦">Denmark</b><small data-da="Regioner, kommuner og mere" data-zh="大区、市镇等">Regions, municipalities and more</small></span></a></li>
+  <li><a href="japan/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/japan.svg" alt=""><span><b data-da="Japan" data-zh="日本">Japan</b><small data-da="Præfekturer, hovedstæder og mere" data-zh="都道府县、首府等">Prefectures, capitals and more</small></span></a></li>
+  <li><a href="usa/"><img class="icon flag" width="32" height="22" src="north-america/flag-svg/usa.svg" alt=""><span><b data-da="USA" data-zh="美国">USA</b><small data-da="Stater, hovedstæder og mere" data-zh="州、首府等">States, capitals and more</small></span></a></li>
 </ul>
-<h2 data-da="Andet">Other</h2>
+<h2 data-da="Andet" data-zh="其他">Other</h2>
 <ul class="grid">
-  <li><a href="example/"><span class="icon" aria-hidden="true">❓</span><span><b data-da="Eksempelquiz">Example quiz</b><small data-da="En kort quiz med svarmuligheder">A short multiple-choice quiz</small></span></a></li>
+  <li><a href="example/"><span class="icon" aria-hidden="true">❓</span><span><b data-da="Eksempelquiz" data-zh="示例测验">Example quiz</b><small data-da="En kort quiz med svarmuligheder" data-zh="一个简短的选择题测验">A short multiple-choice quiz</small></span></a></li>
 </ul>
 </body>
 </html>

@@ -24,7 +24,21 @@ const AFRICA_CAPITALS = {
   westernsahara: ["Laayoune", "El Aaiún", "El Aaiun", "Tifariti", "Bir Lehlou"],
   zambia: ["Lusaka"], zimbabwe: ["Harare"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(AFRICA_CAPITALS, {
   algeria: "Algier", egypt: "Kairo", ethiopia: "Addis Abeba", southafrica: ["Pretoria", "Kapstaden"],
 });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(AFRICA_CAPITALS, {
+  algeria: "阿尔及尔", angola: "罗安达", benin: "波多诺伏", botswana: "哈博罗内", burkinafaso: "瓦加杜古",
+  burundi: "基特加", capeverde: "普拉亚", cameroon: "雅温得", car: "班吉", chad: "恩贾梅纳", comoros: "莫罗尼",
+  congo: "布拉柴维尔", drc: "金沙萨", ivorycoast: "亚穆苏克罗", djibouti: ["吉布提", "吉布提市"], egypt: "开罗",
+  eqguinea: "马拉博", eritrea: "阿斯马拉", eswatini: "姆巴巴内", ethiopia: "亚的斯亚贝巴", gabon: "利伯维尔",
+  gambia: "班珠尔", ghana: "阿克拉", guinea: "科纳克里", guineabissau: "比绍", kenya: "内罗毕", lesotho: "马塞卢",
+  liberia: "蒙罗维亚", libya: "的黎波里", madagascar: "塔那那利佛", malawi: "利隆圭", mali: "巴马科",
+  mauritania: "努瓦克肖特", mauritius: "路易港", morocco: "拉巴特", mozambique: "马普托", namibia: "温得和克",
+  niger: "尼亚美", nigeria: "阿布贾", rwanda: "基加利", saotome: "圣多美", senegal: "达喀尔", seychelles: "维多利亚",
+  sierraleone: "弗里敦", somalia: "摩加迪沙", southafrica: "比勒陀利亚", southsudan: "朱巴", sudan: "喀土穆",
+  tanzania: "多多马", togo: "洛美", tunisia: ["突尼斯", "突尼斯市"], uganda: "坎帕拉", westernsahara: "阿尤恩",
+  zambia: "卢萨卡", zimbabwe: "哈拉雷",
+}, "zh");

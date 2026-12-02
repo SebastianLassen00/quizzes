@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Japans 10 største byer">Japan: the 10 largest cities</title>
+<title data-da="Japans 10 største byer" data-zh="日本：10个最大城市">Japan: the 10 largest cities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/list-quiz.css">
@@ -17,11 +17,11 @@ const QUIZ = {
   answers: JAPAN_CITIES,
   list: true,
   value: (id) => JAPAN_CITY_POP[id],
-  note: t("Population at the 2025 census.", "Folketal ved folketællingen 2025."),
+  note: t("Population at the 2025 census.", "Folketal ved folketællingen 2025.", "2025年人口普查的人口。"),
   detail: (id) => JAPAN_CITY_DETAIL[id],
-  prompt: () => t("Name the 10 largest cities of Japan, in any order.", "Nævn Japans 10 største byer, i vilkårlig rækkefølge."),
+  prompt: () => t("Name the 10 largest cities of Japan, in any order.", "Nævn Japans 10 største byer, i vilkårlig rækkefølge.", "说出日本10个最大的城市，顺序不限。"),
   label: (id) => JAPAN_CITIES[id][0],
-  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

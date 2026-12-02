@@ -4,14 +4,14 @@
 // the same way in every country from population grids. That's why some are larger than their own
 // statistics say.
 const AFRICA_CITIES = {
-  cairo: ["Cairo", "Kairo", "Al-Qahirah", "القاهرة"],
+  cairo: ["Cairo", "Kairo", "Al-Qahirah"],
   lagos: ["Lagos"],
   luanda: ["Luanda"],
   kinshasa: ["Kinshasa"],
   dar_es_salaam: ["Dar es Salaam", "Dar"],
-  alexandria: ["Alexandria", "Alexandrien", "Iskandariya", "الإسكندرية"],
+  alexandria: ["Alexandria", "Alexandrien", "Iskandariya"],
   johannesburg: ["Johannesburg", "Joburg", "Jo'burg", "Jozi"],
-  khartoum: ["Khartoum", "Khartum", "الخرطوم"],
+  khartoum: ["Khartoum", "Khartum"],
   addis_ababa: ["Addis Ababa", "Addis Abeba", "Addis"],
   abidjan: ["Abidjan"],
 };
@@ -31,3 +31,9 @@ const AFRICA_CITY_POP = {
   abidjan: 6621711,
 };
 addNames(AFRICA_CITIES, { cairo: "Kairo", addis_ababa: "Addis Abeba" });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(AFRICA_CITIES, {
+  cairo: "开罗", lagos: "拉各斯", luanda: "罗安达", kinshasa: "金沙萨", dar_es_salaam: "达累斯萨拉姆",
+  alexandria: ["亚历山大", "亚历山大港"], johannesburg: "约翰内斯堡", khartoum: "喀土穆", addis_ababa: "亚的斯亚贝巴",
+  abidjan: "阿比让",
+}, "zh");

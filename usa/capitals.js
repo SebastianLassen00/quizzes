@@ -16,3 +16,17 @@ const USA_CAPITALS = {
   vermont: ["Montpelier"], virginia: ["Richmond"], washington: ["Olympia"],
   westvirginia: ["Charleston"], wisconsin: ["Madison"], wyoming: ["Cheyenne"],
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(USA_CAPITALS, {
+  alabama: "蒙哥马利", alaska: "朱诺", arizona: ["菲尼克斯", "凤凰城"], arkansas: "小石城", california: "萨克拉门托",
+  colorado: "丹佛", connecticut: "哈特福德", delaware: "多佛", florida: "塔拉哈西", georgia: "亚特兰大",
+  hawaii: ["檀香山", "火奴鲁鲁"], idaho: "博伊西", illinois: "斯普林菲尔德", indiana: "印第安纳波利斯", iowa: "得梅因",
+  kansas: "托皮卡", kentucky: "法兰克福", louisiana: "巴吞鲁日", maine: "奥古斯塔", maryland: "安纳波利斯",
+  massachusetts: "波士顿", michigan: "兰辛", minnesota: "圣保罗", mississippi: "杰克逊", missouri: "杰斐逊城",
+  montana: "海伦娜", nebraska: "林肯", nevada: "卡森城", newhampshire: "康科德", newjersey: "特伦顿",
+  newmexico: "圣菲", newyork: "奥尔巴尼", northcarolina: "罗利", northdakota: "俾斯麦", ohio: "哥伦布",
+  oklahoma: "俄克拉何马城", oregon: "塞勒姆", pennsylvania: "哈里斯堡", rhodeisland: "普罗维登斯",
+  southcarolina: "哥伦比亚", southdakota: "皮尔", tennessee: "纳什维尔", texas: "奥斯汀", utah: "盐湖城",
+  vermont: "蒙彼利埃", virginia: "里士满", washington: "奥林匹亚", westvirginia: "查尔斯顿", wisconsin: "麦迪逊",
+  wyoming: "夏延",
+}, "zh");

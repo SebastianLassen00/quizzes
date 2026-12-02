@@ -20,7 +20,7 @@ const ASIA = {
 };
 // The country's name inside a sentence: "the Philippines", "the United Arab Emirates".
 const asiaName = (id) => (LANG === "en" && ["philippines", "maldives", "uae"].includes(id) ? "the " : "") + ASIA[id][0];
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(ASIA, {
   armenia: "Armenien", azerbaijan: ["Aserbajdsjan", "Azerbajdsjan"], cambodia: "Cambodja", china: "Kina",
   cyprus: "Cypern", georgia: "Georgien", india: "Indien", indonesia: "Indonesien", iraq: "Irak",
@@ -30,3 +30,16 @@ addNames(ASIA, {
   tajikistan: "Tadsjikistan", timorleste: "Østtimor", turkey: "Tyrkiet",
   uae: ["De Forenede Arabiske Emirater", "Forenede Arabiske Emirater"], uzbekistan: "Usbekistan",
 });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(ASIA, {
+  afghanistan: "阿富汗", armenia: "亚美尼亚", azerbaijan: "阿塞拜疆", bahrain: "巴林",
+  bangladesh: ["孟加拉国", "孟加拉"], bhutan: "不丹", brunei: "文莱", cambodia: "柬埔寨", china: "中国",
+  cyprus: "塞浦路斯", georgia: "格鲁吉亚", india: "印度", indonesia: ["印度尼西亚", "印尼"], iran: "伊朗", iraq: "伊拉克",
+  israel: "以色列", japan: "日本", jordan: "约旦", kazakhstan: "哈萨克斯坦", kuwait: "科威特",
+  kyrgyzstan: "吉尔吉斯斯坦", laos: "老挝", lebanon: "黎巴嫩", malaysia: "马来西亚", maldives: "马尔代夫",
+  mongolia: ["蒙古", "蒙古国"], myanmar: "缅甸", nepal: "尼泊尔", northkorea: "朝鲜", oman: "阿曼",
+  pakistan: "巴基斯坦", palestine: "巴勒斯坦", philippines: "菲律宾", qatar: "卡塔尔", russia: "俄罗斯",
+  saudiarabia: ["沙特阿拉伯", "沙特"], singapore: "新加坡", southkorea: "韩国", srilanka: "斯里兰卡", syria: "叙利亚",
+  taiwan: ["台湾", "臺灣"], tajikistan: "塔吉克斯坦", thailand: "泰国", timorleste: "东帝汶", turkey: "土耳其",
+  turkmenistan: "土库曼斯坦", uae: ["阿拉伯联合酋长国", "阿联酋"], uzbekistan: "乌兹别克斯坦", vietnam: "越南", yemen: "也门",
+}, "zh");

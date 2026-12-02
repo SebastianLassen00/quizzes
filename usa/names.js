@@ -16,5 +16,27 @@ const USA = {
   vermont: ["Vermont"], virginia: ["Virginia"], washington: ["Washington"],
   westvirginia: ["West Virginia"], wisconsin: ["Wisconsin"], wyoming: ["Wyoming"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(USA, { california: "Californien", pennsylvania: "Pennsylvanien" });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+// "州" (state) after a name is optional.
+addNames(USA, {
+  alabama: ["亚拉巴马", "阿拉巴马", "亚拉巴马州", "阿拉巴马州"], alaska: ["阿拉斯加", "阿拉斯加州"],
+  arizona: ["亚利桑那", "亚利桑那州"], arkansas: ["阿肯色", "阿肯色州"], california: ["加利福尼亚", "加州", "加利福尼亚州"],
+  colorado: ["科罗拉多", "科罗拉多州"], connecticut: ["康涅狄格", "康涅狄格州"], delaware: ["特拉华", "特拉华州"],
+  florida: ["佛罗里达", "佛罗里达州"], georgia: ["佐治亚", "佐治亚州"], hawaii: ["夏威夷", "夏威夷州"],
+  idaho: ["爱达荷", "爱达荷州"], illinois: ["伊利诺伊", "伊利诺伊州"], indiana: ["印第安纳", "印第安纳州"],
+  iowa: ["艾奥瓦", "爱荷华", "艾奥瓦州", "爱荷华州"], kansas: ["堪萨斯", "堪萨斯州"], kentucky: ["肯塔基", "肯塔基州"],
+  louisiana: ["路易斯安那", "路易斯安那州"], maine: ["缅因", "缅因州"], maryland: ["马里兰", "马里兰州"],
+  massachusetts: ["马萨诸塞", "麻省", "马萨诸塞州", "麻省州"], michigan: ["密歇根", "密歇根州"],
+  minnesota: ["明尼苏达", "明尼苏达州"], mississippi: ["密西西比", "密西西比州"], missouri: ["密苏里", "密苏里州"],
+  montana: ["蒙大拿", "蒙大拿州"], nebraska: ["内布拉斯加", "内布拉斯加州"], nevada: ["内华达", "内华达州"],
+  newhampshire: ["新罕布什尔", "新罕布什尔州"], newjersey: ["新泽西", "新泽西州"], newmexico: ["新墨西哥", "新墨西哥州"],
+  newyork: ["纽约", "纽约州"], northcarolina: ["北卡罗来纳", "北卡", "北卡罗来纳州", "北卡州"],
+  northdakota: ["北达科他", "北达科他州"], ohio: ["俄亥俄", "俄亥俄州"], oklahoma: ["俄克拉何马", "俄克拉何马州"],
+  oregon: ["俄勒冈", "俄勒冈州"], pennsylvania: ["宾夕法尼亚", "宾州", "宾夕法尼亚州"], rhodeisland: ["罗得岛", "罗得岛州"],
+  southcarolina: ["南卡罗来纳", "南卡", "南卡罗来纳州", "南卡州"], southdakota: ["南达科他", "南达科他州"],
+  tennessee: ["田纳西", "田纳西州"], texas: ["得克萨斯", "德州", "得克萨斯州"], utah: ["犹他", "犹他州"],
+  vermont: ["佛蒙特", "佛蒙特州"], virginia: ["弗吉尼亚", "弗吉尼亚州"], washington: ["华盛顿", "华盛顿州"],
+  westvirginia: ["西弗吉尼亚", "西弗吉尼亚州"], wisconsin: ["威斯康星", "威斯康星州"], wyoming: ["怀俄明", "怀俄明州"],
+}, "zh");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Nordamerika: find landet ud fra dets flag">North America: find the country from its flag</title>
+<title data-da="Nordamerika: find landet ud fra dets flag" data-zh="北美洲：根据国旗找国家">North America: find the country from its flag</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -18,9 +18,9 @@ const QUIZ = {
   answers: NORTH_AMERICA,
   find: true, // tap the country instead of typing
   flag: (id) => `../flag-svg/${id}.svg`,
-  prompt: () => t("Where is this flag's country?", "Hvor ligger landet med dette flag?"),
+  prompt: () => t("Where is this flag's country?", "Hvor ligger landet med dette flag?", "这面国旗的国家在哪里？"),
   label: (id) => NORTH_AMERICA[id][0],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`),
 };
 </script>
 <script src="../map.js"></script>

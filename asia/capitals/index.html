@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Asien: nævn hovedstæderne">Asia: name the capitals</title>
+<title data-da="Asien: nævn hovedstæderne" data-zh="亚洲：说出首都">Asia: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -16,9 +16,9 @@
 const QUIZ = {
   key: "asia-capitals-v1",
   answers: ASIA_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${asiaName(id)}?`, `Hvad er hovedstaden i ${asiaName(id)}?`),
+  prompt: (id) => t(`What is the capital of ${asiaName(id)}?`, `Hvad er hovedstaden i ${asiaName(id)}?`, `${asiaName(id)}的首都是哪里？`),
   label: (id) => `${QUIZ.answers[id][0]} (${ASIA[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`),
 };
 </script>
 <script src="../map.js"></script>

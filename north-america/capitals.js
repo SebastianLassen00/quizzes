@@ -12,3 +12,11 @@ const NORTH_AMERICA_CAPITALS = {
   stvincent: ["Kingstown"], trinidad: ["Port of Spain"],
   usa: ["Washington, D.C.", "Washington", "Washington DC"],
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(NORTH_AMERICA_CAPITALS, {
+  antigua: "圣约翰", bahamas: "拿骚", barbados: "布里奇敦", belize: "贝尔莫潘", canada: "渥太华", costarica: "圣何塞",
+  cuba: "哈瓦那", dominica: "罗索", dominicanrep: "圣多明各", elsalvador: "圣萨尔瓦多", grenada: "圣乔治",
+  guatemala: "危地马拉城", haiti: "太子港", honduras: "特古西加尔巴", jamaica: "金斯敦", mexico: "墨西哥城",
+  nicaragua: "马那瓜", panama: "巴拿马城", stkitts: "巴斯特尔", stlucia: "卡斯特里", stvincent: "金斯敦",
+  trinidad: "西班牙港", usa: ["华盛顿", "华盛顿特区"],
+}, "zh");

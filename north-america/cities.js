@@ -30,3 +30,8 @@ const NORTH_AMERICA_CITY_POP = {
   chicago: 3683385,
   washington: 3270018,
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(NORTH_AMERICA_CITIES, {
+  mexico_city: "墨西哥城", new_york: "纽约", los_angeles: "洛杉矶", toronto: "多伦多", santo_domingo: "圣多明各",
+  guadalajara: "瓜达拉哈拉", houston: "休斯敦", monterrey: "蒙特雷", chicago: "芝加哥", washington: "华盛顿",
+}, "zh");

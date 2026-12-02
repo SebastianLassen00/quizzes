@@ -14,29 +14,20 @@ const JAPAN = {
   toyama: ["Toyama"], wakayama: ["Wakayama"], yamagata: ["Yamagata"], yamaguchi: ["Yamaguchi"],
   yamanashi: ["Yamanashi"],
 };
-// Japanese names: accepted as answers, never shown. Each is "kanji hiragana", plus the kanji
-// with its suffix (県, or 都, 府, 道 for Tokyo, Kyoto/Osaka, Hokkaido), which is optional.
-// capitals.js uses addJapanese too, with 市 (city) as the suffix.
-function addJapanese(obj, ja, suffix) {
-  for (const [id, names] of Object.entries(ja)) {
-    const [kanji, kana] = names.split(" ");
-    const s = suffix(id);
-    for (const n of [kanji, kana, ...(s && !kanji.endsWith(s) ? [kanji + s] : [])]) {
-      if (!obj[id].includes(n)) obj[id].push(n);
-    }
-  }
-}
-addJapanese(JAPAN, {
-  aichi: "愛知 あいち", akita: "秋田 あきた", aomori: "青森 あおもり", chiba: "千葉 ちば",
-  ehime: "愛媛 えひめ", fukui: "福井 ふくい", fukuoka: "福岡 ふくおか", fukushima: "福島 ふくしま",
-  gifu: "岐阜 ぎふ", gunma: "群馬 ぐんま", hiroshima: "広島 ひろしま", hokkaido: "北海道 ほっかいどう",
-  hyogo: "兵庫 ひょうご", ibaraki: "茨城 いばらき", ishikawa: "石川 いしかわ", iwate: "岩手 いわて",
-  kagawa: "香川 かがわ", kagoshima: "鹿児島 かごしま", kanagawa: "神奈川 かながわ", kochi: "高知 こうち",
-  kumamoto: "熊本 くまもと", kyoto: "京都 きょうと", mie: "三重 みえ", miyagi: "宮城 みやぎ",
-  miyazaki: "宮崎 みやざき", nagano: "長野 ながの", nagasaki: "長崎 ながさき", nara: "奈良 なら",
-  niigata: "新潟 にいがた", oita: "大分 おおいた", okayama: "岡山 おかやま", okinawa: "沖縄 おきなわ",
-  osaka: "大阪 おおさか", saga: "佐賀 さが", saitama: "埼玉 さいたま", shiga: "滋賀 しが",
-  shimane: "島根 しまね", shizuoka: "静岡 しずおか", tochigi: "栃木 とちぎ", tokushima: "徳島 とくしま",
-  tokyo: "東京 とうきょう", tottori: "鳥取 とっとり", toyama: "富山 とやま", wakayama: "和歌山 わかやま",
-  yamagata: "山形 やまがた", yamaguchi: "山口 やまぐち", yamanashi: "山梨 やまなし",
-}, (id) => ({ hokkaido: "", tokyo: "都", kyoto: "府", osaka: "府" })[id] ?? "県");
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+// The suffix (县, or 都, 府 for Tokyo, Kyoto/Osaka) is optional.
+addNames(JAPAN, {
+  aichi: ["爱知", "爱知县"], akita: ["秋田", "秋田县"], aomori: ["青森", "青森县"], chiba: ["千叶", "千叶县"],
+  ehime: ["爱媛", "爱媛县"], fukui: ["福井", "福井县"], fukuoka: ["福冈", "福冈县"], fukushima: ["福岛", "福岛县"],
+  gifu: ["岐阜", "岐阜县"], gunma: ["群马", "群马县"], hiroshima: ["广岛", "广岛县"], hokkaido: "北海道",
+  hyogo: ["兵库", "兵库县"], ibaraki: ["茨城", "茨城县"], ishikawa: ["石川", "石川县"], iwate: ["岩手", "岩手县"],
+  kagawa: ["香川", "香川县"], kagoshima: ["鹿儿岛", "鹿儿岛县"], kanagawa: ["神奈川", "神奈川县"],
+  kochi: ["高知", "高知县"], kumamoto: ["熊本", "熊本县"], kyoto: ["京都", "京都府"], mie: ["三重", "三重县"],
+  miyagi: ["宫城", "宫城县"], miyazaki: ["宫崎", "宫崎县"], nagano: ["长野", "长野县"], nagasaki: ["长崎", "长崎县"],
+  nara: ["奈良", "奈良县"], niigata: ["新潟", "新潟县"], oita: ["大分", "大分县"], okayama: ["冈山", "冈山县"],
+  okinawa: ["冲绳", "冲绳县"], osaka: ["大阪", "大阪府"], saga: ["佐贺", "佐贺县"], saitama: ["埼玉", "埼玉县"],
+  shiga: ["滋贺", "滋贺县"], shimane: ["岛根", "岛根县"], shizuoka: ["静冈", "静冈县"], tochigi: ["枥木", "枥木县"],
+  tokushima: ["德岛", "德岛县"], tokyo: ["东京", "东京都"], tottori: ["鸟取", "鸟取县"], toyama: ["富山", "富山县"],
+  wakayama: ["和歌山", "和歌山县"], yamagata: ["山形", "山形县"], yamaguchi: ["山口", "山口县"],
+  yamanashi: ["山梨", "山梨县"],
+}, "zh");

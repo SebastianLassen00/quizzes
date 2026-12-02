@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Sydamerika: nævn hovedstæderne">South America: name the capitals</title>
+<title data-da="Sydamerika: nævn hovedstæderne" data-zh="南美洲：说出首都">South America: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -16,9 +16,9 @@
 const QUIZ = {
   key: "south-america-capitals-v1",
   answers: SOUTH_AMERICA_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${SOUTH_AMERICA[id][0]}?`, `Hvad er hovedstaden i ${SOUTH_AMERICA[id][0]}?`),
+  prompt: (id) => t(`What is the capital of ${SOUTH_AMERICA[id][0]}?`, `Hvad er hovedstaden i ${SOUTH_AMERICA[id][0]}?`, `${SOUTH_AMERICA[id][0]}的首都是哪里？`),
   label: (id) => `${QUIZ.answers[id][0]} (${SOUTH_AMERICA[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`),
 };
 </script>
 <script src="../map.js"></script>

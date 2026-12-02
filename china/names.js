@@ -18,24 +18,26 @@ const CHINA = {
   tibet: ["Tibet", "Xizang"], xinjiang: ["Xinjiang", "Xinjiang Uyghur", "Xinjiang Uygur", "Sinkiang"],
   yunnan: ["Yunnan"], zhejiang: ["Zhejiang", "Chekiang"],
 };
-// Chinese names: accepted as answers, never shown. Simplified characters, plus traditional ones
-// where they differ (Hong Kong, Macau and Taiwan write those). capitals.js uses addChinese too.
-function addChinese(obj, zh) {
-  for (const [id, names] of Object.entries(zh)) {
-    for (const n of names.split(" ")) if (!obj[id].includes(n)) obj[id].push(n);
-  }
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese. Simplified
+// characters, plus traditional ones where they differ (Hong Kong, Macau and Taiwan write those).
+addNames(CHINA, {
+  anhui: "安徽", beijing: "北京", chongqing: ["重庆", "重慶"], fujian: "福建", gansu: ["甘肃", "甘肅"],
+  guangdong: ["广东", "廣東"], guangxi: ["广西", "廣西"], guizhou: ["贵州", "貴州"], hainan: "海南", hebei: "河北",
+  heilongjiang: ["黑龙江", "黑龍江"], henan: "河南", hongkong: "香港", hubei: "湖北", hunan: "湖南",
+  innermongolia: "内蒙古", jiangsu: ["江苏", "江蘇"], jiangxi: "江西", jilin: "吉林", liaoning: ["辽宁", "遼寧"],
+  macau: ["澳门", "澳門"], ningxia: ["宁夏", "寧夏"], qinghai: "青海", shaanxi: ["陕西", "陝西"], shandong: ["山东", "山東"],
+  shanghai: "上海", shanxi: "山西", sichuan: "四川", taiwan: ["台湾", "臺灣", "台灣"], tianjin: "天津",
+  tibet: "西藏", xinjiang: "新疆", yunnan: ["云南", "雲南"], zhejiang: "浙江",
+}, "zh");
+// In Chinese the type after a name is optional too: 四川省, 北京市, 西藏自治区, 香港特别行政区.
+if (LANG === "zh") {
+  const type = (id) => ({ beijing: "市", tianjin: "市", shanghai: "市", chongqing: "市", hongkong: "特别行政区",
+    macau: "特别行政区", innermongolia: "自治区", guangxi: "自治区", tibet: "自治区", ningxia: "自治区",
+    xinjiang: "自治区", taiwan: "" })[id] ?? "省";
+  for (const id in CHINA) if (type(id)) CHINA[id].push(...CHINA[id].filter((n) => /^\p{Script=Han}+$/u.test(n)).map((n) => n + type(id)));
 }
-addChinese(CHINA, {
-  anhui: "安徽", beijing: "北京", chongqing: "重庆 重慶", fujian: "福建", gansu: "甘肃 甘肅",
-  guangdong: "广东 廣東", guangxi: "广西 廣西", guizhou: "贵州 貴州", hainan: "海南", hebei: "河北",
-  heilongjiang: "黑龙江 黑龍江", henan: "河南", hongkong: "香港", hubei: "湖北", hunan: "湖南",
-  innermongolia: "内蒙古", jiangsu: "江苏 江蘇", jiangxi: "江西", jilin: "吉林", liaoning: "辽宁 遼寧",
-  macau: "澳门 澳門", ningxia: "宁夏 寧夏", qinghai: "青海", shaanxi: "陕西 陝西", shandong: "山东 山東",
-  shanghai: "上海", shanxi: "山西", sichuan: "四川", taiwan: "台湾 臺灣 台灣", tianjin: "天津",
-  tibet: "西藏", xinjiang: "新疆", yunnan: "云南 雲南", zhejiang: "浙江",
-});
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(CHINA, { innermongolia: "Indre Mongoliet", hongkong: "Hongkong", macau: "Macao" });
 // Shown with Taiwan's name once it's answered.
-const CHINA_NOTE = { taiwan: () => t("claimed by the PRC, governed separately", "gøres krav på af Kina, styres for sig") };
+const CHINA_NOTE = { taiwan: () => t("claimed by the PRC, governed separately", "gøres krav på af Kina, styres for sig", "中华人民共和国主张主权，但单独治理") };
 const chinaLabel = (id, text) => (CHINA_NOTE[id] ? `${text} (${CHINA_NOTE[id]()})` : text);

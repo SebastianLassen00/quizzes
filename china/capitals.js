@@ -14,15 +14,16 @@ const CHINA_CAPITALS = {
   tibet: ["Lhasa"], xinjiang: ["Ürümqi", "Urumqi", "Urumchi"], yunnan: ["Kunming"],
   zhejiang: ["Hangzhou"],
 };
-addChinese(CHINA_CAPITALS, {
-  anhui: "合肥", beijing: "北京", chongqing: "重庆 重慶", fujian: "福州", gansu: "兰州 蘭州",
-  guangdong: "广州 廣州", guangxi: "南宁 南寧", guizhou: "贵阳 貴陽", hainan: "海口",
-  hebei: "石家庄 石家莊", heilongjiang: "哈尔滨 哈爾濱", henan: "郑州 鄭州", hongkong: "香港",
-  hubei: "武汉 武漢", hunan: "长沙 長沙", innermongolia: "呼和浩特", jiangsu: "南京", jiangxi: "南昌",
-  jilin: "长春 長春", liaoning: "沈阳 瀋陽", macau: "澳门 澳門", ningxia: "银川 銀川", qinghai: "西宁 西寧",
-  shaanxi: "西安", shandong: "济南 濟南", shanghai: "上海", shanxi: "太原", sichuan: "成都",
-  taiwan: "台北 臺北", tianjin: "天津", tibet: "拉萨 拉薩", xinjiang: "乌鲁木齐 烏魯木齊",
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(CHINA_CAPITALS, {
+  anhui: "合肥", beijing: "北京", chongqing: ["重庆", "重慶"], fujian: "福州", gansu: ["兰州", "蘭州"],
+  guangdong: ["广州", "廣州"], guangxi: ["南宁", "南寧"], guizhou: ["贵阳", "貴陽"], hainan: "海口",
+  hebei: ["石家庄", "石家莊"], heilongjiang: ["哈尔滨", "哈爾濱"], henan: ["郑州", "鄭州"], hongkong: "香港",
+  hubei: ["武汉", "武漢"], hunan: ["长沙", "長沙"], innermongolia: "呼和浩特", jiangsu: "南京", jiangxi: "南昌",
+  jilin: ["长春", "長春"], liaoning: ["沈阳", "瀋陽"], macau: ["澳门", "澳門"], ningxia: ["银川", "銀川"], qinghai: ["西宁", "西寧"],
+  shaanxi: "西安", shandong: ["济南", "濟南"], shanghai: "上海", shanxi: "太原", sichuan: "成都",
+  taiwan: ["台北", "臺北"], tianjin: "天津", tibet: ["拉萨", "拉薩"], xinjiang: ["乌鲁木齐", "烏魯木齊"],
   yunnan: "昆明", zhejiang: "杭州",
-});
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+}, "zh");
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(CHINA_CAPITALS, { guangdong: ["Guangzhou", "Kanton"], hongkong: "Hongkong", macau: "Macao" });

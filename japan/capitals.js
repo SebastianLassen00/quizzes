@@ -15,20 +15,21 @@ const JAPAN_CAPITALS = {
   tokyo: ["Tokyo", "Shinjuku"], tottori: ["Tottori"], toyama: ["Toyama"], wakayama: ["Wakayama"],
   yamagata: ["Yamagata"], yamaguchi: ["Yamaguchi"], yamanashi: ["Kōfu", "Kofu"],
 };
-// Japanese names (see addJapanese in names.js): accepted, never shown. Saitama city is written
-// in hiragana, さいたま; Tokyo's government sits in 新宿区 (Shinjuku ward).
-addJapanese(JAPAN_CAPITALS, {
-  aichi: "名古屋 なごや", akita: "秋田 あきた", aomori: "青森 あおもり", chiba: "千葉 ちば",
-  ehime: "松山 まつやま", fukui: "福井 ふくい", fukuoka: "福岡 ふくおか", fukushima: "福島 ふくしま",
-  gifu: "岐阜 ぎふ", gunma: "前橋 まえばし", hiroshima: "広島 ひろしま", hokkaido: "札幌 さっぽろ",
-  hyogo: "神戸 こうべ", ibaraki: "水戸 みと", ishikawa: "金沢 かなざわ", iwate: "盛岡 もりおか",
-  kagawa: "高松 たかまつ", kagoshima: "鹿児島 かごしま", kanagawa: "横浜 よこはま", kochi: "高知 こうち",
-  kumamoto: "熊本 くまもと", kyoto: "京都 きょうと", mie: "津 つ", miyagi: "仙台 せんだい",
-  miyazaki: "宮崎 みやざき", nagano: "長野 ながの", nagasaki: "長崎 ながさき", nara: "奈良 なら",
-  niigata: "新潟 にいがた", oita: "大分 おおいた", okayama: "岡山 おかやま", okinawa: "那覇 なは",
-  osaka: "大阪 おおさか", saga: "佐賀 さが", saitama: "さいたま さいたま", shiga: "大津 おおつ",
-  shimane: "松江 まつえ", shizuoka: "静岡 しずおか", tochigi: "宇都宮 うつのみや",
-  tokushima: "徳島 とくしま", tokyo: "東京 とうきょう", tottori: "鳥取 とっとり", toyama: "富山 とやま",
-  wakayama: "和歌山 わかやま", yamagata: "山形 やまがた", yamaguchi: "山口 やまぐち", yamanashi: "甲府 こうふ",
-}, (id) => (id === "tokyo" ? "都" : "市"));
 JAPAN_CAPITALS.tokyo.push("新宿", "新宿区", "しんじゅく");
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+// "市" (city) after a name is optional.
+addNames(JAPAN_CAPITALS, {
+  aichi: ["名古屋", "名古屋市"], akita: ["秋田", "秋田市"], aomori: ["青森", "青森市"], chiba: ["千叶", "千叶市"],
+  ehime: ["松山", "松山市"], fukui: ["福井", "福井市"], fukuoka: ["福冈", "福冈市"], fukushima: ["福岛", "福岛市"],
+  gifu: ["岐阜", "岐阜市"], gunma: ["前桥", "前桥市"], hiroshima: ["广岛", "广岛市"], hokkaido: ["札幌", "札幌市"],
+  hyogo: ["神户", "神户市"], ibaraki: ["水户", "水户市"], ishikawa: ["金泽", "金泽市"], iwate: ["盛冈", "盛冈市"],
+  kagawa: ["高松", "高松市"], kagoshima: ["鹿儿岛", "鹿儿岛市"], kanagawa: ["横滨", "横滨市"], kochi: ["高知", "高知市"],
+  kumamoto: ["熊本", "熊本市"], kyoto: ["京都", "京都市"], mie: ["津", "津市"], miyagi: ["仙台", "仙台市"],
+  miyazaki: ["宫崎", "宫崎市"], nagano: ["长野", "长野市"], nagasaki: ["长崎", "长崎市"], nara: ["奈良", "奈良市"],
+  niigata: ["新潟", "新潟市"], oita: ["大分", "大分市"], okayama: ["冈山", "冈山市"], okinawa: ["那霸", "那霸市"],
+  osaka: ["大阪", "大阪市"], saga: ["佐贺", "佐贺市"], saitama: ["埼玉", "埼玉市"], shiga: ["大津", "大津市"],
+  shimane: ["松江", "松江市"], shizuoka: ["静冈", "静冈市"], tochigi: ["宇都宫", "宇都宫市"],
+  tokushima: ["德岛", "德岛市"], tokyo: ["东京", "新宿"], tottori: ["鸟取", "鸟取市"], toyama: ["富山", "富山市"],
+  wakayama: ["和歌山", "和歌山市"], yamagata: ["山形", "山形市"], yamaguchi: ["山口", "山口市"],
+  yamanashi: ["甲府", "甲府市"],
+}, "zh");

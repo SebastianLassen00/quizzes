@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title data-da="Asien: de 10 største byer">Asia: the 10 largest cities</title>
+<title data-da="Asien: de 10 største byer" data-zh="亚洲：10个最大城市">Asia: the 10 largest cities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/list-quiz.css">
@@ -18,10 +18,10 @@ const QUIZ = {
   list: true,
   value: (id) => ASIA_CITY_POP[id],
   detail: (id) => ASIA_CITY_DETAIL[id],
-  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025."),
-  prompt: () => t("Name the 10 largest cities of Asia, in any order.", "Nævn de 10 største byer i Asien, i vilkårlig rækkefølge."),
+  note: t("The whole built-up city, by the UN's count for 2025.", "Hele den sammenhængende by, efter FN's opgørelse for 2025.", "整个建成区，按联合国2025年的统计。"),
+  prompt: () => t("Name the 10 largest cities of Asia, in any order.", "Nævn de 10 største byer i Asien, i vilkårlig rækkefølge.", "说出亚洲10个最大的城市，顺序不限。"),
   label: (id) => ASIA_CITIES[id][0],
-  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`),
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

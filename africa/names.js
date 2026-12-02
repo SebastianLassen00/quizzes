@@ -22,7 +22,7 @@ const AFRICA = {
 };
 // The country's name inside a sentence: "the Gambia", "the Central African Republic".
 const africaName = (id) => (LANG === "en" && ["gambia", "car", "congo"].includes(id) ? "the " : "") + AFRICA[id][0];
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(AFRICA, {
   algeria: "Algeriet", capeverde: "Kap Verde", cameroon: "Cameroun",
   car: ["Den Centralafrikanske Republik", "Centralafrikanske Republik"], chad: "Tchad",
@@ -33,3 +33,17 @@ addNames(AFRICA, {
   seychelles: "Seychellerne", southafrica: "Sydafrika", southsudan: "Sydsudan", tunisia: "Tunesien",
   westernsahara: "Vestsahara",
 });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(AFRICA, {
+  algeria: "阿尔及利亚", angola: "安哥拉", benin: "贝宁", botswana: "博茨瓦纳", burkinafaso: "布基纳法索",
+  burundi: "布隆迪", capeverde: "佛得角", cameroon: "喀麦隆", car: ["中非共和国", "中非"], chad: "乍得",
+  comoros: "科摩罗", congo: ["刚果共和国", "刚果布", "刚果"], drc: ["刚果民主共和国", "刚果金", "民主刚果"],
+  ivorycoast: "科特迪瓦", djibouti: "吉布提", egypt: "埃及", eqguinea: "赤道几内亚", eritrea: "厄立特里亚",
+  eswatini: ["埃斯瓦蒂尼", "斯威士兰"], ethiopia: "埃塞俄比亚", gabon: "加蓬", gambia: "冈比亚", ghana: "加纳",
+  guinea: "几内亚", guineabissau: "几内亚比绍", kenya: "肯尼亚", lesotho: "莱索托", liberia: "利比里亚", libya: "利比亚",
+  madagascar: "马达加斯加", malawi: "马拉维", mali: "马里", mauritania: "毛里塔尼亚", mauritius: "毛里求斯",
+  morocco: "摩洛哥", mozambique: "莫桑比克", namibia: "纳米比亚", niger: "尼日尔", nigeria: "尼日利亚", rwanda: "卢旺达",
+  saotome: "圣多美和普林西比", senegal: "塞内加尔", seychelles: "塞舌尔", sierraleone: "塞拉利昂", somalia: "索马里",
+  southafrica: "南非", southsudan: "南苏丹", sudan: "苏丹", tanzania: "坦桑尼亚", togo: "多哥", tunisia: "突尼斯",
+  uganda: "乌干达", westernsahara: "西撒哈拉", zambia: "赞比亚", zimbabwe: "津巴布韦",
+}, "zh");

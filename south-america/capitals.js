@@ -7,3 +7,9 @@ const SOUTH_AMERICA_CAPITALS = {
   guyana: ["Georgetown"], paraguay: ["Asunción", "Asuncion"], peru: ["Lima"],
   suriname: ["Paramaribo"], uruguay: ["Montevideo"], venezuela: ["Caracas"],
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(SOUTH_AMERICA_CAPITALS, {
+  argentina: "布宜诺斯艾利斯", bolivia: "苏克雷", brazil: "巴西利亚", chile: "圣地亚哥", colombia: "波哥大",
+  ecuador: "基多", guyana: "乔治敦", paraguay: "亚松森", peru: "利马", suriname: "帕拉马里博", uruguay: "蒙得维的亚",
+  venezuela: "加拉加斯",
+}, "zh");

@@ -21,8 +21,21 @@ const ASIA_CAPITALS = {
   turkey: ["Ankara"], turkmenistan: ["Ashgabat", "Ashkhabad"], uae: ["Abu Dhabi"],
   uzbekistan: ["Tashkent", "Toshkent"], vietnam: ["Hanoi", "Ha Noi"], yemen: ["Sanaa", "Sana'a"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(ASIA_CAPITALS, {
   armenia: "Jerevan", iran: "Teheran", iraq: "Bagdad", kuwait: "Kuwait City", mongolia: "Ulan Bator",
   russia: "Moskva", syria: "Damaskus", turkmenistan: "Asjkhabad", uzbekistan: "Tasjkent",
 });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(ASIA_CAPITALS, {
+  afghanistan: "喀布尔", armenia: "埃里温", azerbaijan: "巴库", bahrain: "麦纳麦", bangladesh: "达卡",
+  bhutan: "廷布", brunei: ["斯里巴加湾市", "斯里巴加湾"], cambodia: "金边", china: "北京", cyprus: "尼科西亚",
+  georgia: "第比利斯", india: "新德里", indonesia: "雅加达", iran: "德黑兰", iraq: "巴格达", israel: "耶路撒冷",
+  japan: "东京", jordan: "安曼", kazakhstan: "阿斯塔纳", kuwait: "科威特城", kyrgyzstan: "比什凯克", laos: "万象",
+  lebanon: "贝鲁特", malaysia: "吉隆坡", maldives: "马累", mongolia: "乌兰巴托", myanmar: "内比都", nepal: "加德满都",
+  northkorea: "平壤", oman: "马斯喀特", pakistan: "伊斯兰堡", palestine: "拉姆安拉", philippines: "马尼拉",
+  qatar: "多哈", russia: "莫斯科", saudiarabia: "利雅得", singapore: "新加坡", southkorea: "首尔",
+  srilanka: ["斯里贾亚瓦德纳普拉科特", "科特"], syria: "大马士革", taiwan: ["台北", "臺北"], tajikistan: "杜尚别",
+  thailand: "曼谷", timorleste: "帝力", turkey: "安卡拉", turkmenistan: "阿什哈巴德", uae: "阿布扎比",
+  uzbekistan: "塔什干", vietnam: "河内", yemen: "萨那",
+}, "zh");

@@ -6,5 +6,10 @@ const SOUTH_AMERICA = {
   peru: ["Peru", "Perú"], suriname: ["Suriname", "Surinam"], uruguay: ["Uruguay"],
   venezuela: ["Venezuela"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(SOUTH_AMERICA, { brazil: "Brasilien" });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(SOUTH_AMERICA, {
+  argentina: "阿根廷", bolivia: "玻利维亚", brazil: "巴西", chile: "智利", colombia: "哥伦比亚", ecuador: "厄瓜多尔",
+  guyana: "圭亚那", paraguay: "巴拉圭", peru: "秘鲁", suriname: "苏里南", uruguay: "乌拉圭", venezuela: "委内瑞拉",
+}, "zh");

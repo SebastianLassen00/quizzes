@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex">
-<title data-da="Danmark: nævn kommunerne">Denmark: name the municipalities</title>
+<title data-da="Danmark: nævn kommunerne" data-zh="丹麦：说出市镇">Denmark: name the municipalities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -18,9 +18,9 @@ const QUIZ = {
   // fewer, so it must be exact: no typo tolerance between codes.
   answers: Object.fromEntries(Object.entries(DK_KOMMUNER).map(([id, names]) =>
     [id, [...names, DK_KOMMUNE_CODES[id], DK_KOMMUNE_CODES[id].replace(/^0/, "")]])),
-  prompt: () => t("Which municipality (kommune) is this?", "Hvilken kommune er det?"),
+  prompt: () => t("Which municipality (kommune) is this?", "Hvilken kommune er det?", "这是哪个市镇（kommune）？"),
   label: (id) => `${DK_KOMMUNER[id][0]} (${DK_KOMMUNE_CODES[id]})`,
-  winText: (n) => t(`You found all ${n} municipalities!`, `Du fandt alle ${n} kommuner!`),
+  winText: (n) => t(`You found all ${n} municipalities!`, `Du fandt alle ${n} kommuner!`, `你找到了全部${n}个市镇！`),
 };
 </script>
 <script src="../map-kommuner.js"></script>

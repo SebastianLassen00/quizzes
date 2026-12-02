@@ -6,19 +6,19 @@
 const ASIA_CITIES = {
   jakarta: ["Jakarta"],
   dhaka: ["Dhaka", "Dacca"],
-  tokyo: ["Tokyo", "Tokio", "東京", "とうきょう"],
-  delhi: ["Delhi", "New Delhi", "Dilli", "दिल्ली"],
-  shanghai: ["Shanghai", "上海"],
-  guangzhou: ["Guangzhou", "Canton", "Kanton", "广州"],
+  tokyo: ["Tokyo", "Tokio"],
+  delhi: ["Delhi", "New Delhi", "Dilli"],
+  shanghai: ["Shanghai"],
+  guangzhou: ["Guangzhou", "Canton", "Kanton"],
   manila: ["Manila", "Metro Manila"],
   kolkata: ["Kolkata", "Calcutta", "Kalkutta"],
-  seoul: ["Seoul", "서울"],
+  seoul: ["Seoul"],
   karachi: ["Karachi"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const ASIA_CITY_DETAIL = {
-  delhi: t("with New Delhi, which the UN names it after", "med New Delhi, som FN kalder den"),
-  manila: t("all of Metro Manila", "hele Metro Manila"),
+  delhi: t("with New Delhi, which the UN names it after", "med New Delhi, som FN kalder den", "含新德里，联合国以其命名"),
+  manila: t("all of Metro Manila", "hele Metro Manila", "整个马尼拉大都会"),
 };
 const ASIA_CITY_POP = {
   jakarta: 41913860,
@@ -32,3 +32,8 @@ const ASIA_CITY_POP = {
   seoul: 22490482,
   karachi: 21422590,
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(ASIA_CITIES, {
+  jakarta: "雅加达", dhaka: "达卡", tokyo: "东京", delhi: ["德里", "新德里"], shanghai: "上海", guangzhou: "广州",
+  manila: "马尼拉", kolkata: "加尔各答", seoul: "首尔", karachi: "卡拉奇",
+}, "zh");

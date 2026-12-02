@@ -20,7 +20,7 @@ const EUROPE = {
 };
 // The country's name inside a sentence: "the Netherlands", "the United Kingdom".
 const europeName = (id) => (LANG === "en" && (id === "netherlands" || id === "uk") ? "the " : "") + EUROPE[id][0];
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(EUROPE, {
   albania: "Albanien", armenia: "Armenien", austria: "Østrig", azerbaijan: ["Aserbajdsjan", "Azerbajdsjan"],
   belarus: "Hviderusland", belgium: "Belgien", bosnia: ["Bosnien-Hercegovina", "Bosnien"],
@@ -34,3 +34,16 @@ addNames(EUROPE, {
   uk: ["Storbritannien", "Det Forenede Kongerige", "Forenede Kongerige"],
   vatican: ["Vatikanstaten", "Vatikanet"],
 });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(EUROPE, {
+  albania: "阿尔巴尼亚", andorra: "安道尔", armenia: "亚美尼亚", austria: "奥地利", azerbaijan: "阿塞拜疆",
+  belarus: "白俄罗斯", belgium: "比利时", bosnia: ["波斯尼亚和黑塞哥维那", "波黑"], bulgaria: "保加利亚", croatia: "克罗地亚",
+  cyprus: "塞浦路斯", czechia: "捷克", denmark: "丹麦", estonia: "爱沙尼亚", finland: "芬兰", france: "法国",
+  georgia: "格鲁吉亚", germany: "德国", greece: "希腊", hungary: "匈牙利", iceland: "冰岛", ireland: "爱尔兰",
+  italy: "意大利", kosovo: "科索沃", latvia: "拉脱维亚", liechtenstein: "列支敦士登", lithuania: "立陶宛",
+  luxembourg: "卢森堡", malta: "马耳他", moldova: "摩尔多瓦", monaco: "摩纳哥", montenegro: "黑山",
+  netherlands: "荷兰", macedonia: ["北马其顿", "马其顿"], norway: "挪威", poland: "波兰", portugal: "葡萄牙",
+  romania: "罗马尼亚", russia: "俄罗斯", sanmarino: "圣马力诺", serbia: "塞尔维亚", slovakia: "斯洛伐克",
+  slovenia: "斯洛文尼亚", spain: "西班牙", sweden: "瑞典", switzerland: "瑞士", turkey: "土耳其", ukraine: "乌克兰",
+  uk: ["英国", "联合王国"], vatican: ["梵蒂冈", "梵蒂冈城"],
+}, "zh");

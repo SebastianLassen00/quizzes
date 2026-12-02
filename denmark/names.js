@@ -40,7 +40,7 @@ const DK_KOMMUNER = {
   vallensbaek: ["Vallensbæk"], varde: ["Varde"], vejen: ["Vejen"], vejle: ["Vejle"],
   vesthimmerland: ["Vesthimmerland"], viborg: ["Viborg"], vordingborg: ["Vordingborg"],
 };
-// Danish names (see shared/lang.js): shown first in Danish, accepted in both languages.
+// Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(DK_REGIONS, {
   hovedstaden: ["Region Hovedstaden", "Hovedstaden"], sjaelland: ["Region Sjælland", "Sjælland"],
   syddanmark: ["Region Syddanmark", "Syddanmark"], midtjylland: ["Region Midtjylland", "Midtjylland"],
@@ -70,3 +70,8 @@ const DK_KOMMUNE_CODES = {
   thisted: "0787", tonder: "0550", vallensbaek: "0187", varde: "0573", vejen: "0575",
   vejle: "0630", vesthimmerland: "0820", viborg: "0791", vordingborg: "0390",
 };
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(DK_REGIONS, {
+  hovedstaden: ["首都大区", "首都"], sjaelland: ["西兰大区", "西兰"], syddanmark: ["南丹麦大区", "南丹麦"],
+  midtjylland: ["中日德兰大区", "中日德兰"], nordjylland: ["北日德兰大区", "北日德兰"],
+}, "zh");

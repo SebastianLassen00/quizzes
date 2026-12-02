@@ -6,7 +6,7 @@
 // Naples (2,767,923) is just out.
 const EUROPE_CITIES = {
   istanbul: ["Istanbul", "İstanbul"],
-  moscow: ["Moscow", "Moskva", "Moskau", "Москва"],
+  moscow: ["Moscow", "Moskva", "Moskau"],
   london: ["London"],
   paris: ["Paris"],
   madrid: ["Madrid"],
@@ -14,15 +14,20 @@ const EUROPE_CITIES = {
   barcelona: ["Barcelona", "Barça"],
   ankara: ["Ankara"],
   berlin: ["Berlin"],
-  athens: ["Athens", "Athen", "Athina", "Athína", "Αθήνα"],
+  athens: ["Athens", "Athen", "Athina", "Athína"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const EUROPE_CITY_DETAIL = {
-  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus"),
-  paris: t("with all its suburbs", "med alle forstæderne"),
+  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus", "博斯普鲁斯海峡两岸"),
+  paris: t("with all its suburbs", "med alle forstæderne", "含所有郊区"),
 };
 const EUROPE_CITY_POP = {
   istanbul: 15014763, moscow: 14524753, london: 10416420, paris: 9381921, madrid: 5583601,
   st_petersburg: 4736499, barcelona: 3982704, ankara: 3612251, berlin: 3560908, athens: 3101979,
 };
 addNames(EUROPE_CITIES, { moscow: "Moskva", st_petersburg: "Sankt Petersborg", athens: "Athen" });
+// Chinese names (see shared/lang.js): shown first in Chinese, accepted only in Chinese.
+addNames(EUROPE_CITIES, {
+  istanbul: "伊斯坦布尔", moscow: "莫斯科", london: "伦敦", paris: "巴黎", madrid: "马德里", st_petersburg: "圣彼得堡",
+  barcelona: "巴塞罗那", ankara: "安卡拉", berlin: "柏林", athens: "雅典",
+}, "zh");
