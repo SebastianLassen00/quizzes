@@ -23,3 +23,6 @@ path, circle { vector-effect: non-scaling-stroke; }
 .blank .dot:not(.found):not(.shown), .blank .hit:not(.found):not(.shown) { display: none; }
 .blank .c:hover { filter: none; }
 .hit.found, .hit.shown, .hit.sel { fill: transparent; } /* a dot's tap target stays invisible */
+/* QUIZ.given: places shown from the start, such as a route's two ends. */
+.given { fill: var(--sel); }
+.hit.given { fill: transparent; }

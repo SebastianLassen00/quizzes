@@ -12,6 +12,8 @@
 //   blank   true: no borders until a country is answered. All land is one plain colour, nothing
 //           can be hovered or tapped, and a small place's dot shows only once it's answered.
 //   lines   lines to draw across the map, e.g. ["equator"] (needs MAP.equator, the y it runs at)
+//   focus   ids to open the map on (and go back to with Reset view), instead of the whole map
+// Places in QUIZ.given (see quiz-core.js) are coloured apart from the ones you answered.
 
 document.body.insertAdjacentHTML("afterbegin", `
 <svg id="map" xmlns="http://www.w3.org/2000/svg">
@@ -62,6 +64,7 @@ for (const id of IDS) {
 function paint() {
   for (const id of IDS) for (const el of shapes[id]) {
     el.classList.toggle("found", isFound(id));
+    el.classList.toggle("given", GIVEN.includes(id));
     el.classList.toggle("shown", isShown(id));
     el.classList.toggle("sel", isSel(id));
   }
@@ -69,7 +72,21 @@ function paint() {
 
 // ---------- view (zoom and pan through the viewBox) ----------
 const HOME = { x: 0, y: 0, w: MAP.w, h: MAP.h };
-let vb = { ...HOME };
+// Where the map opens: QUIZ.focus's places with room around them (the part on the map of each),
+// or the whole map.
+const START = (() => {
+  if (!QUIZ.focus) return HOME;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const id of QUIZ.focus) {
+    const b = shapes[id][0].getBBox();
+    x0 = Math.min(x0, Math.max(b.x, HOME.x)); x1 = Math.max(x1, Math.min(b.x + b.width, HOME.x + HOME.w));
+    y0 = Math.min(y0, Math.max(b.y, HOME.y)); y1 = Math.max(y1, Math.min(b.y + b.height, HOME.y + HOME.h));
+  }
+  const w = Math.max(x1 - x0, MAP.w / 10), h = Math.max(y1 - y0, MAP.h / 10);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return { x: cx - w * 0.7, y: cy - h * 0.7, w: w * 1.4, h: h * 1.4 };
+})();
+let vb = { ...START };
 function applyView() {
   svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
   // Keep the microstate dots the same size on screen at any zoom.
@@ -167,7 +184,7 @@ function pointerEnd(e) {
 svg.addEventListener("pointerup", pointerEnd);
 svg.addEventListener("pointercancel", pointerEnd);
 
-const resetView = () => { cancelAnimationFrame(glide); vb = { ...HOME }; applyView(); };
+const resetView = () => { cancelAnimationFrame(glide); vb = { ...START }; applyView(); };
 initQuiz({ paint, picked: centerOn, distance, restarted: resetView, tools: [{ label: t("Reset view", "Nulstil", "重置视图", "表示をリセット"), onClick: resetView }] });
 addEventListener("resize", applyView);
 applyView();

@@ -104,6 +104,9 @@ under `daily-<date>`. The clock is worked out from the saved progress, so a relo
 From the next day on, a day's quiz is an ordinary one (no clock, no once, its own progress under
 `daily-past-<date>`) at `daily/?day=<date>`; the root page lists those days by itself in a
 fold-out "Daily quizzes" section, so adding a day to `days.js` is all it takes.
+A day can instead be the route game (`route: { from, to }`, no clock): `shared/route-quiz.js` sets
+quiz-core's goal hooks (`given`, `done`, `counter`, `reveal`, `result`; see quiz-core's header) on
+the map game, with land borders from `world/borders.js` (written by `tools/world-map.mjs`).
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser may
 keep a cached copy for 10 minutes.
 

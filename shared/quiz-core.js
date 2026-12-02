@@ -41,6 +41,13 @@
 // Once only (QUIZ.once = true): no Restart or Play again. Show answers is still there once it's over.
 // The daily quiz uses both, with a key per day, and QUIZ.shareTitle: the first line of Share
 // when the page's title shouldn't give the quiz away. The Start box hides the game behind it.
+//
+// A game with its own goal (shared/route-quiz.js) sets these in QUIZ, all optional:
+//   given     ids that count as found from the start, and aren't counted
+//   done()    true when the game is won (default: everything found)
+//   counter() the counter's text (default: "found / total")
+//   reveal(id) whether Show answers fills in this open one (default: all of them)
+//   result()  { won, title, line, share: [score, squares] } for the end screen and Share
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -103,8 +110,10 @@ const ONCE = !!QUIZ.once;
 // state.last: the time of the last answer, and state.deadline: when the time runs out (against the clock).
 let state = JSON.parse(localStorage.getItem(QUIZ.key) || "null") || (CLOCK ? { found: [] } : { found: [], start: Date.now() });
 const save = () => localStorage.setItem(QUIZ.key, JSON.stringify(state));
-const isFound = (id) => state.found.includes(id);
-const isShown = (id) => !!state.shown && !isFound(id);
+const GIVEN = QUIZ.given || [];
+const isFound = (id) => GIVEN.includes(id) || state.found.includes(id);
+const isShown = (id) => !!state.shown && !isFound(id) && (!QUIZ.reveal || QUIZ.reveal(id));
+const isDone = () => (QUIZ.done ? QUIZ.done() : state.found.length === TOTAL);
 const isOver = () => !!state.end;
 let selected = null;
 const FIND = !!QUIZ.find;
@@ -164,14 +173,15 @@ function correct(result, id = selected) {
   save();
   tick(); // show the new time at once
   toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt", "接受", "正解")}: ${label}`);
-  if (state.found.length === TOTAL) { end(); return; }
-  if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); repaint(); return; }
+  if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); }
+  if (isDone()) { end(); return; }
+  if (LIST) { repaint(); return; }
   next(nearOpen(id)); // keep going without clicking
 }
 // List mode: which answer the input names, the open ones first, an exact match before a typo.
 function matchAny(input) {
   let typo = null;
-  for (const id of [...IDS.filter((i) => !isFound(i)), ...state.found]) {
+  for (const id of [...IDS.filter((i) => !isFound(i)), ...IDS.filter(isFound)]) { // found: given ones too
     const r = check(input, id);
     if (r === "exact") return [id, r];
     if (r && !typo) typo = [id, r];
@@ -179,7 +189,7 @@ function matchAny(input) {
   return typo;
 }
 function repaint() {
-  $("counter").textContent = `${state.found.length} / ${TOTAL}`;
+  $("counter").textContent = QUIZ.counter ? QUIZ.counter() : `${state.found.length} / ${TOTAL}`;
   hooks.paint && hooks.paint();
 }
 
@@ -245,9 +255,9 @@ function end() {
   closeAsk(); setEndButton(); showEnd();
 }
 function showEnd() {
-  const n = state.found.length, all = n === TOTAL;
-  $("wintitle").textContent = all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`, `你答出了${TOTAL}个中的${n}个`, `${TOTAL}個中${n}個正解`);
-  $("wintime").textContent = (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：") : t("Time: ", "Tid: ", "用时：", "タイム：")) + duration() + " · " + mistakes();
+  const n = state.found.length, r = QUIZ.result && QUIZ.result(), all = r ? r.won : n === TOTAL;
+  $("wintitle").textContent = r ? r.title : all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`, `你答出了${TOTAL}个中的${n}个`, `${TOTAL}個中${n}個正解`);
+  $("wintime").textContent = (r ? r.line + " · " : "") + (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：") : t("Time: ", "Tid: ", "用时：", "タイム：")) + duration() + " · " + mistakes();
   $("reveal").textContent = all || state.shown ? t("Close", "Luk", "关闭", "閉じる") : t("Show answers", "Vis svarene", "显示答案", "答えを見る");
   $("win").hidden = false;
 }
@@ -261,10 +271,12 @@ function setEndButton() {
 function shareText() {
   const n = state.found.length, all = n === TOTAL;
   const greens = all ? 10 : Math.min(9, Math.round((n / TOTAL) * 10));
+  const [score, squares] = QUIZ.result ? QUIZ.result().share
+    : [`${all ? "🏆" : "✅"} ${n}/${TOTAL}`, "🟩".repeat(greens) + "⬜".repeat(10 - greens)];
   return [
     QUIZ.shareTitle || document.title,
-    `${all ? "🏆" : "✅"} ${n}/${TOTAL} · ❌ ${state.wrong || 0} · ⏱ ${duration()}`,
-    "🟩".repeat(greens) + "⬜".repeat(10 - greens),
+    `${score} · ❌ ${state.wrong || 0} · ⏱ ${duration()}`,
+    squares,
     location.origin + location.pathname,
   ].join("\n");
 }
@@ -385,7 +397,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   if (!ONCE) $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet.", "重新开始？你的进度将被清除。", "最初からやり直しますか？進行状況は消去されます。"))) restart(); };
   $("home").onclick = () => { location.href = "../"; };
 
-  if (state.found.length === TOTAL && !state.end) { state.end = Date.now(); save(); } // saved before Finish existed
+  if (isDone() && !state.end) { state.end = Date.now(); save(); } // saved before Finish existed
   setEndButton(); repaint(); tick();
   if (isOver()) { if (!state.shown) showEnd(); }
   else if (h.skip) next(randomOpen());

@@ -9,8 +9,11 @@
 //   answers  the name of the answers object those scripts define, e.g. "EUROPE"
 //   ids      optional: only these of them are asked for (the rest of the map stays plain land)
 //   game     "map" (shared/map-quiz.js) or "list" (shared/list-quiz.js)
-//   clock    { start, gain, loss, max? } in seconds (see quiz-core.js); max (the most time you
-//            can have left) is 60 unless the day says otherwise: see dailyClock()
+//   clock    optional: { start, gain, loss, max? } in seconds (see quiz-core.js); max (the most
+//            time you can have left) is 60 unless the day says otherwise: see dailyClock()
+//   route    optional, map: { from, to }, the route game (shared/route-quiz.js): get from one to
+//            the other over land. Load world/borders.js too. No clock: the score is how few
+//            countries you need, and the wrong guesses.
 //   blank    optional, map: no borders until a country is answered (see map-quiz.js)
 //   lines    optional, map: lines to draw, e.g. ["equator"]
 // The world's names come from every region: load them all, then world/world.js (WORLD_DATA).
@@ -39,6 +42,18 @@ const DAILY = {
     lines: ["equator"],
     clock: { start: 20, gain: 5, loss: 5 },
   },
+  "2026-12-02": {
+    name: ["From Poland to North Korea", "Fra Polen til Nordkorea", "从波兰到朝鲜", "ポーランドから北朝鮮へ"],
+    prompt: ["Get from Poland to North Korea over land: name the countries on the way.",
+             "Kom fra Polen til Nordkorea over land: nævn landene på vejen.",
+             "经陆路从波兰到朝鲜：说出途经的国家。",
+             "陸路でポーランドから北朝鮮へ：途中の国を答えてください。"],
+    load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
+    answers: "WORLD",
+    game: "map",
+    blank: true,
+    route: { from: "poland", to: "northkorea" },
+  },
 };
 function dailyDate(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -49,4 +64,4 @@ const pastDailies = () => Object.keys(DAILY).filter((k) => k < dailyDate()).sort
 const dailyDateText = (key, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) =>
   new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP"), opts);
 // A day's clock, with the daily rule that you can never have more than a minute left.
-const dailyClock = (day) => ({ max: 60, ...day.clock });
+const dailyClock = (day) => day.clock && { max: 60, ...day.clock };
