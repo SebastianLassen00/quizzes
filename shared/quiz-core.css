@@ -33,6 +33,7 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
          background: var(--found); color: #fff; font-weight: 600; opacity: 0; transition: opacity .3s; pointer-events: none; text-align: center; }
 #toast.on { opacity: 1; }
 #toast.bad { background: var(--bad); }
+#toast img { display: block; height: 64px; max-width: 60vw; margin: 2px auto 8px; border-radius: 3px; outline: 1px solid #fff6; }
 #ask .findrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
 #askflag { height: 56px; max-width: 70%; border-radius: 3px; outline: 1px solid #8886; }
 #win, #startbox { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }

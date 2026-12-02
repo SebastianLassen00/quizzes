@@ -29,7 +29,8 @@
 //
 // Find mode (QUIZ.find = true, with QUIZ.flag: (id) => image url): the box shows a flag and Skip,
 // no text input; the player answers by tapping the place itself. A game then never shows which
-// place is asked for: use isSel(id) (always false in find mode) to mark the selected one.
+// place is asked for: use isSel(id) (always false in find mode) to mark the selected one. Tapping
+// a found or shown place shows its flag with its name (Show answers says so).
 //
 // List mode (QUIZ.list = true): nothing is asked for in turn. The box stays open with the prompt
 // and the input, and any open answer typed counts (one already found just says so).
@@ -155,7 +156,7 @@ function select(id) {
 function closeAsk() { selected = null; if (!LIST) $("ask").hidden = true; repaint(); }
 function next(id) { select(id); if (!FIND) hooks.picked && hooks.picked(id); } // find mode: don't give it away
 function tap(id) {
-  if (isFound(id) || isShown(id)) toast(QUIZ.label(id));
+  if (isFound(id) || isShown(id)) toast(QUIZ.label(id), false, FIND && QUIZ.flag(id)); // find mode: with its flag
   else if (LIST) return; // nothing is asked for: tapping an open place mustn't name it
   else if (!FIND) select(id);
   else if (!selected || isOver()) return;
@@ -239,9 +240,11 @@ function begin() {
 }
 
 let toastTimer;
-function toast(text, bad = false) {
+// With `flag` (an image url), the flag is shown above the text, and a little longer.
+function toast(text, bad = false, flag = null) {
   $("toast").textContent = text; $("toast").classList.add("on"); $("toast").classList.toggle("bad", bad);
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), 1800);
+  if (flag) { const img = document.createElement("img"); img.src = flag; img.alt = ""; $("toast").prepend(img); }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("on"), flag ? 2600 : 1800);
 }
 
 // ---------- the end: all found, or Finish ----------
@@ -396,8 +399,11 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   // Show answers, or just Close when there's nothing left to show (everything found, or won).
   $("reveal").onclick = () => {
     const r = QUIZ.result && QUIZ.result();
-    if (!(r ? r.won : state.found.length === TOTAL)) { state.shown = true; save(); }
+    const reveal = !(r ? r.won : state.found.length === TOTAL);
+    if (reveal) { state.shown = true; save(); }
     $("win").hidden = true; repaint();
+    // Find mode: the answers are places, so say how to see which flag is whose.
+    if (FIND) toast(t("Tap a country to see its flag", "Tryk på et land for at se dets flag", "点击国家查看其国旗", "国をタップすると国旗が見られます"));
   };
   if (CLOCK) {
     if (!state.start) { input.disabled = true; $("go").onclick = begin; }
