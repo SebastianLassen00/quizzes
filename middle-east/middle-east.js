@@ -3,10 +3,14 @@
 // Western Sahara. They have no names, capitals or flags of their own: they reuse asia/ and
 // africa/ (load both regions' names.js and capitals.js first), so a fix there reaches them too.
 // tools/middle-east-map.mjs reads this list as well.
+// The Middle East alone (middle-east-core/) is the usual 17 of them: Egypt, Turkey, Iran, Cyprus
+// and the Arabian peninsula, the Levant and Iraq. MIDDLE_EAST_CORE lists them; meCore() keeps only
+// those of a names or capitals object. tools/middle-east-map.mjs reads it for the smaller map.
 const MIDDLE_EAST_IDS = {
   asia: "afghanistan bahrain cyprus iran iraq israel jordan kuwait lebanon oman pakistan palestine qatar saudiarabia syria turkey uae yemen",
   africa: "algeria comoros djibouti egypt libya mauritania morocco somalia sudan tunisia westernsahara",
 };
+const MIDDLE_EAST_CORE = "bahrain cyprus egypt iran iraq israel jordan kuwait lebanon oman palestine qatar saudiarabia syria turkey uae yemen";
 const ME_REGIONS = {
   asia: { names: ASIA, capitals: ASIA_CAPITALS, name: asiaName },
   africa: { names: AFRICA, capitals: AFRICA_CAPITALS, name: africaName },
@@ -23,3 +27,4 @@ for (const [region, ids] of Object.entries(MIDDLE_EAST_IDS)) {
 // middle-east/<quiz>/ page.
 const middleEastName = (id) => ME_REGIONS[meRegionOf[id]].name(id);
 const middleEastFlag = (id) => `../../${meRegionOf[id]}/flag-svg/${id}.svg`;
+const meCore = (obj) => Object.fromEntries(MIDDLE_EAST_CORE.split(" ").map((id) => [id, obj[id]]));

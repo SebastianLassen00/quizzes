@@ -2,6 +2,8 @@
 // Needs the libraries in a throwaway folder outside the repo (the repo has no npm):
 //   npm install --prefix <tmp> world-atlas@2 d3-geo@3 topojson-client@3
 //   node tools/middle-east-map.mjs <tmp>/node_modules middle-east/map.js
+//   node tools/middle-east-map.mjs <tmp>/node_modules middle-east-core/map.js core
+// The second makes the Middle East alone (MIDDLE_EAST_CORE); its neighbours are plain land.
 // Which countries are in it comes from middle-east/middle-east.js; which source shape is which
 // country, and which get a dot, from tools/asia-map.mjs and africa-map.mjs (their SRC and DOTS).
 import { createRequire } from 'module';
@@ -16,7 +18,10 @@ crimeaToUkraine(topo, d3, feature); // Crimea is Ukraine's, see tools/crimea.mjs
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8');
 const lists = eval('(' + read('../middle-east/middle-east.js').match(/const MIDDLE_EAST_IDS = (\{[\s\S]*?\});/)[1] + ')');
-const IDS = new Set(Object.values(lists).flatMap((s) => s.split(' ')));
+const core = process.argv[4] === 'core';
+const IDS = new Set(core
+  ? read('../middle-east/middle-east.js').match(/const MIDDLE_EAST_CORE = "([^"]*)"/)[1].split(' ')
+  : Object.values(lists).flatMap((s) => s.split(' ')));
 const SRC = {}, DOTS = new Set();
 for (const r of ['asia', 'africa']) {
   const src = read(`./${r}-map.mjs`);
@@ -40,13 +45,14 @@ const keepNear = (geo) => geo.type !== 'MultiPolygon' ? geo : { type: 'MultiPoly
   coordinates: geo.coordinates.filter((p) => inside(d3.geoCentroid({ type: 'Polygon', coordinates: p }))) };
 const shapes = {
   ...Object.fromEntries(Object.entries(byId).map(([id, gs]) => [id, keepNear(merge(topo, gs))])),
-  ...splitMorocco(merge(topo, [...byId.morocco, ...byId.westernsahara])), // see tools/western-sahara.mjs
+  ...(byId.morocco && splitMorocco(merge(topo, [...byId.morocco, ...byId.westernsahara]))), // see tools/western-sahara.mjs
 };
 
 // Fit the map to the countries themselves, as tall as they need.
 const W = 1000;
 const frame = { type: 'GeometryCollection', geometries: Object.values(shapes) };
-const proj = d3.geoAzimuthalEqualArea().rotate([-30, -17]);
+const CENTRE = core ? [44, 28] : [30, 17]; // lon, lat
+const proj = d3.geoAzimuthalEqualArea().rotate([-CENTRE[0], -CENTRE[1]]);
 const b = d3.geoPath(proj.fitSize([W, W], frame)).bounds(frame);
 const H = Math.round(W * (b[1][1] - b[0][1]) / (b[1][0] - b[0][0]));
 proj.fitExtent([[10, 10], [W - 10, H - 10]], frame);

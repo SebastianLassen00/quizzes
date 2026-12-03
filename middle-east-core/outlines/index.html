@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Mellemøsten: genkend lande ud fra deres omrids" data-zh="中东：从轮廓认国家" data-ja="中東：形から国を当てる">Middle East: recognize countries from their outline</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<!-- The Asia and Africa names, capitals and outlines; middle-east.js and meCore() pick the Middle East's 17. -->
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../asia/outlines.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../../africa/outlines.js"></script>
+<script src="../../middle-east/middle-east.js"></script>
+<script>
+const MIDDLE_EAST_OUTLINES = Object.assign({}, ASIA_OUTLINES, AFRICA_OUTLINES);
+</script>
+<script src="../../shared/outline.js"></script>
+<script>
+// The flag game with each country's outline as the picture (see shared/outline.js).
+const QUIZ = {
+  key: "middle-east-core-outlines-v1",
+  answers: meCore(MIDDLE_EAST),
+  flag: (id) => outlineImage(MIDDLE_EAST_OUTLINES[id]),
+  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?", "哪个国家是这个形状？", "この形の国は？"),
+  label: (id) => MIDDLE_EAST[id][0],
+  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`, `你认出了全部${n}个轮廓！`, `${n}の形をすべて当てました！`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="See a flag and tap its country on the map of the Middle East.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Middle East: find the country from its flag">
+<meta property="og:description" content="See a flag and tap its country on the map of the Middle East.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Mellemøsten: find landet ud fra dets flag" data-zh="中东：根据国旗找国家" data-ja="中東：国旗から国を探す">Middle East: find the country from its flag</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<!-- The Asia and Africa names and capitals; middle-east.js and meCore() pick the Middle East's 17. -->
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../../middle-east/middle-east.js"></script>
+<script>
+// Flags: flag-icons by Lipis (MIT), see asia/flag-svg/LICENSE and africa/flag-svg/LICENSE.
+const QUIZ = {
+  key: "middle-east-core-flag-map-v1",
+  answers: meCore(MIDDLE_EAST),
+  find: true, // tap the country instead of typing
+  flag: middleEastFlag,
+  prompt: () => t("Where is this flag's country?", "Hvor ligger landet med dette flag?", "这面国旗的国家在哪里？", "この国旗の国はどこ？"),
+  label: (id) => MIDDLE_EAST[id][0],
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

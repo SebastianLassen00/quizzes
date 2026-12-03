@@ -96,6 +96,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `middle-east.js` lists them and picks their names, capitals and flags from `asia/` and
   `africa/`; `tools/middle-east-map.mjs` reads that list too. Map fixes every tool needs live in
   `tools/crimea.mjs` (Crimea to Ukraine) and `tools/western-sahara.mjs` (Morocco's border).
+  `middle-east-core/` (the Middle East alone, 17 countries) has the same quizzes but cities, from
+  `MIDDLE_EAST_CORE` in that same `middle-east.js` (`meCore()` picks them); its map comes from the same
+  tool with `core` added (see its header).
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
   `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`, `flags/`: the 16 Länder; its flags are
   from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`) and `china/` (`provinces/`, `capitals/`: the
