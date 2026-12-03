@@ -76,7 +76,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region,
-  grouped under the Daily quiz card: World first, then Continents and regions, Countries and Other. Both kinds of overview page share
+  grouped under the Daily quiz card: World first, then Continents, Regions, Countries and Other. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.
@@ -97,7 +97,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `africa/`; `tools/middle-east-map.mjs` reads that list too. Map fixes every tool needs live in
   `tools/crimea.mjs` (Crimea to Ukraine) and `tools/western-sahara.mjs` (Morocco's border).
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
-  `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`: the 16 Länder) and `china/` (`provinces/`, `capitals/`: the
+  `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`, `flags/`: the 16 Länder; its flags are
+  from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`) and `china/` (`provinces/`, `capitals/`: the
   34 provincial-level divisions, Taiwan included).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
