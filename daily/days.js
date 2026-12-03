@@ -76,6 +76,17 @@ const DAILY = {
     game: "map",
     route: { from: "portugal", to: "northkorea" },
   },
+  "2026-12-04": {
+    name: ["From Norway to Nigeria", "Fra Norge til Nigeria", "从挪威到尼日利亚", "ノルウェーからナイジェリアへ"],
+    prompt: ["Start in Norway and reach Nigeria: name a country bordering your route so far.",
+             "Start i Norge og nå Nigeria: nævn et land, der grænser op til din rute indtil nu.",
+             "从挪威出发到达尼日利亚：说出一个与你目前路线接壤的国家。",
+             "ノルウェーからナイジェリアへ：今のルートと国境を接する国を答えてください。"],
+    load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
+    answers: "WORLD",
+    game: "map",
+    route: { from: "norway", to: "nigeria" },
+  },
 };
 // Where a day's daily try is saved.
 const dailyKey = (date) => `daily-${date}` + (DAILY[date] && DAILY[date].version ? `-v${DAILY[date].version}` : "");
