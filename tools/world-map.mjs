@@ -224,8 +224,10 @@ const finePoints = points;
 points = 0;
 for (const [id, m] of Object.entries(shapes)) {
   const c = globe.countries[id];
-  c.c = encode(m, COARSE, COARSE_TOL);
-  if (!c.c.length) c.c = c.d; // too small for the coarse level: always draw it in detail
+  // Too small for the coarse level: no `c`, so the globe always draws it in detail. (Copying `d`
+  // here would not do: it is in steps of FINE, and read as COARSE it covered the whole globe.)
+  const coarse = encode(m, COARSE, COARSE_TOL);
+  if (coarse.length) c.c = coarse;
 }
 globe.other.c = encode(otherLand, COARSE, COARSE_TOL);
 const globeJson = JSON.stringify(globe);

@@ -5,9 +5,10 @@
 // A page loads, in order: a <script> that sets `QUIZ` (see quiz-core.js), the globe data (sets
 // `GLOBE`), shared/vendor/d3-array.min.js, shared/vendor/d3-geo.min.js, shared/quiz-core.js, then
 // this file; plus quiz-core.css, map-quiz.css and globe-quiz.css.
-// GLOBE = { fine, coarse, countries: { id: { d, c, dot?: [lon, lat] } }, other: { d, c } }
-//   `d` is the detailed shape (drawn when the globe is still), `c` the coarse one (while it moves);
-//   both encoded as tools/world-map.mjs describes. `other` is land drawn grey and not clickable.
+// GLOBE = { fine, coarse, countries: { id: { d, c?, dot?: [lon, lat] } }, other: { d, c } }
+//   `d` is the detailed shape (drawn when the globe is still), `c` the coarse one (while it moves;
+//   none for a country too small for it); both encoded as tools/world-map.mjs describes. `other`
+//   is land drawn grey and not clickable.
 // Every id in QUIZ.answers must be a country in GLOBE.
 
 document.body.insertAdjacentHTML("afterbegin", `
@@ -30,7 +31,10 @@ function decode(polys, step) {
     return pts;
   })) };
 }
-const level = (s) => ({ fine: decode(s.d, GLOBE.fine), coarse: decode(s.c, GLOBE.coarse) });
+const level = (s) => {
+  const fine = decode(s.d, GLOBE.fine);
+  return { fine, coarse: s.c ? decode(s.c, GLOBE.coarse) : fine };
+};
 const geo = Object.fromEntries(IDS.map((id) => [id, level(GLOBE.countries[id])]));
 const otherGeo = level(GLOBE.other);
 // Each country's middle and how far (in radians) its farthest point is from it, to skip countries
