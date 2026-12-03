@@ -3,15 +3,15 @@
 // Population: the 2025 census (国勢調査, 1 October 2025), legal population (法定人口), as listed on
 // Japanese Wikipedia's 日本の市の人口順位.
 const JAPAN_CITIES = {
-  tokyo: ["Tokyo", "Tokio", "東京", "とうきょう", "東京23区", "特別区部"],
+  tokyo: ["Tokyo", "Tōkyō", "Tokio", "東京", "とうきょう", "東京23区", "特別区部"],
   yokohama: ["Yokohama", "横浜", "よこはま"],
-  osaka: ["Osaka", "大阪", "おおさか"],
+  osaka: ["Osaka", "Ōsaka", "大阪", "おおさか"],
   nagoya: ["Nagoya", "名古屋", "なごや"],
   sapporo: ["Sapporo", "札幌", "さっぽろ"],
   fukuoka: ["Fukuoka", "福岡", "ふくおか"],
   kawasaki: ["Kawasaki", "川崎", "かわさき"],
-  kobe: ["Kobe", "神戸", "こうべ"],
-  kyoto: ["Kyoto", "Kioto", "京都", "きょうと"],
+  kobe: ["Kobe", "Kōbe", "神戸", "こうべ"],
+  kyoto: ["Kyoto", "Kyōto", "Kioto", "京都", "きょうと"],
   saitama: ["Saitama", "さいたま"],
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
@@ -38,3 +38,4 @@ addNames(JAPAN_CITIES, {
   kawasaki: ["川崎", "川崎市", "かわさき"], kobe: ["神戸", "神戸市", "こうべ"],
   kyoto: ["京都", "京都市", "きょうと"], saitama: ["さいたま", "さいたま市"],
 }, "ja", true);
+longVowels(JAPAN_CITIES);

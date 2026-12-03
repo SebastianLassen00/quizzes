@@ -1,16 +1,16 @@
 // Japan's 47 prefectures, keyed by the ids in map.js. First name is the one shown; all are
-// accepted as answers (long vowel marks are optional anyway: "Kyōto" and "Kyoto" both count).
+// accepted as answers (long vowels may be marked or spelled out: Kyōto, Kyoto, Kyouto all count; see romaji.js).
 const JAPAN = {
   aichi: ["Aichi"], akita: ["Akita"], aomori: ["Aomori"], chiba: ["Chiba"], ehime: ["Ehime"],
   fukui: ["Fukui"], fukuoka: ["Fukuoka"], fukushima: ["Fukushima"], gifu: ["Gifu"], gunma: ["Gunma"],
-  hiroshima: ["Hiroshima"], hokkaido: ["Hokkaido"], hyogo: ["Hyōgo", "Hyogo"], ibaraki: ["Ibaraki"],
+  hiroshima: ["Hiroshima"], hokkaido: ["Hokkaido", "Hokkaidō"], hyogo: ["Hyōgo", "Hyogo"], ibaraki: ["Ibaraki"],
   ishikawa: ["Ishikawa"], iwate: ["Iwate"], kagawa: ["Kagawa"], kagoshima: ["Kagoshima"],
-  kanagawa: ["Kanagawa"], kochi: ["Kōchi", "Kochi"], kumamoto: ["Kumamoto"], kyoto: ["Kyoto"],
+  kanagawa: ["Kanagawa"], kochi: ["Kōchi", "Kochi"], kumamoto: ["Kumamoto"], kyoto: ["Kyoto", "Kyōto"],
   mie: ["Mie"], miyagi: ["Miyagi"], miyazaki: ["Miyazaki"], nagano: ["Nagano"],
   nagasaki: ["Nagasaki"], nara: ["Nara"], niigata: ["Niigata"], oita: ["Ōita", "Oita"],
-  okayama: ["Okayama"], okinawa: ["Okinawa"], osaka: ["Osaka"], saga: ["Saga"],
+  okayama: ["Okayama"], okinawa: ["Okinawa"], osaka: ["Osaka", "Ōsaka"], saga: ["Saga"],
   saitama: ["Saitama"], shiga: ["Shiga"], shimane: ["Shimane"], shizuoka: ["Shizuoka"],
-  tochigi: ["Tochigi"], tokushima: ["Tokushima"], tokyo: ["Tokyo"], tottori: ["Tottori"],
+  tochigi: ["Tochigi"], tokushima: ["Tokushima"], tokyo: ["Tokyo", "Tōkyō"], tottori: ["Tottori"],
   toyama: ["Toyama"], wakayama: ["Wakayama"], yamagata: ["Yamagata"], yamaguchi: ["Yamaguchi"],
   yamanashi: ["Yamanashi"],
 };
@@ -56,3 +56,4 @@ addNames(JAPAN, {
   wakayama: ["和歌山", "和歌山県", "わかやま"], yamagata: ["山形", "山形県", "やまがた"],
   yamaguchi: ["山口", "山口県", "やまぐち"], yamanashi: ["山梨", "山梨県", "やまなし"],
 }, "ja", true);
+longVowels(JAPAN);

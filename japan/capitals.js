@@ -7,12 +7,12 @@ const JAPAN_CAPITALS = {
   gunma: ["Maebashi"], hiroshima: ["Hiroshima"], hokkaido: ["Sapporo"], hyogo: ["Kobe", "Kōbe"],
   ibaraki: ["Mito"], ishikawa: ["Kanazawa"], iwate: ["Morioka"], kagawa: ["Takamatsu"],
   kagoshima: ["Kagoshima"], kanagawa: ["Yokohama"], kochi: ["Kōchi", "Kochi"],
-  kumamoto: ["Kumamoto"], kyoto: ["Kyoto"], mie: ["Tsu"], miyagi: ["Sendai"],
+  kumamoto: ["Kumamoto"], kyoto: ["Kyoto", "Kyōto"], mie: ["Tsu"], miyagi: ["Sendai"],
   miyazaki: ["Miyazaki"], nagano: ["Nagano"], nagasaki: ["Nagasaki"], nara: ["Nara"],
   niigata: ["Niigata"], oita: ["Ōita", "Oita"], okayama: ["Okayama"], okinawa: ["Naha"],
-  osaka: ["Osaka"], saga: ["Saga"], saitama: ["Saitama"], shiga: ["Ōtsu", "Otsu"],
+  osaka: ["Osaka", "Ōsaka"], saga: ["Saga"], saitama: ["Saitama"], shiga: ["Ōtsu", "Otsu"],
   shimane: ["Matsue"], shizuoka: ["Shizuoka"], tochigi: ["Utsunomiya"], tokushima: ["Tokushima"],
-  tokyo: ["Tokyo", "Shinjuku"], tottori: ["Tottori"], toyama: ["Toyama"], wakayama: ["Wakayama"],
+  tokyo: ["Tokyo", "Tōkyō", "Shinjuku"], tottori: ["Tottori"], toyama: ["Toyama"], wakayama: ["Wakayama"],
   yamagata: ["Yamagata"], yamaguchi: ["Yamaguchi"], yamanashi: ["Kōfu", "Kofu"],
 };
 JAPAN_CAPITALS.tokyo.push("新宿", "新宿区", "しんじゅく");
@@ -59,3 +59,4 @@ addNames(JAPAN_CAPITALS, {
   wakayama: ["和歌山", "和歌山市", "わかやま"], yamagata: ["山形", "山形市", "やまがた"],
   yamaguchi: ["山口", "山口市", "やまぐち"], yamanashi: ["甲府", "甲府市", "こうふ"],
 }, "ja", true);
+longVowels(JAPAN_CAPITALS);
