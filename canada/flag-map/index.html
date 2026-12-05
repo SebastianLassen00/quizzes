@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="See a flag and tap its province or territory on the map of Canada.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Canada: find the province from its flag">
+<meta property="og:description" content="See a flag and tap its province or territory on the map of Canada.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Canada: find provinsen ud fra dens flag" data-zh="加拿大：根据旗帜找省份" data-ja="カナダ：旗から州を探す" data-ar="كندا: اعثر على المقاطعة من علمها">Canada: find the province from its flag</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+// Flags: Wikimedia Commons, see ../flag-svg/SOURCES.md.
+const QUIZ = {
+  key: "canada-flag-map-v1",
+  answers: CANADA,
+  find: true, // tap the province instead of typing
+  flag: (id) => `../flag-svg/${id}.svg`,
+  prompt: () => t("Where is this flag's province or territory?", "Hvor ligger provinsen eller territoriet med dette flag?", "这面旗帜的省或地区在哪里？", "この旗の州（準州）はどこ？", "أين مقاطعة أو إقليم هذا العلم؟"),
+  label: (id) => CANADA[id][0],
+  winText: (n) => t(`You found all ${n} provinces and territories!`, `Du fandt alle ${n} provinser og territorier!`, `你找到了全部${n}个省和地区！`, `${n}の州と準州をすべて見つけました！`, `وجدت المقاطعات والأقاليم الـ${n} كلها!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

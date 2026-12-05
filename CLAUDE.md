@@ -122,7 +122,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   (`counties/`, `capitals/`: the 15 fylker of 2024; Natural Earth still has the old 19, so its map comes from
   Kartverket, see `tools/norway-map.mjs`), `finland/` (`regions/`, `capitals/`: the 19 maakunnat, map from
   Statistics Finland's 2026 borders) and `iceland/` (`regions/`: the 8 landshlutar, which have no capitals;
-  its `cities/` are towns, Greater Reykjavík as one), `oman/` (`governorates/`, `capitals/`: the 11 muhafazat, map from Natural Earth; its `cities/` count the capital area as one Muscat), and `thailand/` (`provinces/`: the 77 changwat, Bangkok included, map from Natural Earth; no
+  its `cities/` are towns, Greater Reykjavík as one), `oman/` (`governorates/`, `capitals/`: the 11 muhafazat, map from Natural Earth; its `cities/` count the capital area as one Muscat), `canada/` (`provinces/`, `capitals/`, `flags/`, `flag-map/`: the 10 provinces and 3 territories, map from Natural Earth, flags from Wikimedia Commons, see `canada/flag-svg/SOURCES.md`) and `thailand/` (`provinces/`: the 77 changwat, Bangkok included, map from Natural Earth; no
   capitals quiz, as every capital shares its province's name; its `cities/` count only city municipalities).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so

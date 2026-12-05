@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recognize the flags of Canada's 10 provinces and 3 territories and type their names.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Canada: recognize the provincial flags">
+<meta property="og:description" content="Recognize the flags of Canada's 10 provinces and 3 territories and type their names.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Canada: genkend provinsernes flag" data-zh="加拿大：认出各省旗帜" data-ja="カナダ：州旗を当てる" data-ar="كندا: تعرّف على أعلام المقاطعات">Canada: recognize the provincial flags</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+// Flags: Wikimedia Commons, see ../flag-svg/SOURCES.md.
+const QUIZ = {
+  key: "canada-flags-v1",
+  answers: CANADA,
+  flag: (id) => `../flag-svg/${id}.svg`,
+  prompt: () => t("Which province or territory has this flag?", "Hvilken provins eller hvilket territorium har dette flag?", "这是哪个省或地区的旗帜？", "どの州（準州）の旗？", "علم أي مقاطعة أو إقليم هذا؟"),
+  label: (id) => CANADA[id][0],
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面旗帜！`, `${n}の旗をすべて当てました！`, `تعرّفت على الأعلام الـ${n} كلها!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="Name the capitals of Canada's 10 provinces and 3 territories on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Canada: name the capitals">
+<meta property="og:description" content="Name the capitals of Canada's 10 provinces and 3 territories on the map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Canada: nævn hovedstæderne" data-zh="加拿大：说出省会和首府" data-ja="カナダ：州都を答える" data-ar="كندا: سمِّ العواصم">Canada: name the capitals</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script src="../capitals.js"></script>
+<script>
+const QUIZ = {
+  key: "canada-capitals-v1",
+  answers: CANADA_CAPITALS,
+  prompt: (id) => t(`What is the capital of ${CANADA[id][0]}?`, `Hvad er hovedstaden i ${CANADA[id][0]}?`, `${CANADA[id][0]}的首府是哪里？`, `${CANADA[id][0]}の州都は？`, `ما عاصمة ${CANADA[id][0]}؟`),
+  label: (id) => `${QUIZ.answers[id][0]} (${CANADA[id][0]})`,
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首府！`, `${n}の州都をすべて答えました！`, `سمّيت العواصم الـ${n} كلها!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
