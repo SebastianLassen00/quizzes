@@ -115,7 +115,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   Statistics Finland, Natural Earth), `tools/snap.mjs` makes their border one line. The shapes
   come from `tools/nordic-parts.mjs` and `norway-fylker.mjs`, shared with the countries' tools.
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
-  `capitals/`), `japan/` (`prefectures/`, `capitals/`, `flags/`, `flag-map/`: its flags are from Wikimedia Commons, see
+  `capitals/`, `flags/`, `flag-map/`: flags from Wikimedia Commons, see `usa/flag-svg/SOURCES.md`), `japan/` (`prefectures/`, `capitals/`, `flags/`, `flag-map/`: its flags are from Wikimedia Commons, see
   `japan/flag-svg/SOURCES.md`), `germany/` (`states/`, `capitals/`, `flags/`, `flag-map/`: the 16 Länder; its flags are
   from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`), `china/` (`provinces/`, `capitals/`: the
   34 provincial-level divisions, Taiwan included), `sweden/` (`counties/`, `capitals/`: the 21 län) and `norway/`

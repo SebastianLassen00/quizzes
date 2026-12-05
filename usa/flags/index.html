@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recognize the flags of the 50 US states and type their names.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="USA: recognize the state flags">
+<meta property="og:description" content="Recognize the flags of the 50 US states and type their names.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="USA: genkend staternes flag" data-zh="美国：认出各州州旗" data-ja="アメリカ：州旗を当てる" data-ar="الولايات المتحدة: تعرّف على أعلام الولايات">USA: recognize the state flags</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+// Flags: Wikimedia Commons, see ../flag-svg/SOURCES.md.
+const QUIZ = {
+  key: "usa-flags-v1",
+  answers: USA,
+  flag: (id) => `../flag-svg/${id}.svg`,
+  prompt: () => t("Which state's flag is this?", "Hvilken stats flag er det?", "这是哪个州的州旗？", "どの州の旗？", "علم أي ولاية هذا؟"),
+  label: (id) => USA[id][0],
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面州旗！`, `${n}の州旗をすべて当てました！`, `تعرّفت على الأعلام الـ${n} كلها!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>
