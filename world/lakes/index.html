@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the ten largest lakes in the world, and see them fill in on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="World: the 10 largest lakes">
+<meta property="og:description" content="Name the ten largest lakes in the world, and see them fill in on the map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Verden: de 10 største søer" data-zh="世界：面积最大的10个湖泊" data-ja="世界：面積上位10の湖" data-ar="العالم: أكبر 10 بحيرات">World: the 10 largest lakes</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+<style>
+  /* No country is asked for: the whole map is plain land with its borders. A lake shows only
+     once it's named (or shown at the end), in water blue. */
+  :root { --lake: #3d86c6; }
+  @media (prefers-color-scheme: dark) { :root { --lake: #4a95d6; } }
+  #other, #rest path { fill: var(--land); }
+  .c:not(.found):not(.shown) { fill: none; stroke: none; pointer-events: none; }
+  .c.found { fill: var(--lake); stroke: var(--line); stroke-width: .5; }
+  .c.shown { stroke: var(--line); stroke-width: .5; }
+</style>
+</head>
+<body>
+<script>
+// The ten largest lakes by area, in km² (Wikipedia's list of largest lakes of the world). Every
+// spelling here counts in every language; addNames below adds each language's own.
+const AREA = {
+  caspian: 371000, superior: 82100, victoria: 68870, huron: 59600, michigan: 58000,
+  tanganyika: 32600, baikal: 31500, greatbear: 31000, malawi: 29500, greatslave: 27000,
+};
+const LAKE_NAMES = {
+  caspian: ["Caspian Sea", "Caspian", "Каспийское море", "Kaspiyskoye more", "دریای خزر", "Khazar"],
+  superior: ["Lake Superior", "Superior", "Lac Supérieur"],
+  victoria: ["Lake Victoria", "Victoria", "Victoria Nyanza", "Nyanza", "Ziwa Viktoria", "Nalubaale"],
+  huron: ["Lake Huron", "Huron", "Lac Huron"],
+  michigan: ["Lake Michigan", "Michigan"],
+  tanganyika: ["Lake Tanganyika", "Tanganyika", "Ziwa Tanganyika"],
+  baikal: ["Lake Baikal", "Baikal", "Baykal", "Байкал", "Озеро Байкал"],
+  greatbear: ["Great Bear Lake", "Great Bear", "Grand lac de l'Ours", "Sahtú"],
+  malawi: ["Lake Malawi", "Malawi", "Lake Nyasa", "Nyasa", "Lake Niassa", "Niassa"],
+  greatslave: ["Great Slave Lake", "Great Slave", "Grand lac des Esclaves"],
+};
+addNames(LAKE_NAMES, {
+  caspian: ["Det Kaspiske Hav", "Kaspiske Hav"], superior: ["Lake Superior", "Øvre Sø", "Superiorsøen"],
+  victoria: "Victoriasøen", huron: "Huronsøen", michigan: "Michigansøen", tanganyika: "Tanganyikasøen",
+  baikal: ["Bajkalsøen", "Bajkal"], greatbear: ["Great Bear Lake", "Store Bjørnesø"], malawi: "Malawisøen",
+  greatslave: ["Great Slave Lake", "Store Slavesø"],
+});
+addNames(LAKE_NAMES, {
+  caspian: "里海", superior: "苏必利尔湖", victoria: "维多利亚湖", huron: "休伦湖", michigan: "密歇根湖",
+  tanganyika: "坦噶尼喀湖", baikal: "贝加尔湖", greatbear: "大熊湖", malawi: "马拉维湖", greatslave: "大奴湖",
+}, "zh");
+addNames(LAKE_NAMES, {
+  caspian: "カスピ海", superior: "スペリオル湖", victoria: ["ヴィクトリア湖", "ビクトリア湖"], huron: "ヒューロン湖",
+  michigan: "ミシガン湖", tanganyika: "タンガニーカ湖", baikal: "バイカル湖", greatbear: "グレートベア湖",
+  malawi: "マラウイ湖", greatslave: "グレートスレーブ湖",
+}, "ja");
+addNames(LAKE_NAMES, {
+  caspian: ["بحر قزوين", "قزوين"], superior: ["بحيرة سوبيريور", "سوبيريور"], victoria: ["بحيرة فيكتوريا", "فيكتوريا"],
+  huron: ["بحيرة هورون", "هورون"], michigan: ["بحيرة ميشيغان", "ميشيغان"], tanganyika: ["بحيرة تنجانيقا", "تنجانيقا"],
+  baikal: ["بحيرة بايكال", "بايكال"], greatbear: "بحيرة الدب العظيم", malawi: ["بحيرة ملاوي", "ملاوي"],
+  greatslave: "بحيرة العبيد الكبرى",
+}, "ar");
+const km2 = (id) => AREA[id].toLocaleString(document.documentElement.lang) + " km²";
+const QUIZ = {
+  key: "world-lakes-v1",
+  answers: LAKE_NAMES,
+  list: true,
+  prompt: () => t("Name the 10 largest lakes in the world, in any order.", "Nævn verdens 10 største søer, i vilkårlig rækkefølge.",
+    "说出世界上面积最大的10个湖泊，顺序不限。", "世界で面積が大きい湖の上位10を答えてください（順不同）。", "سمِّ أكبر 10 بحيرات في العالم، بأي ترتيب."),
+  label: (id) => `${LAKE_NAMES[id][0]} (${km2(id)})`,
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../lakes.js"></script>
+<!-- The lakes go on the world map as its places to name: every country is then plain land. -->
+<script>Object.assign(MAP.countries, LAKES);</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

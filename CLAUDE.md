@@ -137,6 +137,10 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   with the most people or the largest area, in the list game. The numbers are in `world/numbers.js`
   (written by `tools/country-numbers.mjs`, whose header says why area isn't the World Bank's), and
   `topTen()` there picks a page's answers from its names object.
+- `world/peaks/` (countries with a mountain above 5000 m) and `world/lakes/` (the 10 largest lakes)
+  are the map game in list mode with their own answers and numbers in the page. The lakes' shapes are
+  `world/lakes.js`, written by `tools/world-map.mjs` when given Natural Earth's lakes (see its header);
+  the page adds them to `MAP.countries`, so every country is plain land.
 
 ## Daily quiz
 `daily/index.html` plays today's entry in `daily/days.js` (by the player's local date; its header
