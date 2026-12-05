@@ -26,12 +26,16 @@ addNames(OMAN, {
 // Chinese names: shown first in Chinese, accepted only in Chinese. 省 (governorate) is optional.
 addNames(OMAN, Object.fromEntries(Object.entries({
   muscat: "马斯喀特", dhofar: "佐法尔", musandam: "穆桑代姆", buraimi: "布赖米", dakhiliyah: "内地",
-  "north-batinah": "北巴提奈", "south-batinah": "南巴提奈", "north-sharqiyah": "北东部", "south-sharqiyah": "南东部",
-  dhahirah: "宰希拉", wusta: "中部",
-}).map(([id, n]) => [id, [n + "省", n]])), "zh");
-// Japanese names: shown first in Japanese, accepted only in Japanese. 県 (governorate) is optional.
+  "north-batinah": "北巴提奈", "south-batinah": "南巴提奈", "north-sharqiyah": "东北", "south-sharqiyah": "东南",
+  dhahirah: ["扎希拉", "宰希拉"], wusta: "中部",
+}).map(([id, n]) => [id, [].concat(n).flatMap((m) => [m + "省", m])])), "zh");
+// Japanese names (as on Japanese Wikipedia): shown first in Japanese, accepted only in Japanese.
+// 行政区 (特別行政区 for four of them) is optional; 県 is accepted too.
 addNames(OMAN, Object.fromEntries(Object.entries({
-  muscat: "マスカット", dhofar: "ズファール", musandam: "ムサンダム", buraimi: "ブライミ", dakhiliyah: "ダーヒリーヤ",
+  muscat: "マスカット", dhofar: ["ドファール", "ズファール"], musandam: "ムサンダム", buraimi: "ブライミ", dakhiliyah: "ダーヒリーヤ",
   "north-batinah": "北バーティナ", "south-batinah": "南バーティナ", "north-sharqiyah": "北シャルキーヤ",
   "south-sharqiyah": "南シャルキーヤ", dhahirah: "ザーヒラ", wusta: "ウスタ",
-}).map(([id, n]) => [id, [n + "県", n]])), "ja");
+}).map(([id, n]) => {
+  const s = ["muscat", "dhofar", "musandam", "buraimi"].includes(id) ? "特別行政区" : "行政区";
+  return [id, [...new Set([].concat(n).flatMap((m) => [m + s, m, m + "行政区", m + "県"]))]];
+})), "ja");

@@ -13,12 +13,12 @@ addNames(OMAN_CAPITALS, {
   dhahirah: "عبري", wusta: "هيما",
 }, "ar", true);
 addNames(OMAN_CAPITALS, {
-  muscat: "马斯喀特", dhofar: "塞拉莱", musandam: "海塞卜", buraimi: "布赖米", dakhiliyah: "尼兹瓦",
-  "north-batinah": "苏哈尔", "south-batinah": "鲁斯塔格", "north-sharqiyah": "伊卜拉", "south-sharqiyah": "苏尔",
+  muscat: "马斯喀特", dhofar: "塞拉莱", musandam: "海塞卜", buraimi: "布赖米", dakhiliyah: ["奈兹瓦", "尼兹瓦"],
+  "north-batinah": "苏哈尔", "south-batinah": ["鲁斯塔克", "鲁斯塔格"], "north-sharqiyah": "伊卜拉", "south-sharqiyah": "苏尔",
   dhahirah: "伊卜里", wusta: "海马",
 }, "zh");
 addNames(OMAN_CAPITALS, {
   muscat: "マスカット", dhofar: "サラーラ", musandam: "ハサブ", buraimi: "ブライミ", dakhiliyah: "ニズワ",
-  "north-batinah": "ソハール", "south-batinah": "ルスタク", "north-sharqiyah": "イブラー", "south-sharqiyah": "スール",
-  dhahirah: "イブリー", wusta: "ハイマ",
+  "north-batinah": ["スハール", "ソハール"], "south-batinah": ["ルスターク", "ルスタク"], "north-sharqiyah": "イブラー", "south-sharqiyah": "スール",
+  dhahirah: "イブリー", wusta: ["ハイマー", "ハイマ"],
 }, "ja");

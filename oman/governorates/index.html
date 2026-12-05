@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Oman: nævn guvernementerne" data-zh="阿曼：说出各省" data-ja="オマーン：県を答える" data-ar="عُمان: سمِّ المحافظات">Oman: name the governorates</title>
+<title data-da="Oman: nævn guvernementerne" data-zh="阿曼：说出各省" data-ja="オマーン：行政区を答える" data-ar="عُمان: سمِّ المحافظات">Oman: name the governorates</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -26,9 +26,9 @@
 const QUIZ = {
   key: "oman-governorates-v1",
   answers: OMAN,
-  prompt: () => t("Which governorate is this?", "Hvilket guvernement er det?", "这是哪个省？", "この県は？", "ما هذه المحافظة؟"),
+  prompt: () => t("Which governorate is this?", "Hvilket guvernement er det?", "这是哪个省？", "この行政区は？", "ما هذه المحافظة؟"),
   label: (id) => OMAN[id][0],
-  winText: (n) => t(`You found all ${n} governorates!`, `Du fandt alle ${n} guvernementer!`, `你找到了全部${n}个省！`, `${n}県をすべて見つけました！`, `وجدت المحافظات الـ${n} كلها!`),
+  winText: (n) => t(`You found all ${n} governorates!`, `Du fandt alle ${n} guvernementer!`, `你找到了全部${n}个省！`, `${n}の行政区をすべて見つけました！`, `وجدت المحافظات الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>
