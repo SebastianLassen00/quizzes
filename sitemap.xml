@@ -3,12 +3,16 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/about/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/africa/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/africa/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/countries/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/flag-map/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/africa/flags/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/asia/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/asia/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/asia/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/asia/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/asia/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/asia/countries/</loc></url>
@@ -24,6 +28,8 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/denmark/kommuner/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/denmark/regions/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/europe/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/europe/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/europe/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/europe/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/europe/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/europe/countries/</loc></url>
@@ -46,12 +52,16 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/japan/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/japan/prefectures/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/countries/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/flag-map/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east-core/flags/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/middle-east/countries/</loc></url>
@@ -62,6 +72,8 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/nordic/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/nordic/regions/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/north-america/countries/</loc></url>
@@ -76,6 +88,8 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/norway/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/norway/counties/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/oceania/countries/</loc></url>
@@ -86,6 +100,8 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/scandinavia/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/scandinavia/regions/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/south-america/countries/</loc></url>
@@ -100,6 +116,8 @@
   <url><loc>https://sebastianlassen00.github.io/quizzes/usa/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/usa/states/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/world/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/world/populous/</loc></url>
+  <url><loc>https://sebastianlassen00.github.io/quizzes/world/largest/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/world/capitals/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/world/cities/</loc></url>
   <url><loc>https://sebastianlassen00.github.io/quizzes/world/countries/</loc></url>

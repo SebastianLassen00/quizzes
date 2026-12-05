@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the ten largest countries of North America by area, in any order.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="North America: the 10 largest countries">
+<meta property="og:description" content="Name the ten largest countries of North America by area, in any order.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Nordamerika: de 10 største lande" data-zh="北美洲：面积最大的10个国家" data-ja="北アメリカ：面積上位10か国" data-ar="أمريكا الشمالية: أكبر 10 دول مساحة">North America: the 10 largest countries</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/list-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script src="../../world/numbers.js"></script>
+<script>
+const NAMES = NORTH_AMERICA;
+const QUIZ = {
+  key: "north-america-largest-v1",
+  answers: topTen(NAMES, COUNTRY_AREA),
+  list: true,
+  value: (id) => COUNTRY_AREA[id],
+  note: t("Total area in km², land and inland water.", "Samlet areal i km², land og indvande.", "总面积（平方千米），含内陆水域。", "総面積（km²、内水面を含む）。", "المساحة الكلية بالكيلومتر المربع، اليابسة والمياه الداخلية."),
+  prompt: () => t("Name the 10 largest countries of North America by area, in any order.", "Nævn de 10 største lande i Nordamerika efter areal, i vilkårlig rækkefølge.", "说出北美洲面积最大的10个国家，顺序不限。", "北アメリカの面積上位10か国を答えてください（順不同）。", "سمِّ أكبر 10 دول مساحةً في أمريكا الشمالية، بأي ترتيب."),
+  label: (id) => NAMES[id][0],
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/list-quiz.js"></script>
+</body>
+</html>

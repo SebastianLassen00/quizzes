@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the ten countries of the Greater Middle East with the most people, in any order.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Greater Middle East: the 10 most populous countries">
+<meta property="og:description" content="Name the ten countries of the Greater Middle East with the most people, in any order.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Det store Mellemøsten: de 10 folkerigeste lande" data-zh="大中东：人口最多的10个国家" data-ja="拡大中東：人口上位10か国" data-ar="الشرق الأوسط الكبير: أكثر 10 دول سكانًا">Greater Middle East: the 10 most populous countries</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/list-quiz.css">
+</head>
+<body>
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../middle-east.js"></script>
+<script src="../../world/numbers.js"></script>
+<script>
+const NAMES = MIDDLE_EAST;
+const QUIZ = {
+  key: "middle-east-populous-v1",
+  answers: topTen(NAMES, COUNTRY_POP),
+  list: true,
+  value: (id) => COUNTRY_POP[id],
+  note: t("Population in 2025, from the World Bank.", "Folketal i 2025, fra Verdensbanken.", "2025年人口，数据来自世界银行。", "2025年の人口（世界銀行）。", "عدد السكان في 2025، من البنك الدولي."),
+  prompt: () => t("Name the 10 most populous countries of the Greater Middle East, in any order.", "Nævn de 10 folkerigeste lande i Det store Mellemøsten, i vilkårlig rækkefølge.", "说出大中东人口最多的10个国家，顺序不限。", "拡大中東の人口上位10か国を答えてください（順不同）。", "سمِّ أكثر 10 دول سكانًا في الشرق الأوسط الكبير، بأي ترتيب."),
+  label: (id) => NAMES[id][0],
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/list-quiz.js"></script>
+</body>
+</html>

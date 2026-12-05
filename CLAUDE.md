@@ -131,6 +131,10 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `shared/list-quiz.js` + `.css`, is quiz-core's list mode (`QUIZ.list`): no place is asked for,
   and any open answer typed fills in its row with its number. The names and populations are in
   `<country>/cities.js`, whose header says where the numbers come from and what counts as a city.
+- `populous/` and `largest/` (the world, each continent and both Middle Easts): name the ten countries
+  with the most people or the largest area, in the list game. The numbers are in `world/numbers.js`
+  (written by `tools/country-numbers.mjs`, whose header says why area isn't the World Bank's), and
+  `topTen()` there picks a page's answers from its names object.
 
 ## Daily quiz
 `daily/index.html` plays today's entry in `daily/days.js` (by the player's local date; its header
