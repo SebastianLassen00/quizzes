@@ -53,7 +53,9 @@
 //   counter() the counter's text (default: "found / total")
 //   reveal(id) whether Show answers fills in this open one (default: all of them)
 //   result()  { won, title, line, share: [score, squares] } for the end screen and Share; or
-//             shareLines: [lines] instead of share, when the game says it all in words (route)
+//             lines: [summary, stats] instead of line (the end screen then shows them as they are,
+//             no time or mistakes added), and shareLines: [lines] instead of share, when the game
+//             says it all in words (route)
 //   hint()    list mode: the hint's text for where the game is now. A 💡 Hint button appears
 //             after a wrong guess; tapping it puts the hint in place of the prompt until the
 //             next right answer. Hints used are saved and counted (end screen, Share).
@@ -284,7 +286,7 @@ function useHint() {
 function duration() {
   const s = Math.round(((state.end || Date.now()) - state.start) / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
-  return (h ? `${h} ${t("h", "t", "小时", "時間")} ` : "") + `${m} min ${sec} s`;
+  return (h ? `${h} ${t("h", "t", "小时", "時間")} ` : "") + (h || m ? `${m} min ` : "") + `${sec} s`;
 }
 function end() {
   if (!state.end) { state.end = Date.now(); save(); }
@@ -293,7 +295,10 @@ function end() {
 function showEnd() {
   const n = state.found.length, r = QUIZ.result && QUIZ.result(), all = r ? r.won : n === TOTAL;
   $("wintitle").textContent = r ? r.title : all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`, `你答出了${TOTAL}个中的${n}个`, `${TOTAL}個中${n}個正解`);
-  $("wintime").textContent = (r ? r.line + " · " : "") + (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：") : t("Time: ", "Tid: ", "用时：", "タイム：")) + duration() + " · " + mistakes();
+  $("wintime").textContent = r && r.lines ? r.lines[0]
+    : (r ? r.line + " · " : "") + (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：") : t("Time: ", "Tid: ", "用时：", "タイム：")) + duration() + " · " + mistakes();
+  $("winstats").textContent = r && r.lines ? r.lines.slice(1).join(" · ") : "";
+  $("winstats").hidden = !$("winstats").textContent;
   $("reveal").textContent = all || state.shown ? t("Close", "Luk", "关闭", "閉じる") : t("Show answers", "Vis svarene", "显示答案", "答えを見る");
   $("win").hidden = false;
 }
@@ -350,6 +355,7 @@ function initQuiz(h = {}) {
 <div id="win" hidden><div>
   <h2 id="wintitle"></h2>
   <p id="wintime"></p>
+  <p id="winstats" hidden></p>
   <p class="row"><button id="share">${t("Share", "Del", "分享", "シェア")}</button><button id="reveal"></button></p>
   ${ONCE ? "" : `<button id="again">${t("Play again", "Spil igen", "再玩一次", "もう一度")}</button>`}
 </div></div>

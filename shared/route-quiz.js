@@ -108,12 +108,20 @@ Object.assign(QUIZ, {
     return {
       won,
       title: perfect ? t("The shortest route, no mistakes!", "Den korteste rute, uden fejl!", "最短路线，零失误！", "最短ルート、ミスなし！")
+        : won && n <= MIN ? t("The shortest route!", "Den korteste rute!", "最短路线！", "最短ルート！")
         : won ? t("You got there!", "Du nåede frem!", "你到达了！", "到着しました！")
         : t("You didn't get there", "Du nåede ikke frem", "你没有到达", "到着できませんでした"),
-      line: n === 1 ? t(`1 country named, the shortest route needs ${MIN}`, `1 land nævnt, den korteste rute kræver ${MIN}`,
-        `说出了1个国家，最短路线需要${MIN}个`, `1か国を回答、最短ルートは${MIN}か国`)
-        : t(`${n} countries named, the shortest route needs ${MIN}`, `${n} lande nævnt, den korteste rute kræver ${MIN}`,
-        `说出了${n}个国家，最短路线需要${MIN}个`, `${n}か国を回答、最短ルートは${MIN}か国`),
+      // The end screen: the route in a few words, then the time, and mistakes and hints if any
+      // (a perfect title has said there were none).
+      lines: [
+        won && n <= MIN ? t(`${countries(n)}, the fewest possible`, `${countries(n)}, det færrest mulige`,
+          `${countries(n)}，已是最少`, `${countries(n)}（最少）`)
+        : won ? t(`${countries(n)}, ${n - MIN} more than the shortest`, `${countries(n)}, ${n - MIN} flere end den korteste`,
+          `${countries(n)}，比最短路线多${n - MIN}个`, `${countries(n)}、最短より${n - MIN}か国多い`)
+        : t(`${countries(n)} named, the shortest needs ${MIN}`, `${countries(n)} nævnt, den korteste kræver ${MIN}`,
+          `说出了${countries(n)}，最短路线需要${MIN}个`, `${countries(n)}を回答、最短は${MIN}か国`),
+        state.wrong ? `${duration()} · ${mistakes()}` : duration(),
+      ],
       // In words, one line for the route and one for the rest, e.g.
       //   ✅ 15 countries, 7 more than the shortest (8)
       //   ❌ 16 wrong · 💡 1 hint · ⏱ 4 min 20 s
