@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Sydamerika: nævn hovedstæderne" data-zh="南美洲：说出首都" data-ja="南アメリカ：首都を答える">South America: name the capitals</title>
+<title data-da="Sydamerika: nævn hovedstæderne" data-zh="南美洲：说出首都" data-ja="南アメリカ：首都を答える" data-ar="أمريكا الجنوبية: سمِّ العواصم">South America: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -27,9 +27,9 @@
 const QUIZ = {
   key: "south-america-capitals-v1",
   answers: SOUTH_AMERICA_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${SOUTH_AMERICA[id][0]}?`, `Hvad er hovedstaden i ${SOUTH_AMERICA[id][0]}?`, `${SOUTH_AMERICA[id][0]}的首都是哪里？`, `${SOUTH_AMERICA[id][0]}の首都は？`),
+  prompt: (id) => t(`What is the capital of ${SOUTH_AMERICA[id][0]}?`, `Hvad er hovedstaden i ${SOUTH_AMERICA[id][0]}?`, `${SOUTH_AMERICA[id][0]}的首都是哪里？`, `${SOUTH_AMERICA[id][0]}の首都は？`, `ما عاصمة ${SOUTH_AMERICA[id][0]}؟`),
   label: (id) => `${QUIZ.answers[id][0]} (${SOUTH_AMERICA[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`, `سمّيت العواصم الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>

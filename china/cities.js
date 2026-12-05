@@ -20,7 +20,7 @@ const CHINA_CITIES = {
 const CHINA_CITY_DETAIL = {
   chongqing: t("its urban area only: the whole municipality has about 32 million",
     "kun byområdet: hele storbyen har omkring 32 millioner",
-    "仅城区：整个直辖市约有3200万人", "市街地のみ：直轄市全体では約3200万人"),
+    "仅城区：整个直辖市约有3200万人", "市街地のみ：直轄市全体では約3200万人", "منطقتها الحضرية فقط: البلدية كلها نحو 32 مليونًا"),
 };
 const CHINA_CITY_POP = {
   shanghai: 21909814, beijing: 18960744, shenzhen: 17444609, guangzhou: 16096724, chengdu: 13568357,

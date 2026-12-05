@@ -18,8 +18,8 @@ const EUROPE_CITIES = {
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const EUROPE_CITY_DETAIL = {
-  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus", "博斯普鲁斯海峡两岸", "ボスポラス海峡の両岸"),
-  paris: t("with all its suburbs", "med alle forstæderne", "含所有郊区", "郊外をすべて含む"),
+  istanbul: t("both sides of the Bosporus", "begge sider af Bosporus", "博斯普鲁斯海峡两岸", "ボスポラス海峡の両岸", "على ضفتي البوسفور"),
+  paris: t("with all its suburbs", "med alle forstæderne", "含所有郊区", "郊外をすべて含む", "مع كل ضواحيها"),
 };
 const EUROPE_CITY_POP = {
   istanbul: 15014763, moscow: 14524753, london: 10416420, paris: 9381921, madrid: 5583601,

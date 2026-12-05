@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Mellemøsten: nævn hovedstæderne" data-zh="中东：说出首都" data-ja="中東：首都を答える">Middle East: name the capitals</title>
+<title data-da="Mellemøsten: nævn hovedstæderne" data-zh="中东：说出首都" data-ja="中東：首都を答える" data-ar="الشرق الأوسط: سمِّ العواصم">Middle East: name the capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -31,9 +31,9 @@
 const QUIZ = {
   key: "middle-east-core-capitals-v1",
   answers: meCore(MIDDLE_EAST_CAPITALS),
-  prompt: (id) => t(`What is the capital of ${middleEastName(id)}?`, `Hvad er hovedstaden i ${middleEastName(id)}?`, `${middleEastName(id)}的首都是哪里？`, `${middleEastName(id)}の首都は？`),
+  prompt: (id) => t(`What is the capital of ${middleEastName(id)}?`, `Hvad er hovedstaden i ${middleEastName(id)}?`, `${middleEastName(id)}的首都是哪里？`, `${middleEastName(id)}の首都は？`, `ما عاصمة ${middleEastName(id)}؟`),
   label: (id) => `${QUIZ.answers[id][0]} (${MIDDLE_EAST[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedstæder!`, `你说出了全部${n}个首都！`, `${n}の首都をすべて答えました！`, `سمّيت العواصم الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>

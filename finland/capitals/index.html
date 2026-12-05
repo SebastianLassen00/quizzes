@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Finland: nævn regionernes hovedbyer" data-zh="芬兰：说出各区首府" data-ja="フィンランド：県都を答える">Finland: name the regional capitals</title>
+<title data-da="Finland: nævn regionernes hovedbyer" data-zh="芬兰：说出各区首府" data-ja="フィンランド：県都を答える" data-ar="فنلندا: سمِّ عواصم المناطق">Finland: name the regional capitals</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -27,9 +27,9 @@
 const QUIZ = {
   key: "finland-capitals-v1",
   answers: FINLAND_CAPITALS,
-  prompt: (id) => t(`What is the capital of ${FINLAND[id][0]}?`, `Hvad er hovedbyen i ${FINLAND[id][0]}?`, `${FINLAND[id][0]}的首府是哪里？`, `${FINLAND[id][0]}の県都は？`),
+  prompt: (id) => t(`What is the capital of ${FINLAND[id][0]}?`, `Hvad er hovedbyen i ${FINLAND[id][0]}?`, `${FINLAND[id][0]}的首府是哪里？`, `${FINLAND[id][0]}の県都は？`, `ما عاصمة ${FINLAND[id][0]}؟`),
   label: (id) => `${QUIZ.answers[id][0]} (${FINLAND[id][0]})`,
-  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedbyer!`, `你说出了全部${n}个首府！`, `${n}の県都をすべて答えました！`),
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedbyer!`, `你说出了全部${n}个首府！`, `${n}の県都をすべて答えました！`, `سمّيت العواصم الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>

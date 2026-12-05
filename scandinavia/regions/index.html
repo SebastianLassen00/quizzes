@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Skandinavien: nævn regionerne, lenene og fylkerne" data-zh="斯堪的纳维亚：说出各大区、省和郡" data-ja="スカンディナヴィア：地域と県を答える">Scandinavia: name the regions and counties</title>
+<title data-da="Skandinavien: nævn regionerne, lenene og fylkerne" data-zh="斯堪的纳维亚：说出各大区、省和郡" data-ja="スカンディナヴィア：地域と県を答える" data-ar="إسكندنافيا: سمِّ المناطق والمقاطعات">Scandinavia: name the regions and counties</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -32,9 +32,9 @@
 const QUIZ = {
   key: "scandinavia-regions-v1",
   answers: SCANDINAVIA,
-  prompt: () => t("Which region or county is this?", "Hvilket område er det?", "这是哪个地区？", "この地域は？"),
+  prompt: () => t("Which region or county is this?", "Hvilket område er det?", "这是哪个地区？", "この地域は？", "ما هذه المنطقة أو المقاطعة؟"),
   label: (id) => `${SCANDINAVIA[id][0]} (${scandinaviaCountry(id)})`,
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}すべて見つけました！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}すべて見つけました！`, `وجدتها كلها (${n})!`),
 };
 </script>
 <script src="../map.js"></script>

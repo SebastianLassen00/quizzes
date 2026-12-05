@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Mellemøsten: genkend lande ud fra deres flag" data-zh="中东：从国旗认国家" data-ja="中東：国旗から国を当てる">Middle East: recognize countries from flags</title>
+<title data-da="Mellemøsten: genkend lande ud fra deres flag" data-zh="中东：从国旗认国家" data-ja="中東：国旗から国を当てる" data-ar="الشرق الأوسط: تعرّف على الدول من أعلامها">Middle East: recognize countries from flags</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
@@ -33,9 +33,9 @@ const QUIZ = {
   key: "middle-east-core-flags-v1",
   answers: meCore(MIDDLE_EAST),
   flag: middleEastFlag,
-  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?", "这是哪个国家的国旗？", "どの国の国旗？"),
+  prompt: () => t("Which country's flag is this?", "Hvilket lands flag er det?", "这是哪个国家的国旗？", "どの国の国旗？", "علم أي دولة هذا؟"),
   label: (id) => MIDDLE_EAST[id][0],
-  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面国旗！`, `${n}の国旗をすべて当てました！`),
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面国旗！`, `${n}の国旗をすべて当てました！`, `تعرّفت على الأعلام الـ${n} كلها!`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

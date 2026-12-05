@@ -62,3 +62,20 @@ addNames(EUROPE, {
   slovenia: "スロベニア", spain: "スペイン", sweden: "スウェーデン", switzerland: "スイス", turkey: "トルコ",
   ukraine: "ウクライナ", uk: ["イギリス", "英国"], vatican: ["バチカン", "バチカン市国"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(EUROPE, {
+  albania: "ألبانيا", andorra: "أندورا", armenia: "أرمينيا", austria: "النمسا",
+  azerbaijan: "أذربيجان", belarus: ["بيلاروسيا", "روسيا البيضاء"], belgium: "بلجيكا",
+  bosnia: ["البوسنة والهرسك", "البوسنة"], bulgaria: "بلغاريا", croatia: "كرواتيا", cyprus: "قبرص",
+  czechia: ["التشيك", "جمهورية التشيك"], denmark: "الدنمارك", estonia: "إستونيا", finland: "فنلندا",
+  france: "فرنسا", georgia: "جورجيا", germany: "ألمانيا", greece: "اليونان", hungary: "المجر",
+  iceland: "آيسلندا", ireland: ["أيرلندا", "إيرلندا"], italy: "إيطاليا", kosovo: "كوسوفو",
+  latvia: "لاتفيا", liechtenstein: "ليختنشتاين", lithuania: "ليتوانيا", luxembourg: "لوكسمبورغ",
+  malta: "مالطا", moldova: "مولدوفا", monaco: "موناكو", montenegro: "الجبل الأسود",
+  netherlands: ["هولندا", "نذرلاند"], macedonia: ["مقدونيا الشمالية", "مقدونيا"], norway: "النرويج",
+  poland: "بولندا", portugal: "البرتغال", romania: "رومانيا", russia: "روسيا",
+  sanmarino: "سان مارينو", serbia: "صربيا", slovakia: "سلوفاكيا", slovenia: "سلوفينيا",
+  spain: "إسبانيا", sweden: "السويد", switzerland: "سويسرا", turkey: "تركيا", ukraine: "أوكرانيا",
+  uk: ["المملكة المتحدة", "بريطانيا"], vatican: ["الفاتيكان", "مدينة الفاتيكان"],
+}, "ar");

@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Danmark: nævn kommunerne" data-zh="丹麦：说出市镇" data-ja="デンマーク：自治体を答える">Denmark: name the municipalities</title>
+<title data-da="Danmark: nævn kommunerne" data-zh="丹麦：说出市镇" data-ja="デンマーク：自治体を答える" data-ar="الدنمارك: سمِّ البلديات">Denmark: name the municipalities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -29,9 +29,9 @@ const QUIZ = {
   // fewer, so it must be exact: no typo tolerance between codes.
   answers: Object.fromEntries(Object.entries(DK_KOMMUNER).map(([id, names]) =>
     [id, [...names, DK_KOMMUNE_CODES[id], DK_KOMMUNE_CODES[id].replace(/^0/, "")]])),
-  prompt: () => t("Which municipality (kommune) is this?", "Hvilken kommune er det?", "这是哪个市镇（kommune）？", "この自治体（コムーネ）は？"),
+  prompt: () => t("Which municipality (kommune) is this?", "Hvilken kommune er det?", "这是哪个市镇（kommune）？", "この自治体（コムーネ）は？", "ما هذه البلدية (kommune)؟"),
   label: (id) => `${DK_KOMMUNER[id][0]} (${DK_KOMMUNE_CODES[id]})`,
-  winText: (n) => t(`You found all ${n} municipalities!`, `Du fandt alle ${n} kommuner!`, `你找到了全部${n}个市镇！`, `${n}の自治体をすべて見つけました！`),
+  winText: (n) => t(`You found all ${n} municipalities!`, `Du fandt alle ${n} kommuner!`, `你找到了全部${n}个市镇！`, `${n}の自治体をすべて見つけました！`, `وجدت البلديات الـ${n} كلها!`),
 };
 </script>
 <script src="../map-kommuner.js"></script>

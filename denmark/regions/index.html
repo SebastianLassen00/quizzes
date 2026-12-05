@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Danmark: nævn regionerne" data-zh="丹麦：说出大区" data-ja="デンマーク：地域を答える">Denmark: name the regions</title>
+<title data-da="Danmark: nævn regionerne" data-zh="丹麦：说出大区" data-ja="デンマーク：地域を答える" data-ar="الدنمارك: سمِّ المناطق">Denmark: name the regions</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -26,9 +26,9 @@
 const QUIZ = {
   key: "denmark-regions-v1",
   answers: DK_REGIONS,
-  prompt: () => t("Which region is this?", "Hvilken region er det?", "这是哪个大区？", "この地域は？"),
+  prompt: () => t("Which region is this?", "Hvilken region er det?", "这是哪个大区？", "この地域は？", "ما هذه المنطقة؟"),
   label: (id) => DK_REGIONS[id][0],
-  winText: (n) => t(`You found all ${n} regions!`, `Du fandt alle ${n} regioner!`, `你找到了全部${n}个大区！`, `${n}の地域をすべて見つけました！`),
+  winText: (n) => t(`You found all ${n} regions!`, `Du fandt alle ${n} regioner!`, `你找到了全部${n}个大区！`, `${n}の地域をすべて見つけました！`, `وجدت المناطق الـ${n} كلها!`),
 };
 </script>
 <script src="../map-regions.js"></script>

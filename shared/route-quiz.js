@@ -76,7 +76,7 @@ function bestNext() {
   return best;
 }
 
-const countries = (n) => n === 1 ? t("1 country", "1 land", "1个国家", "1か国") : t(`${n} countries`, `${n} lande`, `${n}个国家`, `${n}か国`);
+const countries = (n) => n === 1 ? t("1 country", "1 land", "1个国家", "1か国", "دولة واحدة") : t(`${n} countries`, `${n} lande`, `${n}个国家`, `${n}か国`, `${n} دول`);
 
 Object.assign(QUIZ, {
   given: [ROUTE.from, ROUTE.to],
@@ -88,38 +88,38 @@ Object.assign(QUIZ, {
   again: (id) => enters(id).length > 0,
   partOn: (part) => reached().includes(part),
   notAllowed: (id) => t(`${QUIZ.label(id)} doesn't border your route`, `${QUIZ.label(id)} grænser ikke op til din rute`,
-    `${QUIZ.label(id)}与你的路线不接壤`, `${QUIZ.label(id)}はあなたのルートと接していません`),
+    `${QUIZ.label(id)}与你的路线不接壤`, `${QUIZ.label(id)}はあなたのルートと接していません`, `${QUIZ.label(id)} لا تجاور طريقك`),
   // A country whose main part you haven't reached (Kaliningrad but not the rest of Russia) says so.
   // A far-off piece (French Guiana) doesn't matter.
   okText: (id) => {
     return !(id in BORDERS) || reached().includes(id) ? QUIZ.label(id)
       : t(`${QUIZ.label(id)}, only the part next to your route`, `${QUIZ.label(id)}, kun den del, der grænser op til din rute`,
-        `${QUIZ.label(id)}，仅与你路线相邻的部分`, `${QUIZ.label(id)}（ルートに接する部分のみ）`);
+        `${QUIZ.label(id)}，仅与你路线相邻的部分`, `${QUIZ.label(id)}（ルートに接する部分のみ）`, `${QUIZ.label(id)}، الجزء المجاور لطريقك فقط`);
   },
-  counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`),
+  counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`, `${state.found.length} مُسمّاة`),
   reveal: (id) => !QUIZ.done() && BEST.includes(id), // once you're there, your own route stands
   hint: () => {
-    const id = bestNext(), letter = [...QUIZ.label(id)][0].toUpperCase();
+    const id = bestNext(), letter = [...QUIZ.label(id).replace(/^ال(?=\S{2})/, "")][0].toUpperCase(); // Arabic: after "al-"
     return t(`Hint: a country starting with ${letter}`, `Hint: et land, der starter med ${letter}`,
-      `提示：一个以“${letter}”开头的国家`, `ヒント：「${letter}」で始まる国`);
+      `提示：一个以“${letter}”开头的国家`, `ヒント：「${letter}」で始まる国`, `تلميح: دولة تبدأ بحرف ${letter}`);
   },
   result: () => {
     const won = QUIZ.done(), n = state.found.length, perfect = won && n === MIN && !state.wrong;
     return {
       won,
-      title: perfect ? t("The shortest route, no mistakes!", "Den korteste rute, uden fejl!", "最短路线，零失误！", "最短ルート、ミスなし！")
-        : won && n <= MIN ? t("The shortest route!", "Den korteste rute!", "最短路线！", "最短ルート！")
-        : won ? t("You got there!", "Du nåede frem!", "你到达了！", "到着しました！")
-        : t("You didn't get there", "Du nåede ikke frem", "你没有到达", "到着できませんでした"),
+      title: perfect ? t("The shortest route, no mistakes!", "Den korteste rute, uden fejl!", "最短路线，零失误！", "最短ルート、ミスなし！", "أقصر طريق، بلا أخطاء!")
+        : won && n <= MIN ? t("The shortest route!", "Den korteste rute!", "最短路线！", "最短ルート！", "أقصر طريق!")
+        : won ? t("You got there!", "Du nåede frem!", "你到达了！", "到着しました！", "وصلت!")
+        : t("You didn't get there", "Du nåede ikke frem", "你没有到达", "到着できませんでした", "لم تصل"),
       // The end screen: the route in a few words, then the time, and mistakes and hints if any
       // (a perfect title has said there were none).
       lines: [
         won && n <= MIN ? t(`${countries(n)}, the fewest possible`, `${countries(n)}, det færrest mulige`,
-          `${countries(n)}，已是最少`, `${countries(n)}（最少）`)
+          `${countries(n)}，已是最少`, `${countries(n)}（最少）`, `${countries(n)}، أقل عدد ممكن`)
         : won ? t(`${countries(n)}, ${n - MIN} more than the shortest`, `${countries(n)}, ${n - MIN} flere end den korteste`,
-          `${countries(n)}，比最短路线多${n - MIN}个`, `${countries(n)}、最短より${n - MIN}か国多い`)
+          `${countries(n)}，比最短路线多${n - MIN}个`, `${countries(n)}、最短より${n - MIN}か国多い`, `${countries(n)}، بزيادة ${n - MIN} عن الأقصر`)
         : t(`${countries(n)} named, the shortest needs ${MIN}`, `${countries(n)} nævnt, den korteste kræver ${MIN}`,
-          `说出了${countries(n)}，最短路线需要${MIN}个`, `${countries(n)}を回答、最短は${MIN}か国`),
+          `说出了${countries(n)}，最短路线需要${MIN}个`, `${countries(n)}を回答、最短は${MIN}か国`, `سمّيت ${countries(n)}، والأقصر يحتاج ${MIN}`),
         state.wrong ? `${duration()} · ${mistakes()}` : duration(),
       ],
       // In words, one line for the route and one for the rest, e.g.
@@ -127,17 +127,17 @@ Object.assign(QUIZ, {
       //   ❌ 16 wrong · 💡 1 hint · ⏱ 4 min 20 s
       shareLines: [
         perfect ? "🏆 " + t(`Shortest route: ${countries(n)}, no mistakes`, `Korteste rute: ${countries(n)}, ingen fejl`,
-          `最短路线：${countries(n)}，零失误`, `最短ルート：${countries(n)}、ミスなし`)
+          `最短路线：${countries(n)}，零失误`, `最短ルート：${countries(n)}、ミスなし`, `أقصر طريق: ${countries(n)}، بلا أخطاء`)
         : won && n <= MIN ? "✅ " + t(`Shortest route: ${countries(n)}`, `Korteste rute: ${countries(n)}`,
-          `最短路线：${countries(n)}`, `最短ルート：${countries(n)}`)
+          `最短路线：${countries(n)}`, `最短ルート：${countries(n)}`, `أقصر طريق: ${countries(n)}`)
         : won ? "✅ " + t(`${countries(n)}, ${n - MIN} more than the shortest (${MIN})`, `${countries(n)}, ${n - MIN} flere end den korteste (${MIN})`,
-          `${countries(n)}，比最短路线（${MIN}个）多${n - MIN}个`, `${countries(n)}、最短（${MIN}か国）より${n - MIN}か国多い`)
+          `${countries(n)}，比最短路线（${MIN}个）多${n - MIN}个`, `${countries(n)}、最短（${MIN}か国）より${n - MIN}か国多い`, `${countries(n)}، بزيادة ${n - MIN} عن الأقصر (${MIN})`)
         : "🛑 " + t(`Didn't get there: ${countries(n)} named, the shortest needs ${MIN}`,
           `Nåede ikke frem: ${countries(n)} nævnt, den korteste kræver ${MIN}`,
-          `没有到达：说出了${countries(n)}，最短路线需要${MIN}个`, `到着できず：${countries(n)}を回答、最短は${MIN}か国`),
-        [`❌ ${t(`${state.wrong || 0} wrong`, `${state.wrong || 0} forkerte`, `错${state.wrong || 0}次`, `ミス${state.wrong || 0}回`)}`,
-          ...(state.hints ? [`💡 ${state.hints === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回")
-            : t(`${state.hints} hints`, `${state.hints} hints`, `提示${state.hints}次`, `ヒント${state.hints}回`)}`] : []),
+          `没有到达：说出了${countries(n)}，最短路线需要${MIN}个`, `到着できず：${countries(n)}を回答、最短は${MIN}か国`, `لم تصل: سمّيت ${countries(n)}، والأقصر يحتاج ${MIN}`),
+        [`❌ ${t(`${state.wrong || 0} wrong`, `${state.wrong || 0} forkerte`, `错${state.wrong || 0}次`, `ミス${state.wrong || 0}回`, `${state.wrong || 0} خاطئة`)}`,
+          ...(state.hints ? [`💡 ${state.hints === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回", "تلميح واحد")
+            : t(`${state.hints} hints`, `${state.hints} hints`, `提示${state.hints}次`, `ヒント${state.hints}回`, `${state.hints} تلميحات`)}`] : []),
           `⏱ ${duration()}`].join(" · "),
       ],
     };

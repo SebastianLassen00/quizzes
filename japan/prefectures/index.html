@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Japan: nævn præfekturerne" data-zh="日本：说出都道府县" data-ja="日本：都道府県を答える">Japan: name the prefectures</title>
+<title data-da="Japan: nævn præfekturerne" data-zh="日本：说出都道府县" data-ja="日本：都道府県を答える" data-ar="اليابان: سمِّ المحافظات">Japan: name the prefectures</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -27,9 +27,9 @@
 const QUIZ = {
   key: "japan-prefectures-v1",
   answers: JAPAN,
-  prompt: () => t("Which prefecture is this?", "Hvilket præfektur er det?", "这是哪个都道府县？", "この都道府県は？"),
+  prompt: () => t("Which prefecture is this?", "Hvilket præfektur er det?", "这是哪个都道府县？", "この都道府県は？", "ما هذه المحافظة؟"),
   label: (id) => JAPAN[id][0],
-  winText: (n) => t(`You found all ${n} prefectures!`, `Du fandt alle ${n} præfekturer!`, `你找到了全部${n}个都道府县！`, `${n}都道府県をすべて見つけました！`),
+  winText: (n) => t(`You found all ${n} prefectures!`, `Du fandt alle ${n} præfekturer!`, `你找到了全部${n}个都道府县！`, `${n}都道府県をすべて見つけました！`, `وجدت المحافظات الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>

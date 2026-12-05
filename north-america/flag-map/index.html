@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Nordamerika: find landet ud fra dets flag" data-zh="北美洲：根据国旗找国家" data-ja="北アメリカ：国旗から国を探す">North America: find the country from its flag</title>
+<title data-da="Nordamerika: find landet ud fra dets flag" data-zh="北美洲：根据国旗找国家" data-ja="北アメリカ：国旗から国を探す" data-ar="أمريكا الشمالية: اعثر على الدولة من علمها">North America: find the country from its flag</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -29,9 +29,9 @@ const QUIZ = {
   answers: NORTH_AMERICA,
   find: true, // tap the country instead of typing
   flag: (id) => `../flag-svg/${id}.svg`,
-  prompt: () => t("Where is this flag's country?", "Hvor ligger landet med dette flag?", "这面国旗的国家在哪里？", "この国旗の国はどこ？"),
+  prompt: () => t("Where is this flag's country?", "Hvor ligger landet med dette flag?", "这面国旗的国家在哪里？", "この国旗の国はどこ？", "أين دولة هذا العلم؟"),
   label: (id) => NORTH_AMERICA[id][0],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`, `وجدتها كلها (${n})!`),
 };
 </script>
 <script src="../map.js"></script>

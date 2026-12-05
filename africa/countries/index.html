@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Afrika: nævn landene" data-zh="非洲：说出国家" data-ja="アフリカ：国を答える">Africa: name the countries</title>
+<title data-da="Afrika: nævn landene" data-zh="非洲：说出国家" data-ja="アフリカ：国を答える" data-ar="أفريقيا: سمِّ الدول">Africa: name the countries</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -26,9 +26,9 @@
 const QUIZ = {
   key: "africa-countries-v1",
   answers: AFRICA,
-  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？", "この国は？"),
+  prompt: () => t("Which country is this?", "Hvilket land er det?", "这是哪个国家？", "この国は？", "ما هذه الدولة؟"),
   label: (id) => AFRICA[id][0],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`, `وجدتها كلها (${n})!`),
 };
 </script>
 <script src="../map.js"></script>

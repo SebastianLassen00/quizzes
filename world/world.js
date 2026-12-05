@@ -24,9 +24,9 @@ const worldFlag = (id) => `../../${regionOf(id).dir}/flag-svg/${id}.svg`;
 // switches to the next view.
 const CORE = "../../shared/quiz-core.js";
 const WORLD_VIEWS = [
-  { id: "equal-earth", label: t("Equal Earth map", "Equal Earth-kort", "等面积地图", "イコールアース図法"), scripts: ["../map.js", CORE, "../../shared/map-quiz.js"] },
-  { id: "mercator", label: t("Mercator map", "Mercator-kort", "墨卡托地图", "メルカトル図法"), scripts: ["../map-mercator.js", CORE, "../../shared/map-quiz.js"] },
-  { id: "globe", label: t("Globe", "Globus", "地球仪", "地球儀"), css: "../../shared/globe-quiz.css",
+  { id: "equal-earth", label: t("Equal Earth map", "Equal Earth-kort", "等面积地图", "イコールアース図法", "خريطة Equal Earth"), scripts: ["../map.js", CORE, "../../shared/map-quiz.js"] },
+  { id: "mercator", label: t("Mercator map", "Mercator-kort", "墨卡托地图", "メルカトル図法", "خريطة مركاتور"), scripts: ["../map-mercator.js", CORE, "../../shared/map-quiz.js"] },
+  { id: "globe", label: t("Globe", "Globus", "地球仪", "地球儀", "الكرة الأرضية"), css: "../../shared/globe-quiz.css",
     scripts: ["../globe.js", "../../shared/vendor/d3-array.min.js", "../../shared/vendor/d3-geo.min.js",
               CORE, "../../shared/globe-quiz.js"] },
 ];

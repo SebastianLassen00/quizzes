@@ -23,7 +23,7 @@ const ICELAND_CITY_POP = {
 const ICELAND_CITY_DETAIL = {
   reykjavik: t("Reykjavík with Kópavogur, Hafnarfjörður, Garðabær, Mosfellsbær and Seltjarnarnes",
     "Reykjavík med Kópavogur, Hafnarfjörður, Garðabær, Mosfellsbær og Seltjarnarnes",
-    "雷克雅未克及首都地区的其他城镇", "レイキャヴィークと首都地方のほかの町"),
+    "雷克雅未克及首都地区的其他城镇", "レイキャヴィークと首都地方のほかの町", "ريكيافيك مع كوبافوغور وهافنارفيوردور وغاردابير وموسفيلسبير وسلتيارنارنس"),
 };
 // Danish names (see shared/lang.js): shown first in Danish, accepted only in Danish.
 addNames(ICELAND_CITIES, { keflavik: "Keflavík og Njarðvík", vestmannaeyjar: "Vestmannaøerne" });

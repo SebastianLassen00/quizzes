@@ -55,7 +55,7 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #ask .cluerow p { flex: 1; margin: 0; }
 #clock { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 #clock.low { color: var(--bad); }
-#delta { min-width: 2.2em; text-align: right; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#delta { min-width: 2.2em; text-align: end; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
 #delta.on { opacity: 1; }
 #delta.gain { color: var(--found); }
 #delta.loss { color: var(--bad); }

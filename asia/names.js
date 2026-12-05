@@ -58,3 +58,26 @@ addNames(ASIA, {
   turkmenistan: "トルクメニスタン", uae: "アラブ首長国連邦", uzbekistan: "ウズベキスタン", vietnam: "ベトナム",
   yemen: "イエメン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(ASIA, {
+  afghanistan: "أفغانستان", armenia: "أرمينيا", azerbaijan: "أذربيجان", bahrain: "البحرين",
+  bangladesh: "بنغلاديش", bhutan: "بوتان", brunei: "بروناي", cambodia: "كمبوديا", china: "الصين",
+  cyprus: "قبرص", georgia: "جورجيا", india: "الهند", indonesia: "إندونيسيا", iran: "إيران",
+  iraq: "العراق", israel: "إسرائيل", japan: "اليابان", jordan: "الأردن", kazakhstan: "كازاخستان",
+  kuwait: "الكويت", kyrgyzstan: ["قيرغيزستان", "قرغيزستان"], laos: "لاوس", lebanon: "لبنان",
+  malaysia: "ماليزيا", maldives: "جزر المالديف", mongolia: "منغوليا", myanmar: ["ميانمار", "بورما"],
+  nepal: "نيبال", northkorea: "كوريا الشمالية", oman: ["عُمان", "سلطنة عمان"], pakistan: "باكستان",
+  palestine: "فلسطين", philippines: "الفلبين", qatar: "قطر", russia: "روسيا",
+  saudiarabia: ["السعودية", "المملكة العربية السعودية"], singapore: "سنغافورة",
+  southkorea: "كوريا الجنوبية", srilanka: "سريلانكا", syria: ["سوريا", "سورية"], taiwan: "تايوان",
+  tajikistan: "طاجيكستان", thailand: "تايلاند", timorleste: "تيمور الشرقية", turkey: "تركيا",
+  turkmenistan: "تركمانستان", uae: ["الإمارات", "الإمارات العربية المتحدة"], uzbekistan: "أوزبكستان",
+  vietnam: "فيتنام", yemen: "اليمن",
+}, "ar");
+addNames(ASIA, {
+  bahrain: "البحرين", iraq: "العراق", jordan: "الأردن", kuwait: "الكويت", lebanon: "لبنان",
+  oman: ["عُمان", "سلطنة عمان"], palestine: "فلسطين", qatar: "قطر",
+  saudiarabia: ["السعودية", "المملكة العربية السعودية"], syria: ["سوريا", "سورية"],
+  uae: ["الإمارات", "الإمارات العربية المتحدة"], yemen: "اليمن",
+}, "ar", true);

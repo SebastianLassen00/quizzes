@@ -4,5 +4,5 @@
 const SCANDINAVIA = { ...DK_REGIONS, ...SWEDEN, ...NORWAY };
 const SCANDINAVIA_CAPITALS = { ...DK_REGION_CAPITALS, ...SWEDEN_CAPITALS, ...NORWAY_CAPITALS };
 // The place's country, for the end screen's list.
-const scandinaviaCountry = (id) => id in DK_REGIONS ? t("Denmark", "Danmark", "丹麦", "デンマーク")
-  : id in SWEDEN ? t("Sweden", "Sverige", "瑞典", "スウェーデン") : t("Norway", "Norge", "挪威", "ノルウェー");
+const scandinaviaCountry = (id) => id in DK_REGIONS ? t("Denmark", "Danmark", "丹麦", "デンマーク", "الدنمارك")
+  : id in SWEDEN ? t("Sweden", "Sverige", "瑞典", "スウェーデン", "السويد") : t("Norway", "Norge", "挪威", "ノルウェー", "النرويج");

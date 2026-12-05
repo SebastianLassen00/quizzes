@@ -12,5 +12,5 @@ const SCANDINAVIA_CITY_POP = {
 const SCANDINAVIA_CITIES = Object.fromEntries(Object.keys(SCANDINAVIA_CITY_POP).map((id) =>
   [id, DENMARK_CITIES[id] || SWEDEN_CITIES[id] || NORWAY_CITIES[id]]));
 // Shown when a found city's row is tapped: its country.
-const scandinaviaCityDetail = (id) => id in DENMARK_CITIES ? t("Denmark", "Danmark", "丹麦", "デンマーク")
-  : id in SWEDEN_CITIES ? t("Sweden", "Sverige", "瑞典", "スウェーデン") : t("Norway", "Norge", "挪威", "ノルウェー");
+const scandinaviaCityDetail = (id) => id in DENMARK_CITIES ? t("Denmark", "Danmark", "丹麦", "デンマーク", "الدنمارك")
+  : id in SWEDEN_CITIES ? t("Sweden", "Sverige", "瑞典", "スウェーデン", "السويد") : t("Norway", "Norge", "挪威", "ノルウェー", "النرويج");

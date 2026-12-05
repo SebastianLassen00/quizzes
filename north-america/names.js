@@ -42,3 +42,14 @@ addNames(NORTH_AMERICA, {
   stvincent: ["セントビンセント・グレナディーン", "セントビンセントグレナディーン"],
   trinidad: ["トリニダード・トバゴ", "トリニダードトバゴ"], usa: ["アメリカ", "アメリカ合衆国", "米国"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(NORTH_AMERICA, {
+  antigua: "أنتيغوا وباربودا", bahamas: "جزر البهاما", barbados: "باربادوس", belize: "بليز",
+  canada: "كندا", costarica: "كوستاريكا", cuba: "كوبا", dominica: "دومينيكا",
+  dominicanrep: "جمهورية الدومينيكان", elsalvador: "السلفادور", grenada: "غرينادا",
+  guatemala: "غواتيمالا", haiti: "هايتي", honduras: "هندوراس", jamaica: "جامايكا", mexico: "المكسيك",
+  nicaragua: "نيكاراغوا", panama: "بنما", stkitts: "سانت كيتس ونيفيس", stlucia: "سانت لوسيا",
+  stvincent: "سانت فينسنت والغرينادين", trinidad: "ترينيداد وتوباغو",
+  usa: ["الولايات المتحدة", "أمريكا", "الولايات المتحدة الأمريكية"],
+}, "ar");

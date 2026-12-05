@@ -11,7 +11,7 @@ body { display: flex; flex-direction: column; position: fixed; inset: 0; }
         display: flex; flex-direction: column; gap: 6px; }
 #list li { counter-increment: rank; display: flex; align-items: center; gap: 10px; min-height: 2.4rem; padding: 0 12px;
            border-radius: 10px; background: var(--panel); border: 1px solid #8884; }
-#list li::before { content: counter(rank) "."; width: 1.6em; text-align: right; font-weight: 700; opacity: .6; }
+#list li::before { content: counter(rank) "."; width: 1.6em; text-align: end; font-weight: 700; opacity: .6; }
 #list .name { flex: 1; font-weight: 600; }
 #list .value { font-variant-numeric: tabular-nums; opacity: .8; }
 #list li.found { background: var(--found); color: #fff; border-color: transparent; cursor: pointer; }

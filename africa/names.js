@@ -64,3 +64,28 @@ addNames(AFRICA, {
   tanzania: "タンザニア", togo: "トーゴ", tunisia: "チュニジア", uganda: "ウガンダ", westernsahara: "西サハラ",
   zambia: "ザンビア", zimbabwe: "ジンバブエ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(AFRICA, {
+  algeria: "الجزائر", angola: "أنغولا", benin: "بنين", botswana: "بوتسوانا",
+  burkinafaso: "بوركينا فاسو", burundi: "بوروندي", capeverde: ["الرأس الأخضر", "كاب فيردي"],
+  cameroon: "الكاميرون", car: "جمهورية أفريقيا الوسطى", chad: "تشاد",
+  comoros: ["جزر القمر", "القمر"], congo: ["جمهورية الكونغو", "الكونغو برازافيل", "الكونغو"],
+  drc: ["جمهورية الكونغو الديمقراطية", "الكونغو الديمقراطية"],
+  ivorycoast: ["ساحل العاج", "كوت ديفوار"], djibouti: "جيبوتي", egypt: "مصر",
+  eqguinea: "غينيا الاستوائية", eritrea: "إريتريا", eswatini: ["إسواتيني", "سوازيلاند"],
+  ethiopia: "إثيوبيا", gabon: "الغابون", gambia: "غامبيا", ghana: "غانا", guinea: "غينيا",
+  guineabissau: "غينيا بيساو", kenya: "كينيا", lesotho: "ليسوتو", liberia: "ليبيريا", libya: "ليبيا",
+  madagascar: "مدغشقر", malawi: "مالاوي", mali: "مالي", mauritania: "موريتانيا",
+  mauritius: "موريشيوس", morocco: "المغرب", mozambique: "موزمبيق", namibia: "ناميبيا",
+  niger: "النيجر", nigeria: "نيجيريا", rwanda: "رواندا", saotome: "ساو تومي وبرينسيب",
+  senegal: "السنغال", seychelles: "سيشل", sierraleone: "سيراليون", somalia: "الصومال",
+  southafrica: ["جنوب أفريقيا", "جنوب إفريقيا"], southsudan: "جنوب السودان", sudan: "السودان",
+  tanzania: "تنزانيا", togo: "توغو", tunisia: "تونس", uganda: "أوغندا",
+  westernsahara: "الصحراء الغربية", zambia: "زامبيا", zimbabwe: "زيمبابوي",
+}, "ar");
+addNames(AFRICA, {
+  algeria: "الجزائر", chad: "تشاد", comoros: ["جزر القمر", "القمر"], djibouti: "جيبوتي",
+  egypt: "مصر", libya: "ليبيا", mauritania: "موريتانيا", morocco: "المغرب", somalia: "الصومال",
+  sudan: "السودان", tunisia: "تونس", westernsahara: "الصحراء الغربية",
+}, "ar", true);

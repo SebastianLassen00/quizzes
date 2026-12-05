@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free geography quizzes: find countries on the map, name capitals, recognize flags, and a new daily quiz every day. In English, Danish, Chinese and Japanese.">
+<meta name="description" content="Free geography quizzes: find countries on the map, name capitals, recognize flags, and a new daily quiz every day. In English, Danish, Chinese, Japanese and Arabic.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quizzes">
 <meta property="og:title" content="Quizzes">
-<meta property="og:description" content="Free geography quizzes: find countries on the map, name capitals, recognize flags, and a new daily quiz every day. In English, Danish, Chinese and Japanese.">
+<meta property="og:description" content="Free geography quizzes: find countries on the map, name capitals, recognize flags, and a new daily quiz every day. In English, Danish, Chinese, Japanese and Arabic.">
 <meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,21 +15,21 @@
 <link rel="icon" href="shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="shared/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title data-da="Quizzer" data-zh="测验" data-ja="クイズ">Quizzes</title>
+<title data-da="Quizzer" data-zh="测验" data-ja="クイズ" data-ar="اختبارات">Quizzes</title>
 <script src="shared/lang.js"></script>
 <link rel="stylesheet" href="shared/overview.css?v=5">
 </head>
 <body class="home">
 <header>
-  <h1 data-da="Quizzer" data-zh="测验" data-ja="クイズ">Quizzes</h1>
-  <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag." data-zh="在地图上找地方、说出首都、认出国旗。" data-ja="地図で場所を探し、首都を答え、国旗を見分けよう。">Find places on the map, name capitals and recognize flags.</p>
+  <h1 data-da="Quizzer" data-zh="测验" data-ja="クイズ" data-ar="اختبارات">Quizzes</h1>
+  <p class="lead" data-da="Find steder på kortet, nævn hovedstæder og genkend flag." data-zh="在地图上找地方、说出首都、认出国旗。" data-ja="地図で場所を探し、首都を答え、国旗を見分けよう。" data-ar="اعثر على الأماكن على الخريطة، وسمِّ العواصم، وتعرّف على الأعلام.">Find places on the map, name capitals and recognize flags.</p>
 </header>
 
 <!-- The daily quiz: today's from daily/days.js, the same for everyone. The card links to it and
      says whether you've played it; on a day with none it just says so. -->
 <a class="daily" id="daily" aria-labelledby="daily-title">
   <div class="daily-top">
-    <span class="eyebrow" data-da="Dagens quiz" data-zh="每日测验" data-ja="今日のクイズ">Daily quiz</span>
+    <span class="eyebrow" data-da="Dagens quiz" data-zh="每日测验" data-ja="今日のクイズ" data-ar="الاختبار اليومي">Daily quiz</span>
     <span class="daily-date" id="daily-date"></span>
   </div>
   <h2 id="daily-title"></h2>
@@ -38,7 +38,7 @@
 </a>
 <!-- Earlier days' quizzes, as ordinary quizzes (no clock): filled in from daily/days.js. -->
 <details class="past" id="past" hidden>
-  <summary><span data-da="Daglige quizzer" data-zh="每日测验" data-ja="デイリークイズ">Daily quizzes</span> <small id="past-count"></small></summary>
+  <summary><span data-da="Daglige quizzer" data-zh="每日测验" data-ja="デイリークイズ" data-ar="الاختبارات اليومية">Daily quizzes</span> <small id="past-count"></small></summary>
   <ul class="grid" id="past-list"></ul>
 </details>
 <script src="daily/days.js?v=15"></script>
@@ -60,67 +60,67 @@
         const s = Math.round((st.end - st.start) / 1000), time = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
         const r = document.createElement("small");
         r.className = "result";
-        r.textContent = t(`Your daily result: ${n} named · ❌ ${st.wrong || 0} · ⏱ ${time}`, `Dit resultat den dag: ${n} nævnt · ❌ ${st.wrong || 0} · ⏱ ${time}`, `你当天的成绩：答出${n}个 · ❌ ${st.wrong || 0} · ⏱ ${time}`, `その日の結果：${n}個正解 · ❌ ${st.wrong || 0} · ⏱ ${time}`);
+        r.textContent = t(`Your daily result: ${n} named · ❌ ${st.wrong || 0} · ⏱ ${time}`, `Dit resultat den dag: ${n} nævnt · ❌ ${st.wrong || 0} · ⏱ ${time}`, `你当天的成绩：答出${n}个 · ❌ ${st.wrong || 0} · ⏱ ${time}`, `その日の結果：${n}個正解 · ❌ ${st.wrong || 0} · ⏱ ${time}`, `نتيجتك اليوم: ${n} مُسمّاة · ❌ ${st.wrong || 0} · ⏱ ${time}`);
         li.querySelector("small").after(r);
       }
       $("past-list").append(li);
     }
-    $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP"), { weekday: "long", day: "numeric", month: "long" });
+    $("daily-date").textContent = new Date().toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP", "ar-u-nu-latn"), { weekday: "long", day: "numeric", month: "long" });
     if (!day) {
-      $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag", "今天没有测验", "今日のクイズはありません");
-      $("daily-text").textContent = t("A new one comes soon.", "Der kommer snart en ny.", "新的测验即将推出。", "新しいクイズはもうすぐです。");
-      $("daily-badge").textContent = t("Come back tomorrow", "Kom tilbage i morgen", "明天再来", "また明日");
+      $("daily-title").textContent = t("No quiz today", "Ingen quiz i dag", "今天没有测验", "今日のクイズはありません", "لا اختبار اليوم");
+      $("daily-text").textContent = t("A new one comes soon.", "Der kommer snart en ny.", "新的测验即将推出。", "新しいクイズはもうすぐです。", "سيأتي اختبار جديد قريبًا.");
+      $("daily-badge").textContent = t("Come back tomorrow", "Kom tilbage i morgen", "明天再来", "また明日", "عُد غدًا");
       return;
     }
     const st = JSON.parse(localStorage.getItem(dailyKey(dailyDate())) || "null");
     $("daily").href = "daily/";
     // What the quiz is about stays a surprise until you've played it.
-    $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar", "今天的测验已准备好", "今日のクイズができました");
+    $("daily-title").textContent = st && st.end ? t(...day.name) : t("Today's quiz is ready", "Dagens quiz er klar", "今天的测验已准备好", "今日のクイズができました", "اختبار اليوم جاهز");
     const c = dailyClock(day);
     if (day.route) $("daily-text").textContent = t("Travel from one country to another over land, one neighbour at a time, with as few countries as you can. One try.",
       "Rejs fra ét land til et andet over land, ét naboland ad gangen, med så få lande som muligt. Ét forsøg.",
       "经陆路从一个国家前往另一个国家，每次走到一个邻国，途经的国家越少越好。只有一次机会。",
-      "陸路である国から別の国へ。隣の国へ一つずつ進み、できるだけ少ない国数で。チャンスは1回。");
+      "陸路である国から別の国へ。隣の国へ一つずつ進み、できるだけ少ない国数で。チャンスは1回。", "سافر من دولة إلى أخرى برًّا، جارةً بعد جارة، بأقل عدد ممكن من الدول. محاولة واحدة.");
     else $("daily-text").textContent = t(`You start with ${c.start} seconds, +${c.gain} for each right answer, −${c.loss} for each wrong one. One try.`,
-      `Du starter med ${c.start} sekunder, +${c.gain} for hvert rigtigt svar, −${c.loss} for hvert forkert. Ét forsøg.`, `开始时有${c.start}秒，每答对一个+${c.gain}秒，每答错一个−${c.loss}秒。只有一次机会。`, `持ち時間は${c.start}秒、正解ごとに+${c.gain}秒、不正解ごとに−${c.loss}秒。チャンスは1回。`);
-    $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`, `已玩：答出${st.found.length}个 · 查看成绩`, `プレイ済み：${st.found.length}個正解 · 結果を見る`)
-      : st && st.start ? t("Continue ▸", "Fortsæt ▸", "继续 ▸", "続ける ▸") : t("Play ▸", "Spil ▸", "开始 ▸", "プレイ ▸");
+      `Du starter med ${c.start} sekunder, +${c.gain} for hvert rigtigt svar, −${c.loss} for hvert forkert. Ét forsøg.`, `开始时有${c.start}秒，每答对一个+${c.gain}秒，每答错一个−${c.loss}秒。只有一次机会。`, `持ち時間は${c.start}秒、正解ごとに+${c.gain}秒、不正解ごとに−${c.loss}秒。チャンスは1回。`, `تبدأ بـ${c.start} ثانية، +${c.gain} لكل إجابة صحيحة، −${c.loss} لكل إجابة خاطئة. محاولة واحدة.`);
+    $("daily-badge").textContent = st && st.end ? t(`Played: ${st.found.length} named · See your result`, `Spillet: ${st.found.length} nævnt · Se dit resultat`, `已玩：答出${st.found.length}个 · 查看成绩`, `プレイ済み：${st.found.length}個正解 · 結果を見る`, `لُعب: ${st.found.length} مُسمّاة · اطّلع على نتيجتك`)
+      : st && st.start ? t("Continue ▸", "Fortsæt ▸", "继续 ▸", "続ける ▸", "◂ تابع") : t("Play ▸", "Spil ▸", "开始 ▸", "プレイ ▸", "◂ العب");
   });
 </script>
 
-<h2 data-da="Verden" data-zh="世界" data-ja="世界">World</h2>
+<h2 data-da="Verden" data-zh="世界" data-ja="世界" data-ar="العالم">World</h2>
 <ul>
-  <li><a class="big" href="world/"><span class="icon" aria-hidden="true">🌐</span><span><b data-da="Hele verden" data-zh="全世界" data-ja="全世界">The whole world</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere" data-zh="全部198个国家、首都、国旗等" data-ja="全198か国、首都、国旗など">All 198 countries, their capitals, flags and more</small></span></a></li>
+  <li><a class="big" href="world/"><span class="icon" aria-hidden="true">🌐</span><span><b data-da="Hele verden" data-zh="全世界" data-ja="全世界" data-ar="العالم كله">The whole world</b><small data-da="Alle 198 lande, deres hovedstæder, flag og mere" data-zh="全部198个国家、首都、国旗等" data-ja="全198か国、首都、国旗など" data-ar="الدول الـ198 كلها، وعواصمها وأعلامها والمزيد">All 198 countries, their capitals, flags and more</small></span></a></li>
 </ul>
-<h2 data-da="Verdensdele" data-zh="大洲" data-ja="大陸">Continents</h2>
+<h2 data-da="Verdensdele" data-zh="大洲" data-ja="大陸" data-ar="القارات">Continents</h2>
 <ul class="grid">
-  <li><a href="europe/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Europa" data-zh="欧洲" data-ja="ヨーロッパ">Europe</b><small data-da="50 lande" data-zh="50个国家" data-ja="50か国">50 countries</small></span></a></li>
-  <li><a href="asia/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Asien" data-zh="亚洲" data-ja="アジア">Asia</b><small data-da="50 lande" data-zh="50个国家" data-ja="50か国">50 countries</small></span></a></li>
-  <li><a href="africa/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Afrika" data-zh="非洲" data-ja="アフリカ">Africa</b><small data-da="55 lande" data-zh="55个国家" data-ja="55か国">55 countries</small></span></a></li>
-  <li><a href="north-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Nordamerika" data-zh="北美洲" data-ja="北アメリカ">North America</b><small data-da="23 lande" data-zh="23个国家" data-ja="23か国">23 countries</small></span></a></li>
-  <li><a href="south-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Sydamerika" data-zh="南美洲" data-ja="南アメリカ">South America</b><small data-da="12 lande" data-zh="12个国家" data-ja="12か国">12 countries</small></span></a></li>
-  <li><a href="oceania/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Oceanien" data-zh="大洋洲" data-ja="オセアニア">Oceania</b><small data-da="14 lande" data-zh="14个国家" data-ja="14か国">14 countries</small></span></a></li>
+  <li><a href="europe/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Europa" data-zh="欧洲" data-ja="ヨーロッパ" data-ar="أوروبا">Europe</b><small data-da="50 lande" data-zh="50个国家" data-ja="50か国" data-ar="50 دولة">50 countries</small></span></a></li>
+  <li><a href="asia/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Asien" data-zh="亚洲" data-ja="アジア" data-ar="آسيا">Asia</b><small data-da="50 lande" data-zh="50个国家" data-ja="50か国" data-ar="50 دولة">50 countries</small></span></a></li>
+  <li><a href="africa/"><span class="icon" aria-hidden="true">🌍</span><span><b data-da="Afrika" data-zh="非洲" data-ja="アフリカ" data-ar="أفريقيا">Africa</b><small data-da="55 lande" data-zh="55个国家" data-ja="55か国" data-ar="55 دولة">55 countries</small></span></a></li>
+  <li><a href="north-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Nordamerika" data-zh="北美洲" data-ja="北アメリカ" data-ar="أمريكا الشمالية">North America</b><small data-da="23 lande" data-zh="23个国家" data-ja="23か国" data-ar="23 دولة">23 countries</small></span></a></li>
+  <li><a href="south-america/"><span class="icon" aria-hidden="true">🌎</span><span><b data-da="Sydamerika" data-zh="南美洲" data-ja="南アメリカ" data-ar="أمريكا الجنوبية">South America</b><small data-da="12 lande" data-zh="12个国家" data-ja="12か国" data-ar="12 دولة">12 countries</small></span></a></li>
+  <li><a href="oceania/"><span class="icon" aria-hidden="true">🌏</span><span><b data-da="Oceanien" data-zh="大洋洲" data-ja="オセアニア" data-ar="أوقيانوسيا">Oceania</b><small data-da="14 lande" data-zh="14个国家" data-ja="14か国" data-ar="14 دولة">14 countries</small></span></a></li>
 </ul>
-<h2 data-da="Regioner" data-zh="地区" data-ja="地域">Regions</h2>
+<h2 data-da="Regioner" data-zh="地区" data-ja="地域" data-ar="المناطق">Regions</h2>
 <!-- By size, each region before the larger one around it: Scandinavia, Nordic, Middle East, Greater Middle East. -->
 <ul class="grid">
-  <li><a href="scandinavia/"><span class="icon" aria-hidden="true">❄️</span><span><b data-da="Skandinavien" data-zh="斯堪的纳维亚" data-ja="スカンディナヴィア">Scandinavia</b><small data-da="41 regioner, len og fylker" data-zh="41个大区、省和郡" data-ja="41の地域と県">41 regions and counties</small></span></a></li>
-  <li><a href="nordic/"><span class="icon" aria-hidden="true">🌌</span><span><b data-da="Norden" data-zh="北欧" data-ja="北欧">Nordic countries</b><small data-da="68 regioner, len og fylker" data-zh="68个地区" data-ja="68の地域と県">68 regions and counties</small></span></a></li>
-  <li><a href="middle-east-core/"><span class="icon" aria-hidden="true">🐪</span><span><b data-da="Mellemøsten" data-zh="中东" data-ja="中東">Middle East</b><small data-da="17 lande" data-zh="17个国家" data-ja="17か国">17 countries</small></span></a></li>
-  <li><a href="middle-east/"><span class="icon" aria-hidden="true">🕌</span><span><b data-da="Det store Mellemøsten" data-zh="大中东" data-ja="拡大中東">Greater Middle East</b><small data-da="29 lande" data-zh="29个国家" data-ja="29か国">29 countries</small></span></a></li>
+  <li><a href="scandinavia/"><span class="icon" aria-hidden="true">❄️</span><span><b data-da="Skandinavien" data-zh="斯堪的纳维亚" data-ja="スカンディナヴィア" data-ar="إسكندنافيا">Scandinavia</b><small data-da="41 regioner, len og fylker" data-zh="41个大区、省和郡" data-ja="41の地域と県" data-ar="41 منطقة ومقاطعة">41 regions and counties</small></span></a></li>
+  <li><a href="nordic/"><span class="icon" aria-hidden="true">🌌</span><span><b data-da="Norden" data-zh="北欧" data-ja="北欧" data-ar="دول الشمال">Nordic countries</b><small data-da="68 regioner, len og fylker" data-zh="68个地区" data-ja="68の地域と県" data-ar="68 منطقة ومقاطعة">68 regions and counties</small></span></a></li>
+  <li><a href="middle-east-core/"><span class="icon" aria-hidden="true">🐪</span><span><b data-da="Mellemøsten" data-zh="中东" data-ja="中東" data-ar="الشرق الأوسط">Middle East</b><small data-da="17 lande" data-zh="17个国家" data-ja="17か国" data-ar="17 دولة">17 countries</small></span></a></li>
+  <li><a href="middle-east/"><span class="icon" aria-hidden="true">🕌</span><span><b data-da="Det store Mellemøsten" data-zh="大中东" data-ja="拡大中東" data-ar="الشرق الأوسط الكبير">Greater Middle East</b><small data-da="29 lande" data-zh="29个国家" data-ja="29か国" data-ar="29 دولة">29 countries</small></span></a></li>
 </ul>
-<h2 data-da="Lande" data-zh="国家" data-ja="国">Countries</h2>
+<h2 data-da="Lande" data-zh="国家" data-ja="国" data-ar="الدول">Countries</h2>
 <!-- Sorted by name in the page's language when it loads (the script below); here in English order. -->
 <ul class="grid" id="countries">
-  <li><a href="china/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/china.svg" alt=""><span><b data-da="Kina" data-zh="中国" data-ja="中国" data-yomi="ちゅうごく">China</b><small data-da="Provinser, hovedstæder og mere" data-zh="省份、省会等" data-ja="省、省都など">Provinces, capitals and more</small></span></a></li>
-  <li><a href="denmark/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/denmark.svg" alt=""><span><b data-da="Danmark" data-zh="丹麦" data-ja="デンマーク">Denmark</b><small data-da="Regioner, kommuner og mere" data-zh="大区、市镇等" data-ja="地域、自治体など">Regions, municipalities and more</small></span></a></li>
-  <li><a href="finland/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/finland.svg" alt=""><span><b data-da="Finland" data-zh="芬兰" data-ja="フィンランド">Finland</b><small data-da="Regioner, hovedbyer og mere" data-zh="各区、首府等" data-ja="県、県都など">Regions, capitals and more</small></span></a></li>
-  <li><a href="germany/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/germany.svg" alt=""><span><b data-da="Tyskland" data-zh="德国" data-ja="ドイツ">Germany</b><small data-da="Delstater, hovedstæder og mere" data-zh="各州、首府等" data-ja="州、州都など">States, capitals and more</small></span></a></li>
-  <li><a href="iceland/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/iceland.svg" alt=""><span><b data-da="Island" data-zh="冰岛" data-ja="アイスランド">Iceland</b><small data-da="Regioner og byer" data-zh="地区和城镇" data-ja="地方と町">Regions and towns</small></span></a></li>
-  <li><a href="japan/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/japan.svg" alt=""><span><b data-da="Japan" data-zh="日本" data-ja="日本" data-yomi="にほん">Japan</b><small data-da="Præfekturer, hovedstæder og mere" data-zh="都道府县、首府等" data-ja="都道府県、県庁所在地など">Prefectures, capitals and more</small></span></a></li>
-  <li><a href="norway/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/norway.svg" alt=""><span><b data-da="Norge" data-zh="挪威" data-ja="ノルウェー">Norway</b><small data-da="Fylker, hovedbyer og mere" data-zh="各郡、首府等" data-ja="県、県都など">Counties, capitals and more</small></span></a></li>
-  <li><a href="sweden/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/sweden.svg" alt=""><span><b data-da="Sverige" data-zh="瑞典" data-ja="スウェーデン">Sweden</b><small data-da="Len, hovedbyer og mere" data-zh="各省、首府等" data-ja="県、県都など">Counties, capitals and more</small></span></a></li>
-  <li><a href="usa/"><img class="icon flag" width="32" height="22" src="north-america/flag-svg/usa.svg" alt=""><span><b data-da="USA" data-zh="美国" data-ja="アメリカ">USA</b><small data-da="Stater, hovedstæder og mere" data-zh="州、首府等" data-ja="州、州都など">States, capitals and more</small></span></a></li>
+  <li><a href="china/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/china.svg" alt=""><span><b data-da="Kina" data-zh="中国" data-ja="中国" data-ar="الصين" data-yomi="ちゅうごく">China</b><small data-da="Provinser, hovedstæder og mere" data-zh="省份、省会等" data-ja="省、省都など" data-ar="المقاطعات والعواصم والمزيد">Provinces, capitals and more</small></span></a></li>
+  <li><a href="denmark/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/denmark.svg" alt=""><span><b data-da="Danmark" data-zh="丹麦" data-ja="デンマーク" data-ar="الدنمارك">Denmark</b><small data-da="Regioner, kommuner og mere" data-zh="大区、市镇等" data-ja="地域、自治体など" data-ar="المناطق والبلديات والمزيد">Regions, municipalities and more</small></span></a></li>
+  <li><a href="finland/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/finland.svg" alt=""><span><b data-da="Finland" data-zh="芬兰" data-ja="フィンランド" data-ar="فنلندا">Finland</b><small data-da="Regioner, hovedbyer og mere" data-zh="各区、首府等" data-ja="県、県都など" data-ar="المناطق والعواصم والمزيد">Regions, capitals and more</small></span></a></li>
+  <li><a href="germany/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/germany.svg" alt=""><span><b data-da="Tyskland" data-zh="德国" data-ja="ドイツ" data-ar="ألمانيا">Germany</b><small data-da="Delstater, hovedstæder og mere" data-zh="各州、首府等" data-ja="州、州都など" data-ar="الولايات والعواصم والمزيد">States, capitals and more</small></span></a></li>
+  <li><a href="iceland/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/iceland.svg" alt=""><span><b data-da="Island" data-zh="冰岛" data-ja="アイスランド" data-ar="آيسلندا">Iceland</b><small data-da="Regioner og byer" data-zh="地区和城镇" data-ja="地方と町" data-ar="المناطق والبلدات">Regions and towns</small></span></a></li>
+  <li><a href="japan/"><img class="icon flag" width="32" height="22" src="asia/flag-svg/japan.svg" alt=""><span><b data-da="Japan" data-zh="日本" data-ja="日本" data-ar="اليابان" data-yomi="にほん">Japan</b><small data-da="Præfekturer, hovedstæder og mere" data-zh="都道府县、首府等" data-ja="都道府県、県庁所在地など" data-ar="المحافظات والعواصم والمزيد">Prefectures, capitals and more</small></span></a></li>
+  <li><a href="norway/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/norway.svg" alt=""><span><b data-da="Norge" data-zh="挪威" data-ja="ノルウェー" data-ar="النرويج">Norway</b><small data-da="Fylker, hovedbyer og mere" data-zh="各郡、首府等" data-ja="県、県都など" data-ar="المقاطعات والعواصم والمزيد">Counties, capitals and more</small></span></a></li>
+  <li><a href="sweden/"><img class="icon flag" width="32" height="22" src="europe/flag-svg/sweden.svg" alt=""><span><b data-da="Sverige" data-zh="瑞典" data-ja="スウェーデン" data-ar="السويد">Sweden</b><small data-da="Len, hovedbyer og mere" data-zh="各省、首府等" data-ja="県、県都など" data-ar="المقاطعات والعواصم والمزيد">Counties, capitals and more</small></span></a></li>
+  <li><a href="usa/"><img class="icon flag" width="32" height="22" src="north-america/flag-svg/usa.svg" alt=""><span><b data-da="USA" data-zh="美国" data-ja="アメリカ" data-ar="الولايات المتحدة">USA</b><small data-da="Stater, hovedstæder og mere" data-zh="州、首府等" data-ja="州、州都など" data-ar="الولايات والعواصم والمزيد">States, capitals and more</small></span></a></li>
 </ul>
 <script>
   // The countries in alphabetical order of their names in the page's language (lang.js has put
@@ -132,10 +132,10 @@
     [...ul.children].sort((a, b) => byName(key(a), key(b))).forEach((li) => ul.append(li));
   });
 </script>
-<h2 data-da="Andet" data-zh="其他" data-ja="その他">Other</h2>
+<h2 data-da="Andet" data-zh="其他" data-ja="その他" data-ar="أخرى">Other</h2>
 <ul class="grid">
-  <li><a href="example/"><span class="icon" aria-hidden="true">❓</span><span><b data-da="Eksempelquiz" data-zh="示例测验" data-ja="サンプルクイズ">Example quiz</b><small data-da="En kort quiz med svarmuligheder" data-zh="一个简短的选择题测验" data-ja="短い選択式クイズ">A short multiple-choice quiz</small></span></a></li>
+  <li><a href="example/"><span class="icon" aria-hidden="true">❓</span><span><b data-da="Eksempelquiz" data-zh="示例测验" data-ja="サンプルクイズ" data-ar="اختبار تجريبي">Example quiz</b><small data-da="En kort quiz med svarmuligheder" data-zh="一个简短的选择题测验" data-ja="短い選択式クイズ" data-ar="اختبار قصير متعدد الخيارات">A short multiple-choice quiz</small></span></a></li>
 </ul>
-<p class="foot"><a href="about/" data-da="Om quizzerne, dine data og kilder" data-zh="关于、你的数据和来源" data-ja="このサイトについて・データ・出典">About, your data and sources</a></p>
+<p class="foot"><a href="about/" data-da="Om quizzerne, dine data og kilder" data-zh="关于、你的数据和来源" data-ja="このサイトについて・データ・出典" data-ar="حول الموقع وبياناتك والمصادر">About, your data and sources</a></p>
 </body>
 </html>

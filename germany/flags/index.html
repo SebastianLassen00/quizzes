@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Tyskland: genkend delstaternes flag" data-zh="德国：认出各州州旗" data-ja="ドイツ：州旗を当てる">Germany: recognize the state flags</title>
+<title data-da="Tyskland: genkend delstaternes flag" data-zh="德国：认出各州州旗" data-ja="ドイツ：州旗を当てる" data-ar="ألمانيا: تعرّف على أعلام الولايات">Germany: recognize the state flags</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
@@ -28,9 +28,9 @@ const QUIZ = {
   key: "germany-flags-v1",
   answers: GERMANY,
   flag: (id) => `../flag-svg/${id}.svg`,
-  prompt: () => t("Which state's flag is this?", "Hvilken delstats flag er det?", "这是哪个州的州旗？", "どの州の旗？"),
+  prompt: () => t("Which state's flag is this?", "Hvilken delstats flag er det?", "这是哪个州的州旗？", "どの州の旗？", "علم أي ولاية هذا؟"),
   label: (id) => GERMANY[id][0],
-  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面州旗！`, `${n}の州旗をすべて当てました！`),
+  winText: (n) => t(`You recognized all ${n} flags!`, `Du kendte alle ${n} flag!`, `你认出了全部${n}面州旗！`, `${n}の州旗をすべて当てました！`, `تعرّفت على الأعلام الـ${n} كلها!`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

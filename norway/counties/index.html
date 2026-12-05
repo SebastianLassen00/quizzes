@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Norge: nævn fylkerne" data-zh="挪威：说出各郡" data-ja="ノルウェー：県を答える">Norway: name the counties</title>
+<title data-da="Norge: nævn fylkerne" data-zh="挪威：说出各郡" data-ja="ノルウェー：県を答える" data-ar="النرويج: سمِّ المقاطعات">Norway: name the counties</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -26,9 +26,9 @@
 const QUIZ = {
   key: "norway-counties-v1",
   answers: NORWAY,
-  prompt: () => t("Which county is this?", "Hvilket fylke er det?", "这是哪个郡？", "この県は？"),
+  prompt: () => t("Which county is this?", "Hvilket fylke er det?", "这是哪个郡？", "この県は？", "ما هذه المقاطعة؟"),
   label: (id) => NORWAY[id][0],
-  winText: (n) => t(`You found all ${n} counties!`, `Du fandt alle ${n} fylker!`, `你找到了全部${n}个郡！`, `${n}県をすべて見つけました！`),
+  winText: (n) => t(`You found all ${n} counties!`, `Du fandt alle ${n} fylker!`, `你找到了全部${n}个郡！`, `${n}県をすべて見つけました！`, `وجدت المقاطعات الـ${n} كلها!`),
 };
 </script>
 <script src="../map.js"></script>

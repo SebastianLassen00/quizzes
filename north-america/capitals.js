@@ -29,3 +29,13 @@ addNames(NORTH_AMERICA_CAPITALS, {
   panama: "パナマシティ", stkitts: "バセテール", stlucia: "カストリーズ", stvincent: "キングスタウン",
   trinidad: "ポートオブスペイン", usa: ["ワシントンD.C.", "ワシントン"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(NORTH_AMERICA_CAPITALS, {
+  antigua: "سانت جونز", bahamas: "ناساو", barbados: "بريدجتاون", belize: "بلموبان", canada: "أوتاوا",
+  costarica: "سان خوسيه", cuba: "هافانا", dominica: "روسو", dominicanrep: "سانتو دومينغو",
+  elsalvador: "سان سلفادور", grenada: "سانت جورجز", guatemala: "مدينة غواتيمالا",
+  haiti: "بورت أو برنس", honduras: "تيغوسيغالبا", jamaica: "كينغستون", mexico: "مكسيكو سيتي",
+  nicaragua: "ماناغوا", panama: "مدينة بنما", stkitts: "باستير", stlucia: "كاستريز",
+  stvincent: "كينغستاون", trinidad: "بورت أوف سبين", usa: "واشنطن",
+}, "ar");

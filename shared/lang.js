@@ -1,11 +1,11 @@
-// English, Danish, Chinese (Mandarin, simplified characters) or Japanese, for every page. Load it
+// English, Danish, Chinese (Mandarin, simplified characters), Japanese or Arabic, for every page. Load it
 // first, in <head>, before any other script. The language is the one picked with the flag button
 // (saved), else the first of these the browser prefers, else English. The button sits at the top
 // right of every page and shows the current language's flag; tapping it lists them all by flag.
 // Picking one saves it and reloads; quiz progress is kept.
 //
-//   LANG                    "en", "da", "zh" or "ja"
-//   t(en, da, zh, ja)       the text for the current language (zh or ja left out: English)
+//   LANG                    "en", "da", "zh", "ja" or "ar" (Arabic pages are right to left)
+//   t(en, da, zh, ja, ar)   the text for the current language (zh, ja or ar left out: English)
 //   addNames(obj, names, lang = "da", native = false)
 //                           a region's names.js/capitals.js/cities.js adds its names in another
 //                           language: { id: "Name" or ["Name", "other spelling"] }. Answers count
@@ -15,7 +15,7 @@
 //                           Japanese for Japan's, Danish for Denmark's) are accepted in every
 //                           language; the others are ignored. The names in `obj` itself always
 //                           count: the English ones, and local spellings such as Wien or 東京.
-//   data-da="..." data-zh="..." data-ja="..."
+//   data-da="..." data-zh="..." data-ja="..." data-ar="..."
 //                           on an element of a plain page (or <title>): its text in that language
 //   langButton()            the flag button; quiz-core.js puts it next to the counter, other pages
 //                           get it fixed at the top right by this file.
@@ -27,6 +27,7 @@ const LANGS = [
   { id: "da", name: "Dansk", flag: "europe/flag-svg/denmark.svg" },
   { id: "zh", name: "中文", flag: "asia/flag-svg/china.svg" },
   { id: "ja", name: "日本語", flag: "asia/flag-svg/japan.svg" },
+  { id: "ar", name: "العربية", flag: "asia/flag-svg/saudiarabia.svg" },
 ];
 const LANG = (() => {
   const ok = (l) => LANGS.some((x) => x.id === l);
@@ -39,7 +40,8 @@ const LANG = (() => {
   return "en";
 })();
 document.documentElement.lang = LANG === "zh" ? "zh-Hans" : LANG;
-const t = (en, da, zh = en, ja = en) => ({ da, zh, ja })[LANG] ?? en;
+if (LANG === "ar") document.documentElement.dir = "rtl";
+const t = (en, da, zh = en, ja = en, ar = en) => ({ da, zh, ja, ar })[LANG] ?? en;
 
 function addNames(obj, names, lang = "da", native = false) {
   if (lang !== LANG && !native) return;

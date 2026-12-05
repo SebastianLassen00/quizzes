@@ -21,3 +21,10 @@ addNames(OCEANIA_CAPITALS, {
   png: "ポートモレスビー", samoa: "アピア", solomon: "ホニアラ", tonga: "ヌクアロファ", tuvalu: "フナフティ",
   vanuatu: "ポートビラ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(OCEANIA_CAPITALS, {
+  australia: "كانبرا", fiji: "سوفا", kiribati: "تاراوا", marshall: "ماجورو", micronesia: "باليكير",
+  nauru: "يارين", newzealand: "ويلينغتون", palau: "نغيرولمود", png: "بورت مورسبي", samoa: "أبيا",
+  solomon: "هونيارا", tonga: "نوكوألوفا", tuvalu: "فونافوتي", vanuatu: "بورت فيلا",
+}, "ar");

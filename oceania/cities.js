@@ -18,10 +18,10 @@ const OCEANIA_CITIES = {
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const OCEANIA_CITY_DETAIL = {
-  gold_coast: t("with Tweed Heads, across the state border", "med Tweed Heads, på den anden side af delstatsgrænsen", "含州界另一侧的特威德黑兹", "州境の向こうのツイードヘッズを含む"),
-  port_moresby: t("the 2024 census", "folketællingen 2024", "2024年人口普查", "2024年国勢調査"),
-  newcastle: t("with Maitland", "med Maitland", "含梅特兰", "メイトランドを含む"),
-  canberra: t("with Queanbeyan, just across the border in New South Wales", "med Queanbeyan, lige over grænsen i New South Wales", "含新南威尔士州边界另一侧的昆比恩", "境界のすぐ向こう、ニューサウスウェールズ州のクイーンビヤンを含む"),
+  gold_coast: t("with Tweed Heads, across the state border", "med Tweed Heads, på den anden side af delstatsgrænsen", "含州界另一侧的特威德黑兹", "州境の向こうのツイードヘッズを含む", "مع تويد هيدز، عبر حدود الولاية"),
+  port_moresby: t("the 2024 census", "folketællingen 2024", "2024年人口普查", "2024年国勢調査", "تعداد 2024"),
+  newcastle: t("with Maitland", "med Maitland", "含梅特兰", "メイトランドを含む", "مع ميتلاند"),
+  canberra: t("with Queanbeyan, just across the border in New South Wales", "med Queanbeyan, lige over grænsen i New South Wales", "含新南威尔士州边界另一侧的昆比恩", "境界のすぐ向こう、ニューサウスウェールズ州のクイーンビヤンを含む", "مع كوينبيان، عبر الحدود مباشرة في نيو ساوث ويلز"),
 };
 const OCEANIA_CITY_POP = {
   melbourne: 5328274,

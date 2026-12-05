@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Kina: nævn provinserne" data-zh="中国：说出省份" data-ja="中国：省を答える">China: name the provinces</title>
+<title data-da="Kina: nævn provinserne" data-zh="中国：说出省份" data-ja="中国：省を答える" data-ar="الصين: سمِّ المقاطعات">China: name the provinces</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/map-quiz.css">
@@ -26,9 +26,9 @@
 const QUIZ = {
   key: "china-provinces-v1",
   answers: CHINA,
-  prompt: () => t("Which province or region is this?", "Hvilken provins eller region er det?", "这是哪个省级行政区？", "この省・地域は？"),
+  prompt: () => t("Which province or region is this?", "Hvilken provins eller region er det?", "这是哪个省级行政区？", "この省・地域は？", "ما هذه المقاطعة أو المنطقة؟"),
   label: (id) => CHINA[id][0],
-  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`),
+  winText: (n) => t(`You found all ${n}!`, `Du fandt alle ${n}!`, `你找到了全部${n}个！`, `${n}個すべて見つけました！`, `وجدتها كلها (${n})!`),
 };
 </script>
 <script src="../map.js"></script>

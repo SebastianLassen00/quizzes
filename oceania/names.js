@@ -29,3 +29,11 @@ addNames(OCEANIA, {
   png: "パプアニューギニア", samoa: "サモア", solomon: "ソロモン諸島", tonga: "トンガ", tuvalu: "ツバル",
   vanuatu: "バヌアツ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(OCEANIA, {
+  australia: "أستراليا", fiji: "فيجي", kiribati: "كيريباتي", marshall: "جزر مارشال",
+  micronesia: "ميكرونيزيا", nauru: "ناورو", newzealand: "نيوزيلندا", palau: "بالاو",
+  png: "بابوا غينيا الجديدة", samoa: "ساموا", solomon: "جزر سليمان", tonga: "تونغا",
+  tuvalu: "توفالو", vanuatu: "فانواتو",
+}, "ar");

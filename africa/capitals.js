@@ -57,3 +57,24 @@ addNames(AFRICA_CAPITALS, {
   southsudan: "ジュバ", sudan: "ハルツーム", tanzania: "ドドマ", togo: "ロメ", tunisia: "チュニス",
   uganda: "カンパラ", westernsahara: ["ラユーン", "アイウン"], zambia: "ルサカ", zimbabwe: "ハラレ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(AFRICA_CAPITALS, {
+  algeria: "الجزائر", angola: "لواندا", benin: "بورتو نوفو", botswana: "غابورون",
+  burkinafaso: "واغادوغو", burundi: "جيتيغا", capeverde: "برايا", cameroon: "ياوندي", car: "بانغي",
+  chad: "انجامينا", comoros: "موروني", congo: "برازافيل", drc: "كينشاسا", ivorycoast: "ياموسوكرو",
+  djibouti: "جيبوتي", egypt: "القاهرة", eqguinea: "مالابو", eritrea: "أسمرة", eswatini: "مباباني",
+  ethiopia: "أديس أبابا", gabon: "ليبرفيل", gambia: "بانجول", ghana: "أكرا", guinea: "كوناكري",
+  guineabissau: "بيساو", kenya: "نيروبي", lesotho: "ماسيرو", liberia: "مونروفيا", libya: "طرابلس",
+  madagascar: "أنتاناناريفو", malawi: "ليلونغوي", mali: "باماكو", mauritania: "نواكشوط",
+  mauritius: "بورت لويس", morocco: "الرباط", mozambique: "مابوتو", namibia: "ويندهوك",
+  niger: "نيامي", nigeria: "أبوجا", rwanda: "كيغالي", saotome: "ساو تومي", senegal: "داكار",
+  seychelles: "فيكتوريا", sierraleone: "فريتاون", somalia: "مقديشو", southafrica: "بريتوريا",
+  southsudan: "جوبا", sudan: "الخرطوم", tanzania: "دودوما", togo: "لومي", tunisia: "تونس",
+  uganda: "كمبالا", westernsahara: "العيون", zambia: "لوساكا", zimbabwe: "هراري",
+}, "ar");
+addNames(AFRICA_CAPITALS, {
+  algeria: "الجزائر", chad: "انجامينا", comoros: "موروني", djibouti: "جيبوتي", egypt: "القاهرة",
+  libya: "طرابلس", mauritania: "نواكشوط", morocco: "الرباط", somalia: "مقديشو", sudan: "الخرطوم",
+  tunisia: "تونس", westernsahara: "العيون",
+}, "ar", true);

@@ -19,3 +19,10 @@ addNames(SOUTH_AMERICA, {
   ecuador: "エクアドル", guyana: "ガイアナ", paraguay: "パラグアイ", peru: "ペルー", suriname: "スリナム",
   uruguay: "ウルグアイ", venezuela: "ベネズエラ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' names are their own language's, so they count in every language.
+addNames(SOUTH_AMERICA, {
+  argentina: "الأرجنتين", bolivia: "بوليفيا", brazil: "البرازيل", chile: "تشيلي",
+  colombia: "كولومبيا", ecuador: "الإكوادور", guyana: "غيانا", paraguay: "باراغواي", peru: "بيرو",
+  suriname: "سورينام", uruguay: "الأوروغواي", venezuela: "فنزويلا",
+}, "ar");

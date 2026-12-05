@@ -12,7 +12,7 @@
     const li = document.createElement("li");
     li.innerHTML = `<a href="../daily/?day=${key}"><b></b><small></small></a>`;
     li.querySelector("b").textContent = t(...DAILY[key].name);
-    li.querySelector("small").textContent = t("Daily quiz", "Daglig quiz", "每日测验", "デイリークイズ") + " · " + dailyDateText(key);
+    li.querySelector("small").textContent = t("Daily quiz", "Daglig quiz", "每日测验", "デイリークイズ", "الاختبار اليومي") + " · " + dailyDateText(key);
     list.append(li);
   }
 }

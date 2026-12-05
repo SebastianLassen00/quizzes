@@ -17,8 +17,8 @@ const WORLD_CITIES = {
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const WORLD_CITY_DETAIL = {
-  delhi: t("with New Delhi, which the UN names it after", "med New Delhi, som FN kalder den", "含新德里，联合国以其命名", "国連の名称のもとになったニューデリーを含む"),
-  manila: t("all of Metro Manila", "hele Metro Manila", "整个马尼拉大都会", "マニラ首都圏全体"),
+  delhi: t("with New Delhi, which the UN names it after", "med New Delhi, som FN kalder den", "含新德里，联合国以其命名", "国連の名称のもとになったニューデリーを含む", "مع نيودلهي التي تسمّيها الأمم المتحدة باسمها"),
+  manila: t("all of Metro Manila", "hele Metro Manila", "整个马尼拉大都会", "マニラ首都圏全体", "مانيلا الكبرى كلها"),
 };
 const WORLD_CITY_POP = {
   jakarta: 41913860,

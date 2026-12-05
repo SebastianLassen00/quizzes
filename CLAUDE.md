@@ -25,18 +25,22 @@ Ideas for later live in `IDEAS.md`. When one ships, remove it there or move it t
   and where maps, flags and numbers come from: credit a new data source or library there. The root
   page's footer links it. `404.html` is GitHub Pages' page for any missing address.
 - Should work on a phone.
-- English, Danish, Chinese (Mandarin, simplified characters) and Japanese: every page loads
+- English, Danish, Chinese (Mandarin, simplified characters), Japanese and Arabic: every page loads
   `shared/lang.js` first in `<head>` (right after `<title>`). It picks the saved choice or the
   browser's language and puts a flag button at the top right, showing the current language's flag;
-  tapping it lists them all by their flags. Write text as `t("English", "Dansk", "中文", "日本語")`
-  in scripts and `data-da="..." data-zh="..." data-ja="..."` on plain-page elements and `<title>`.
+  tapping it lists them all by their flags. Write text as `t("English", "Dansk", "中文", "日本語", "العربية")`
+  in scripts and `data-da="..." data-zh="..." data-ja="..." data-ar="..."` on plain-page elements and `<title>`.
+  Arabic pages are right to left (`dir="rtl"`, set by `lang.js`): use `start`/`end` and `inline`
+  CSS rather than left/right where text direction matters. Answer matching ignores Arabic vowel
+  marks, alif/hamza forms, ة/ه, ى/ي and a leading ال.
 - Answers count in the current language or English, and always in the place's own language. The
   names in a `names.js`/`capitals.js`/`cities.js` object always count: the English ones plus local
   spellings (Wien, 東京, Москва). Each file ends with `addNames(obj, {...})` for Danish,
-  `addNames(obj, {...}, "zh")` for Chinese and `addNames(obj, {...}, "ja")` for Japanese, shown
+  `addNames(obj, {...}, "zh")` for Chinese, `addNames(obj, {...}, "ja")` for Japanese and
+  `addNames(obj, {...}, "ar")` for Arabic (so far only the continents' countries and capitals), shown
   first and accepted in that language only, unless marked native (`addNames(obj, {...}, "zh",
-  true)`): China's Chinese names, Japan's Japanese ones and Denmark's Danish ones are accepted in
-  every language. A place with no name in a language (Denmark's kommuner) shows its English one.
+  true)`): China's Chinese names, Japan's Japanese ones, Denmark's Danish ones and the Arab countries'
+  Arabic ones are accepted in every language. A place with no name in a language (Denmark's kommuner) shows its English one.
 - Phone keyboards: keep any text input near the top of the screen and never react to the keyboard
   (no resizing, no visualViewport tracking, no scrolling into view). Sebastian wants the page to
   look exactly the same with the keyboard up, on every device; screen-size-specific fixes are out.

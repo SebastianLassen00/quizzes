@@ -53,3 +53,19 @@ addNames(EUROPE_CAPITALS, {
   sweden: "ストックホルム", switzerland: "ベルン", turkey: "アンカラ", ukraine: ["キーウ", "キエフ"],
   uk: "ロンドン", vatican: ["バチカン", "バチカン市国"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(EUROPE_CAPITALS, {
+  albania: "تيرانا", andorra: "أندورا لا فيلا", armenia: "يريفان", austria: "فيينا",
+  azerbaijan: "باكو", belarus: "مينسك", belgium: "بروكسل", bosnia: "سراييفو", bulgaria: "صوفيا",
+  croatia: "زغرب", cyprus: "نيقوسيا", czechia: "براغ", denmark: "كوبنهاغن", estonia: "تالين",
+  finland: "هلسنكي", france: "باريس", georgia: "تبليسي", germany: "برلين", greece: "أثينا",
+  hungary: "بودابست", iceland: "ريكيافيك", ireland: "دبلن", italy: "روما", kosovo: "بريشتينا",
+  latvia: "ريغا", liechtenstein: "فادوز", lithuania: "فيلنيوس", luxembourg: "لوكسمبورغ",
+  malta: "فاليتا", moldova: "كيشيناو", monaco: "موناكو", montenegro: "بودغوريتسا",
+  netherlands: "أمستردام", macedonia: "سكوبيه", norway: "أوسلو", poland: "وارسو", portugal: "لشبونة",
+  romania: "بوخارست", russia: "موسكو", sanmarino: "سان مارينو", serbia: "بلغراد",
+  slovakia: "براتيسلافا", slovenia: "ليوبليانا", spain: "مدريد", sweden: "ستوكهولم",
+  switzerland: "برن", turkey: "أنقرة", ukraine: "كييف", uk: "لندن",
+  vatican: ["مدينة الفاتيكان", "الفاتيكان"],
+}, "ar");

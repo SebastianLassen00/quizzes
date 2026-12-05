@@ -16,7 +16,7 @@ const JAPAN_CITIES = {
 };
 // More about a city, shown when its row is tapped once it's found (never before: no spoilers).
 const JAPAN_CITY_DETAIL = {
-  tokyo: t("its 23 special wards together", "de 23 bydele samlet", "23个特别区合计", "23区の合計"),
+  tokyo: t("its 23 special wards together", "de 23 bydele samlet", "23个特别区合计", "23区の合計", "أحياؤها الخاصة الـ23 مجتمعة"),
 };
 const JAPAN_CITY_POP = {
   tokyo: 9944109, yokohama: 3750952, osaka: 2805371, nagoya: 2345186, sapporo: 1961996,

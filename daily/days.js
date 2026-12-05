@@ -3,8 +3,8 @@
 // shows "No quiz today". From the next day on, it's an ordinary quiz (no clock, play it as often as
 // you like) at daily/?day=<date>, listed by the root page under "Daily quizzes".
 // Used by daily/index.html and by the root page.
-//   name     [English, Danish, Chinese, Japanese]: what the quiz is
-//   prompt   [English, Danish, Chinese, Japanese]: the line above the input
+//   name     [English, Danish, Chinese, Japanese, Arabic]: what the quiz is
+//   prompt   [English, Danish, Chinese, Japanese, Arabic]: the line above the input
 //   load     data scripts, from the site root, that define the answers (and the map for "map")
 //   answers  the name of the answers object those scripts define, e.g. "EUROPE"
 //   ids      optional: only these of them are asked for (the rest of the map stays plain land)
@@ -26,8 +26,8 @@
 const WORLD_DATA = ["europe", "asia", "africa", "north-america", "south-america", "oceania"]
   .flatMap((r) => [`${r}/names.js`, `${r}/capitals.js`]).concat("world/world.js");
 const EUROPE_CLOCK = {
-    name: ["Name the countries of Europe", "Nævn Europas lande", "说出欧洲的国家", "ヨーロッパの国を答える"],
-    prompt: ["Name a country in Europe, in any order.", "Nævn et land i Europa, i vilkårlig rækkefølge.", "说出一个欧洲国家，顺序不限。", "ヨーロッパの国を答えてください（順不同）。"],
+    name: ["Name the countries of Europe", "Nævn Europas lande", "说出欧洲的国家", "ヨーロッパの国を答える", "سمِّ دول أوروبا"],
+    prompt: ["Name a country in Europe, in any order.", "Nævn et land i Europa, i vilkårlig rækkefølge.", "说出一个欧洲国家，顺序不限。", "ヨーロッパの国を答えてください（順不同）。", "سمِّ دولة في أوروبا، بأي ترتيب."],
     load: ["europe/names.js", "europe/map.js"],
     answers: "EUROPE",
     game: "map",
@@ -36,8 +36,8 @@ const EUROPE_CLOCK = {
 const DAILY = {
   "2026-11-30": EUROPE_CLOCK,
   "2026-12-01": {
-    name: ["Name the countries on the equator", "Nævn landene på ækvator", "说出赤道穿过的国家", "赤道が通る国を答える"],
-    prompt: ["Name a country the equator runs through.", "Nævn et land, som ækvator går igennem.", "说出一个赤道穿过的国家。", "赤道が通る国を答えてください。"],
+    name: ["Name the countries on the equator", "Nævn landene på ækvator", "说出赤道穿过的国家", "赤道が通る国を答える", "سمِّ الدول التي يمر بها خط الاستواء"],
+    prompt: ["Name a country the equator runs through.", "Nævn et land, som ækvator går igennem.", "说出一个赤道穿过的国家。", "赤道が通る国を答えてください。", "سمِّ دولة يمر بها خط الاستواء."],
     load: [...WORLD_DATA, "world/map-mercator.js"],
     answers: "WORLD",
     // The 13 usually listed. In the Maldives and Kiribati it crosses only their waters.
@@ -49,9 +49,9 @@ const DAILY = {
     clock: { start: 20, gain: 5, loss: 5 },
   },
   "2026-12-02": {
-    name: ["Name China's neighbours", "Nævn Kinas nabolande", "说出中国的邻国", "中国の隣国を答える"],
+    name: ["Name China's neighbours", "Nævn Kinas nabolande", "说出中国的邻国", "中国の隣国を答える", "سمِّ جيران الصين"],
     prompt: ["Name a country that borders China.", "Nævn et land, der grænser op til Kina.",
-             "说出一个与中国接壤的国家。", "中国と国境を接する国を答えてください。"],
+             "说出一个与中国接壤的国家。", "中国と国境を接する国を答えてください。", "سمِّ دولة تجاور الصين."],
     load: [...WORLD_DATA, "world/map.js"],
     answers: "WORLD",
     // China's 14 land neighbours (world/borders.js agrees).
@@ -66,33 +66,36 @@ const DAILY = {
     version: 3, // it was a route quiz at first (now 3 December's): a fresh try for everyone
   },
   "2026-12-03": {
-    name: ["From Portugal to North Korea", "Fra Portugal til Nordkorea", "从葡萄牙到朝鲜", "ポルトガルから北朝鮮へ"],
+    name: ["From Portugal to North Korea", "Fra Portugal til Nordkorea", "从葡萄牙到朝鲜", "ポルトガルから北朝鮮へ", "من البرتغال إلى كوريا الشمالية"],
     prompt: ["Start in Portugal and reach North Korea: name a country bordering your route so far.",
              "Start i Portugal og nå Nordkorea: nævn et land, der grænser op til din rute indtil nu.",
              "从葡萄牙出发到达朝鲜：说出一个与你目前路线接壤的国家。",
-             "ポルトガルから北朝鮮へ：今のルートと国境を接する国を答えてください。"],
+             "ポルトガルから北朝鮮へ：今のルートと国境を接する国を答えてください。",
+             "ابدأ من البرتغال وصِل إلى كوريا الشمالية: سمِّ دولة تجاور طريقك حتى الآن."],
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
     route: { from: "portugal", to: "northkorea" },
   },
   "2026-12-04": {
-    name: ["From Norway to Nigeria", "Fra Norge til Nigeria", "从挪威到尼日利亚", "ノルウェーからナイジェリアへ"],
+    name: ["From Norway to Nigeria", "Fra Norge til Nigeria", "从挪威到尼日利亚", "ノルウェーからナイジェリアへ", "من النرويج إلى نيجيريا"],
     prompt: ["Start in Norway and reach Nigeria: name a country bordering your route so far.",
              "Start i Norge og nå Nigeria: nævn et land, der grænser op til din rute indtil nu.",
              "从挪威出发到达尼日利亚：说出一个与你目前路线接壤的国家。",
-             "ノルウェーからナイジェリアへ：今のルートと国境を接する国を答えてください。"],
+             "ノルウェーからナイジェリアへ：今のルートと国境を接する国を答えてください。",
+             "ابدأ من النرويج وصِل إلى نيجيريا: سمِّ دولة تجاور طريقك حتى الآن."],
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
     route: { from: "norway", to: "nigeria" },
   },
   "2026-12-05": {
-    name: ["From Sweden to Denmark", "Fra Sverige til Danmark", "从瑞典到丹麦", "スウェーデンからデンマークへ"],
+    name: ["From Sweden to Denmark", "Fra Sverige til Danmark", "从瑞典到丹麦", "スウェーデンからデンマークへ", "من السويد إلى الدنمارك"],
     prompt: ["Start in Sweden and reach Denmark over land (no bridges!): name a country bordering your route so far.",
              "Start i Sverige og nå Danmark over land (ingen broer!): nævn et land, der grænser op til din rute indtil nu.",
              "从瑞典出发，走陆路到达丹麦（不许过桥！）：说出一个与你目前路线接壤的国家。",
-             "スウェーデンから陸路でデンマークへ（橋は禁止！）：今のルートと国境を接する国を答えてください。"],
+             "スウェーデンから陸路でデンマークへ（橋は禁止！）：今のルートと国境を接する国を答えてください。",
+             "ابدأ من السويد وصِل إلى الدنمارك برًّا (بلا جسور!): سمِّ دولة تجاور طريقك حتى الآن."],
     load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
     answers: "WORLD",
     game: "map",
@@ -111,6 +114,6 @@ function dailyDate(d = new Date()) {
 const pastDailies = () => Object.keys(DAILY).filter((k) => k < dailyDate()).sort().reverse();
 // A date key as "Monday 30 November 2026" in the page's language.
 const dailyDateText = (key, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) =>
-  new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP"), opts);
+  new Date(key + "T12:00").toLocaleDateString(t("en-GB", "da-DK", "zh-CN", "ja-JP", "ar-u-nu-latn"), opts);
 // A day's clock, with the daily rule that you can never have more than a minute left.
 const dailyClock = (day) => day.clock && { max: 60, ...day.clock };

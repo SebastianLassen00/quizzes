@@ -15,7 +15,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Tysklands 10 største byer" data-zh="德国：10个最大城市" data-ja="ドイツ：人口上位10都市">Germany: the 10 largest cities</title>
+<title data-da="Tysklands 10 største byer" data-zh="德国：10个最大城市" data-ja="ドイツ：人口上位10都市" data-ar="ألمانيا: أكبر 10 مدن">Germany: the 10 largest cities</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/list-quiz.css">
@@ -28,10 +28,10 @@ const QUIZ = {
   answers: GERMANY_CITIES,
   list: true,
   value: (id) => GERMANY_CITY_POP[id],
-  note: t("Population on 31 December 2025.", "Folketal 31. december 2025.", "2025年12月31日的人口。", "2025年12月31日現在の人口。"),
-  prompt: () => t("Name the 10 largest cities of Germany, in any order.", "Nævn Tysklands 10 største byer, i vilkårlig rækkefølge.", "说出德国10个最大的城市，顺序不限。", "ドイツの人口上位10都市を答えてください（順不同）。"),
+  note: t("Population on 31 December 2025.", "Folketal 31. december 2025.", "2025年12月31日的人口。", "2025年12月31日現在の人口。", "عدد السكان في 31 ديسمبر 2025."),
+  prompt: () => t("Name the 10 largest cities of Germany, in any order.", "Nævn Tysklands 10 største byer, i vilkårlig rækkefølge.", "说出德国10个最大的城市，顺序不限。", "ドイツの人口上位10都市を答えてください（順不同）。", "سمِّ أكبر 10 مدن في ألمانيا، بأي ترتيب."),
   label: (id) => GERMANY_CITIES[id][0],
-  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

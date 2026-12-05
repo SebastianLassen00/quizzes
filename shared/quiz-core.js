@@ -76,7 +76,10 @@ const focusY = (top, bottom) => (TOUCH ? (top + bottom / 2) / 2 : (top + bottom)
 const norm = (s) => s.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss")
   .replace(/ð/g, "d").replace(/þ/g, "th")
   .normalize("NFD").replace(/[̀-ͯ]/g, "")
-  .replace(/&/g, " and ").replace(/[.\-'’,]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "");
+  .replace(/&/g, " and ").replace(/[.\-'’,،]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "")
+  // Arabic: no vowel marks or tatweel, one alif, ة as ه, ى as ي, and no leading "al-" (ال)
+  .replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه")
+  .replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/^ال(?=\S{2})/, "");
 
 // Optimal string alignment distance: a swapped pair of letters counts as one mistake.
 function dist(a, b) {
@@ -188,7 +191,7 @@ function correct(result, id = selected) {
   const label = QUIZ.okText ? QUIZ.okText(id) : QUIZ.label(id);
   save();
   tick(); // show the new time at once
-  toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt", "接受", "正解")}: ${label}`);
+  toast(result === "exact" ? `✓ ${label}` : `✓ ${t("Accepted", "Godkendt", "接受", "正解", "مقبول")}: ${label}`);
   if (LIST) { $("answer").value = ""; $("answer").classList.remove("wrong"); }
   if (isDone()) { end(); return; }
   if (LIST) { repaint(); return; }
@@ -262,8 +265,8 @@ function toast(text, bad = false, flag = null) {
 // ---------- the end: all found, or Finish ----------
 function mistakes() {
   const k = state.wrong || 0, h = state.hints || 0;
-  return (k === 1 ? t("1 mistake", "1 fejl", "错1次", "ミス1回") : t(`${k} mistakes`, `${k} fejl`, `错${k}次`, `ミス${k}回`)) +
-    (!h ? "" : " · " + (h === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回") : t(`${h} hints`, `${h} hints`, `提示${h}次`, `ヒント${h}回`)));
+  return (k === 1 ? t("1 mistake", "1 fejl", "错1次", "ミス1回", "خطأ واحد") : t(`${k} mistakes`, `${k} fejl`, `错${k}次`, `ミス${k}回`, `${k} أخطاء`)) +
+    (!h ? "" : " · " + (h === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回", "تلميح واحد") : t(`${h} hints`, `${h} hints`, `提示${h}次`, `ヒント${h}回`, `${h} تلميحات`)));
 }
 
 // ---------- hints (QUIZ.hint, list mode) ----------
@@ -286,7 +289,7 @@ function useHint() {
 function duration() {
   const s = Math.round(((state.end || Date.now()) - state.start) / 1000);
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
-  return (h ? `${h} ${t("h", "t", "小时", "時間")} ` : "") + (h || m ? `${m} min ` : "") + `${sec} s`;
+  return (h ? `${h} ${t("h", "t", "小时", "時間", "س")} ` : "") + (h || m ? `${m} min ` : "") + `${sec} s`;
 }
 function end() {
   if (!state.end) { state.end = Date.now(); save(); }
@@ -294,16 +297,16 @@ function end() {
 }
 function showEnd() {
   const n = state.found.length, r = QUIZ.result && QUIZ.result(), all = r ? r.won : n === TOTAL;
-  $("wintitle").textContent = r ? r.title : all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`, `你答出了${TOTAL}个中的${n}个`, `${TOTAL}個中${n}個正解`);
+  $("wintitle").textContent = r ? r.title : all ? QUIZ.winText(TOTAL) : t(`You named ${n} of ${TOTAL}`, `Du nævnte ${n} af ${TOTAL}`, `你答出了${TOTAL}个中的${n}个`, `${TOTAL}個中${n}個正解`, `سمّيت ${n} من ${TOTAL}`);
   $("wintime").textContent = r && r.lines ? r.lines[0]
-    : (r ? r.line + " · " : "") + (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：") : t("Time: ", "Tid: ", "用时：", "タイム：")) + duration() + " · " + mistakes();
+    : (r ? r.line + " · " : "") + (CLOCK ? t("You lasted ", "Du holdt ", "你坚持了", "記録：", "صمدت ") : t("Time: ", "Tid: ", "用时：", "タイム：", "الوقت: ")) + duration() + " · " + mistakes();
   $("winstats").textContent = r && r.lines ? r.lines.slice(1).join(" · ") : "";
   $("winstats").hidden = !$("winstats").textContent;
-  $("reveal").textContent = all || state.shown ? t("Close", "Luk", "关闭", "閉じる") : t("Show answers", "Vis svarene", "显示答案", "答えを見る");
+  $("reveal").textContent = all || state.shown ? t("Close", "Luk", "关闭", "閉じる", "إغلاق") : t("Show answers", "Vis svarene", "显示答案", "答えを見る", "عرض الإجابات");
   $("win").hidden = false;
 }
 function setEndButton() {
-  $("finish").textContent = isOver() ? t("Results", "Resultat", "结果", "結果") : t("Finish", "Afslut", "结束", "終了");
+  $("finish").textContent = isOver() ? t("Results", "Resultat", "结果", "結果", "النتائج") : t("Finish", "Afslut", "结束", "終了", "إنهاء");
   $("finish").hidden = CLOCK && !state.start; // nothing to finish before Start
 }
 
@@ -331,7 +334,7 @@ async function share() {
     ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
     document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
   }
-  toast(t("Copied: paste it anywhere", "Kopieret: sæt det ind hvor du vil", "已复制：可粘贴到任何地方", "コピーしました：どこにでも貼り付けられます"));
+  toast(t("Copied: paste it anywhere", "Kopieret: sæt det ind hvor du vil", "已复制：可粘贴到任何地方", "コピーしました：どこにでも貼り付けられます", "نُسخ: الصقه في أي مكان"));
 }
 
 function restart() {
@@ -347,8 +350,8 @@ function initQuiz(h = {}) {
   hooks = h;
   document.body.insertAdjacentHTML("beforeend", `
 <div class="bar" id="tools">
-  <button id="home" title="${t("Back", "Tilbage", "返回", "戻る")}" aria-label="${t("Back", "Tilbage", "返回", "戻る")}">←</button>
-  <button id="restart">${t("Restart", "Forfra", "重新开始", "やり直す")}</button>
+  <button id="home" title="${t("Back", "Tilbage", "返回", "戻る", "رجوع")}" aria-label="${t("Back", "Tilbage", "返回", "戻る", "رجوع")}">${t("←", "←", "←", "←", "→")}</button>
+  <button id="restart">${t("Restart", "Forfra", "重新开始", "やり直す", "إعادة البدء")}</button>
 </div>
 <div class="bar" id="status"><span id="counter">0 / 0</span></div>
 <div id="toast"></div>
@@ -356,29 +359,29 @@ function initQuiz(h = {}) {
   <h2 id="wintitle"></h2>
   <p id="wintime"></p>
   <p id="winstats" hidden></p>
-  <p class="row"><button id="share">${t("Share", "Del", "分享", "シェア")}</button><button id="reveal"></button></p>
-  ${ONCE ? "" : `<button id="again">${t("Play again", "Spil igen", "再玩一次", "もう一度")}</button>`}
+  <p class="row"><button id="share">${t("Share", "Del", "分享", "シェア", "مشاركة")}</button><button id="reveal"></button></p>
+  ${ONCE ? "" : `<button id="again">${t("Play again", "Spil igen", "再玩一次", "もう一度", "العب مجددًا")}</button>`}
 </div></div>
 ${CLOCK && !state.start ? `<div id="startbox"><div>
   <h2>${document.title}</h2>
   <p>${QUIZ.rules || t(`You start with ${CLOCK.start} seconds. A right answer gives ${CLOCK.gain} more, a wrong one takes ${CLOCK.loss}.`,
-    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`, `开始时有${CLOCK.start}秒。答对加${CLOCK.gain}秒，答错减${CLOCK.loss}秒。`, `持ち時間は${CLOCK.start}秒。正解で${CLOCK.gain}秒増え、不正解で${CLOCK.loss}秒減ります。`)}</p>
-  ${ONCE ? `<p>${t("You can play it once.", "Du kan spille den én gang.", "只能玩一次。", "プレイできるのは1回だけです。")}</p>` : ""}
-  <button id="go">${t("Start", "Start", "开始", "スタート")}</button>
+    `Du starter med ${CLOCK.start} sekunder. Et rigtigt svar giver ${CLOCK.gain} mere, et forkert tager ${CLOCK.loss}.`, `开始时有${CLOCK.start}秒。答对加${CLOCK.gain}秒，答错减${CLOCK.loss}秒。`, `持ち時間は${CLOCK.start}秒。正解で${CLOCK.gain}秒増え、不正解で${CLOCK.loss}秒減ります。`, `تبدأ بـ${CLOCK.start} ثانية. الإجابة الصحيحة تضيف ${CLOCK.gain}، والخاطئة تنقص ${CLOCK.loss}.`)}</p>
+  ${ONCE ? `<p>${t("You can play it once.", "Du kan spille den én gang.", "只能玩一次。", "プレイできるのは1回だけです。", "يمكنك لعبه مرة واحدة.")}</p>` : ""}
+  <button id="go">${t("Start", "Start", "开始", "スタート", "ابدأ")}</button>
 </div></div>` : ""}
 <div class="bar" id="endtools"><button id="finish"></button></div>`);
   const ask = document.createElement("div");
   ask.id = "ask"; ask.hidden = !LIST;
   if (!h.askSlot) ask.className = "floating";
   ask.innerHTML = FIND ? `
-  <div class="findrow"><p id="prompt"></p><button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ")}</button></div>
+  <div class="findrow"><p id="prompt"></p><button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ", "تخطَّ")}</button></div>
   <img id="askflag" alt="">` : `
   ${CLOCK ? `<div class="cluerow"><p id="prompt"></p><span id="delta"></span><span id="clock"></span></div>` : `<p id="prompt"></p>`}
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <button type="submit">OK</button>
-    ${HINT ? `<button type="button" id="hint" hidden>💡 ${t("Hint", "Hint", "提示", "ヒント")}</button>` : ""}
-    ${LIST ? "" : h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk", "关闭", "閉じる")}">✕</button>`}
+    ${HINT ? `<button type="button" id="hint" hidden>💡 ${t("Hint", "Hint", "提示", "ヒント", "تلميح")}</button>` : ""}
+    ${LIST ? "" : h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ", "تخطَّ")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk", "关闭", "閉じる", "إغلاق")}">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
   for (const b of document.querySelectorAll(".lang-switch")) b.remove(); // lang.js's own, on a page that loads this late
@@ -407,7 +410,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
     if (LIST) {
       if (isOver()) return;
       const m = matchAny(input.value);
-      if (m && isFound(m[0]) && !(QUIZ.again && QUIZ.again(m[0]))) { toast(t(`Already found: ${QUIZ.label(m[0])}`, `Allerede fundet: ${QUIZ.label(m[0])}`, `已经答过：${QUIZ.label(m[0])}`, `回答済み：${QUIZ.label(m[0])}`)); input.value = ""; return; }
+      if (m && isFound(m[0]) && !(QUIZ.again && QUIZ.again(m[0]))) { toast(t(`Already found: ${QUIZ.label(m[0])}`, `Allerede fundet: ${QUIZ.label(m[0])}`, `已经答过：${QUIZ.label(m[0])}`, `回答済み：${QUIZ.label(m[0])}`, `وُجدت من قبل: ${QUIZ.label(m[0])}`)); input.value = ""; return; }
       if (m && QUIZ.allowed && !QUIZ.allowed(m[0])) {
         input.classList.add("wrong"); miss(); input.select();
         toast(`✗ ${QUIZ.notAllowed(m[0])}`, true);
@@ -442,7 +445,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
     if (reveal) { state.shown = true; save(); }
     $("win").hidden = true; repaint();
     // Find mode: the answers are places, so say how to see which flag is whose.
-    if (FIND) toast(t("Tap a country to see its flag", "Tryk på et land for at se dets flag", "点击国家查看其国旗", "国をタップすると国旗が見られます"));
+    if (FIND) toast(t("Tap a country to see its flag", "Tryk på et land for at se dets flag", "点击国家查看其国旗", "国をタップすると国旗が見られます", "انقر على دولة لترى علمها"));
   };
   if (CLOCK) {
     if (!state.start) { input.disabled = true; $("go").onclick = begin; }
@@ -450,10 +453,10 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   }
   $("finish").onclick = () => {
     if (isOver()) showEnd();
-    else if (confirm(ONCE ? t("End the game now? You can't play it again.", "Afslut spillet nu? Du kan ikke spille den igen.", "现在结束游戏？之后不能再玩。", "ゲームを終了しますか？もう一度プレイすることはできません。")
-      : t("End the game now? You can then see the answers you missed.", "Afslut spillet nu? Bagefter kan du se de svar, du manglede.", "现在结束游戏？之后可以查看你漏掉的答案。", "ゲームを終了しますか？答えられなかったものを確認できます。"))) end();
+    else if (confirm(ONCE ? t("End the game now? You can't play it again.", "Afslut spillet nu? Du kan ikke spille den igen.", "现在结束游戏？之后不能再玩。", "ゲームを終了しますか？もう一度プレイすることはできません。", "إنهاء اللعبة الآن؟ لن تستطيع لعبها مجددًا.")
+      : t("End the game now? You can then see the answers you missed.", "Afslut spillet nu? Bagefter kan du se de svar, du manglede.", "现在结束游戏？之后可以查看你漏掉的答案。", "ゲームを終了しますか？答えられなかったものを確認できます。", "إنهاء اللعبة الآن؟ ستتمكن بعدها من رؤية الإجابات التي فاتتك."))) end();
   };
-  if (!ONCE) $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet.", "重新开始？你的进度将被清除。", "最初からやり直しますか？進行状況は消去されます。"))) restart(); };
+  if (!ONCE) $("restart").onclick = () => { if (confirm(t("Start over? Your progress is cleared.", "Start forfra? Dine fremskridt bliver slettet.", "重新开始？你的进度将被清除。", "最初からやり直しますか？進行状況は消去されます。", "البدء من جديد؟ سيُمسح تقدّمك."))) restart(); };
   $("home").onclick = () => { location.href = "../"; };
 
   if (isDone() && !state.end) { state.end = Date.now(); save(); } // saved before Finish existed

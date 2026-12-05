@@ -7,7 +7,7 @@
 <link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../shared/icon-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
-<title data-da="Asien: genkend lande ud fra deres omrids" data-zh="亚洲：从轮廓认国家" data-ja="アジア：形から国を当てる">Asia: recognize countries from their outline</title>
+<title data-da="Asien: genkend lande ud fra deres omrids" data-zh="亚洲：从轮廓认国家" data-ja="アジア：形から国を当てる" data-ar="آسيا: تعرّف على الدول من أشكالها">Asia: recognize countries from their outline</title>
 <script src="../../shared/lang.js"></script>
 <link rel="stylesheet" href="../../shared/quiz-core.css">
 <link rel="stylesheet" href="../../shared/flag-quiz.css">
@@ -22,9 +22,9 @@ const QUIZ = {
   key: "asia-outlines-v1",
   answers: ASIA,
   flag: (id) => outlineImage(ASIA_OUTLINES[id]),
-  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?", "哪个国家是这个形状？", "この形の国は？"),
+  prompt: () => t("Which country has this shape?", "Hvilket land har denne form?", "哪个国家是这个形状？", "この形の国は？", "أي دولة لها هذا الشكل؟"),
   label: (id) => ASIA[id][0],
-  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`, `你认出了全部${n}个轮廓！`, `${n}の形をすべて当てました！`),
+  winText: (n) => t(`You recognized all ${n} outlines!`, `Du kendte alle ${n} omrids!`, `你认出了全部${n}个轮廓！`, `${n}の形をすべて当てました！`, `تعرّفت على الأشكال الـ${n} كلها!`),
 };
 </script>
 <script src="../../shared/quiz-core.js"></script>

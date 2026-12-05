@@ -55,3 +55,24 @@ addNames(ASIA_CAPITALS, {
   timorleste: "ディリ", turkey: "アンカラ", turkmenistan: "アシガバート", uae: "アブダビ",
   uzbekistan: "タシケント", vietnam: "ハノイ", yemen: "サヌア",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(ASIA_CAPITALS, {
+  afghanistan: "كابل", armenia: "يريفان", azerbaijan: "باكو", bahrain: "المنامة", bangladesh: "دكا",
+  bhutan: "تيمفو", brunei: "بندر سري بكاوان", cambodia: "بنوم بنه", china: "بكين", cyprus: "نيقوسيا",
+  georgia: "تبليسي", india: "نيودلهي", indonesia: "جاكرتا", iran: "طهران", iraq: "بغداد",
+  israel: "القدس", japan: "طوكيو", jordan: "عمّان", kazakhstan: "أستانا",
+  kuwait: ["مدينة الكويت", "الكويت"], kyrgyzstan: "بيشكيك", laos: "فيينتيان", lebanon: "بيروت",
+  malaysia: "كوالالمبور", maldives: "ماليه", mongolia: "أولان باتور", myanmar: "نايبيداو",
+  nepal: "كاتماندو", northkorea: "بيونغ يانغ", oman: "مسقط", pakistan: "إسلام آباد",
+  palestine: "رام الله", philippines: "مانيلا", qatar: "الدوحة", russia: "موسكو",
+  saudiarabia: "الرياض", singapore: "سنغافورة", southkorea: "سول",
+  srilanka: "سري جاياواردنابورا كوتي", syria: "دمشق", taiwan: "تايبيه", tajikistan: "دوشنبه",
+  thailand: "بانكوك", timorleste: "ديلي", turkey: "أنقرة", turkmenistan: "عشق آباد", uae: "أبوظبي",
+  uzbekistan: "طشقند", vietnam: "هانوي", yemen: "صنعاء",
+}, "ar");
+addNames(ASIA_CAPITALS, {
+  bahrain: "المنامة", iraq: "بغداد", jordan: "عمّان", kuwait: ["مدينة الكويت", "الكويت"],
+  lebanon: "بيروت", oman: "مسقط", palestine: "رام الله", qatar: "الدوحة", saudiarabia: "الرياض",
+  syria: "دمشق", uae: "أبوظبي", yemen: "صنعاء",
+}, "ar", true);

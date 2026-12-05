@@ -19,3 +19,10 @@ addNames(SOUTH_AMERICA_CAPITALS, {
   colombia: "ボゴタ", ecuador: "キト", guyana: "ジョージタウン", paraguay: "アスンシオン", peru: "リマ",
   suriname: "パラマリボ", uruguay: "モンテビデオ", venezuela: "カラカス",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic; the
+// Arab countries' capitals' names are their own language's, so they count in every language.
+addNames(SOUTH_AMERICA_CAPITALS, {
+  argentina: "بوينس آيرس", bolivia: "سوكري", brazil: "برازيليا", chile: "سانتياغو",
+  colombia: "بوغوتا", ecuador: "كيتو", guyana: "جورجتاون", paraguay: "أسونسيون", peru: "ليما",
+  suriname: "باراماريبو", uruguay: "مونتيفيديو", venezuela: "كاراكاس",
+}, "ar");
