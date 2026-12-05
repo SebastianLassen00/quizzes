@@ -156,6 +156,11 @@ the best next country from where the route is now (quiz-core's `QUIZ.hint`, list
 Hints used are saved and counted on the end screen and in Share, like wrong guesses. The route
 game's Share is in words, not squares ("✅ 15 countries, 7 more than the shortest (8)", then wrong
 guesses, hints and time), through `result().shareLines`.
+A day can also be the longest-route game (`longest: { from, to, best, proven }`, no clock):
+`shared/longest-route.js` (+ `.css`). You stand in one country at a time (a marker on it) and name a
+neighbour of it, never going back; you finish by naming the goal and lose when it can't be reached
+any more. `best` is the longest route there is, found offline by a search over `world/borders.js`
+(see that file's header); hints and Share work as in the route game.
 To try a day as often as you like, open `daily/?practice` (or `?practice&day=<date>`, a later day
 too) on a local server: it only works on localhost, with Restart and its own saved try.
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser without
