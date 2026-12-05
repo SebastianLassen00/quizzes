@@ -84,6 +84,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   Regions go by size, each before the larger one around it (Scandinavia, Nordic, Middle East,
   Greater Middle East); Countries are sorted by name in the page's language when it loads. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
+  A region's or country's page groups its quizzes in sections by kind, each an `<h2>` and a
+  `<ul>`: Map (the places, capitals), Flags (or Coats of arms), Top 10 (cities, populous,
+  largest) and Nature (the world's peaks, lakes and rivers); a new quiz goes in its kind's section.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.
 - `flag-map/` is the map game in find mode (`QUIZ.find`, see `quiz-core.js`): the box shows a flag
