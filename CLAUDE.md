@@ -140,9 +140,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   with the most people or the largest area, in the list game. The numbers are in `world/numbers.js`
   (written by `tools/country-numbers.mjs`, whose header says why area isn't the World Bank's), and
   `topTen()` there picks a page's answers from its names object.
-- `world/peaks/` (countries with a mountain above 5000 m), `world/lakes/` (the 10 largest lakes) and
-  `world/rivers/` (the 10 longest) are the map game in list mode with their own answers and numbers in
-  the page. The lakes' shapes and rivers' lines are `world/lakes.js` and `world/rivers.js`, written by
+- `world/peaks/` (countries with a mountain above 5000 m), `world/lakes/` (the 10 largest lakes),
+  `world/rivers/` (the 10 longest) and `world/mountains/` (the 14 above 8000 m, dots at their summits) are the map game in list mode with their own answers and numbers in
+  the page. Their shapes, lines and dots are `world/lakes.js`, `world/rivers.js` and `world/mountains.js`, written by
   `tools/world-map.mjs` when given Natural Earth's lakes and rivers (see its header); the page adds
   them to `MAP.countries`, so every country is plain land.
 

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name all 14 mountains higher than 8000 metres, and see them appear on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="World: the mountains above 8000 m">
+<meta property="og:description" content="Name all 14 mountains higher than 8000 metres, and see them appear on the map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Verden: bjergene over 8000 m" data-zh="世界：8000米以上的山峰" data-ja="世界：8000 m峰" data-ar="العالم: الجبال الأعلى من 8000 م">World: the mountains above 8000 m</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+<style>
+  /* No country is asked for: the whole map is plain land with its borders. A summit shows only
+     once it's named (or shown at the end). */
+  #other, #rest path { fill: var(--land); }
+  .dot:not(.found):not(.shown), .hit:not(.found):not(.shown) { display: none; }
+</style>
+</head>
+<body>
+<script>
+// The 14 mountains above 8000 m (the "eight-thousanders"), with their heights in metres
+// (Wikipedia's list of eight-thousanders). Every spelling here counts in every language; addNames
+// adds each language's own.
+const HEIGHT = {
+  everest: 8849, k2: 8611, kangchenjunga: 8586, lhotse: 8516, makalu: 8485, choyu: 8188,
+  dhaulagiri: 8167, manaslu: 8163, nangaparbat: 8126, annapurna: 8091, gasherbrum1: 8080,
+  broadpeak: 8051, gasherbrum2: 8035, shishapangma: 8027,
+};
+const PEAK_NAMES = {
+  everest: ["Mount Everest", "Everest", "Sagarmatha", "Chomolungma", "Qomolangma", "珠穆朗玛峰"],
+  k2: ["K2", "Chhogori", "Mount Godwin-Austen", "乔戈里峰"],
+  kangchenjunga: ["Kangchenjunga", "Kanchenjunga", "Kangchendzonga", "Khangchendzonga"],
+  lhotse: ["Lhotse", "洛子峰"],
+  makalu: ["Makalu", "马卡鲁峰"],
+  choyu: ["Cho Oyu", "卓奥友峰"],
+  dhaulagiri: ["Dhaulagiri"],
+  manaslu: ["Manaslu"],
+  nangaparbat: ["Nanga Parbat", "Diamer"],
+  annapurna: ["Annapurna", "Annapurna I"],
+  gasherbrum1: ["Gasherbrum I", "Gasherbrum 1", "Hidden Peak", "加舒尔布鲁木I峰"],
+  broadpeak: ["Broad Peak", "Faichan Kangri", "布洛阿特峰"],
+  gasherbrum2: ["Gasherbrum II", "Gasherbrum 2", "加舒尔布鲁木II峰"],
+  shishapangma: ["Shishapangma", "Shisha Pangma", "Xixabangma", "希夏邦马峰"],
+};
+addNames(PEAK_NAMES, {
+  everest: "珠穆朗玛峰", k2: ["乔戈里峰", "K2"], kangchenjunga: "干城章嘉峰", lhotse: "洛子峰", makalu: "马卡鲁峰",
+  choyu: "卓奥友峰", dhaulagiri: "道拉吉里峰", manaslu: "马纳斯卢峰", nangaparbat: "南迦帕尔巴特峰",
+  annapurna: "安纳布尔纳峰", gasherbrum1: "加舒尔布鲁木I峰", broadpeak: "布洛阿特峰", gasherbrum2: "加舒尔布鲁木II峰",
+  shishapangma: "希夏邦马峰",
+}, "zh");
+addNames(PEAK_NAMES, {
+  everest: "エベレスト", k2: "K2", kangchenjunga: "カンチェンジュンガ", lhotse: "ローツェ", makalu: "マカルー",
+  choyu: ["チョ・オユー", "チョーオユー"], dhaulagiri: "ダウラギリ", manaslu: "マナスル", nangaparbat: "ナンガ・パルバット",
+  annapurna: "アンナプルナ", gasherbrum1: ["ガッシャーブルムI峰", "ガッシャーブルム1峰"], broadpeak: "ブロード・ピーク",
+  gasherbrum2: ["ガッシャーブルムII峰", "ガッシャーブルム2峰"], shishapangma: "シシャパンマ",
+}, "ja");
+addNames(PEAK_NAMES, {
+  everest: ["جبل إيفرست", "إيفرست"], k2: ["كي 2", "K2"], kangchenjunga: "كانشينجونغا", lhotse: "لوتسي",
+  makalu: "ماكالو", choyu: "تشو أويو", dhaulagiri: "داولاغيري", manaslu: "ماناسلو", nangaparbat: "نانغا باربات",
+  annapurna: "أنابورنا", gasherbrum1: "غاشربروم 1", broadpeak: "برود بيك", gasherbrum2: "غاشربروم 2",
+  shishapangma: "شيشابانغما",
+}, "ar");
+const metres = (id) => HEIGHT[id].toLocaleString(document.documentElement.lang) + " m";
+const QUIZ = {
+  key: "world-mountains-v1",
+  answers: PEAK_NAMES,
+  list: true,
+  focus: ["pakistan", "nepal", "bhutan"], // all 14 are in the Himalaya and Karakoram
+  prompt: () => t("Name all 14 mountains higher than 8000 m, in any order.", "Nævn alle 14 bjerge over 8000 m, i vilkårlig rækkefølge.",
+    "说出全部14座海拔8000米以上的山峰，顺序不限。", "標高8000 mを超える14座をすべて答えてください（順不同）。", "سمِّ الجبال الـ14 الأعلى من 8000 م، بأي ترتيب."),
+  label: (id) => `${PEAK_NAMES[id][0]} (${metres(id)})`,
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../mountains.js"></script>
+<!-- The summits go on the world map as its places to name: every country is then plain land. -->
+<script>Object.assign(MAP.countries, MOUNTAINS);</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
