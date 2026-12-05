@@ -121,7 +121,7 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   (`counties/`, `capitals/`: the 15 fylker of 2024; Natural Earth still has the old 19, so its map comes from
   Kartverket, see `tools/norway-map.mjs`), `finland/` (`regions/`, `capitals/`: the 19 maakunnat, map from
   Statistics Finland's 2026 borders) and `iceland/` (`regions/`: the 8 landshlutar, which have no capitals;
-  its `cities/` are towns, Greater Reykjavík as one), and `oman/` (`governorates/`, `capitals/`: the 11 muhafazat, map from Natural Earth).
+  its `cities/` are towns, Greater Reykjavík as one), and `oman/` (`governorates/`, `capitals/`: the 11 muhafazat, map from Natural Earth; its `cities/` count the capital area as one Muscat).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
   neighbours keep identical borders. Denmark has two maps, `map-regions.js` (each region joined
