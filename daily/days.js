@@ -87,6 +87,20 @@ const DAILY = {
     game: "map",
     route: { from: "norway", to: "nigeria" },
   },
+  "2026-12-05": {
+    name: ["From Sweden to Denmark", "Fra Sverige til Danmark", "从瑞典到丹麦", "スウェーデンからデンマークへ"],
+    prompt: ["Start in Sweden and reach Denmark over land (no bridges!): name a country bordering your route so far.",
+             "Start i Sverige og nå Danmark over land (ingen broer!): nævn et land, der grænser op til din rute indtil nu.",
+             "从瑞典出发，走陆路到达丹麦（不许过桥！）：说出一个与你目前路线接壤的国家。",
+             "スウェーデンから陸路でデンマークへ（橋は禁止！）：今のルートと国境を接する国を答えてください。"],
+    load: [...WORLD_DATA, "world/map.js", "world/borders.js"],
+    answers: "WORLD",
+    game: "map",
+    // 20 minutes over the Øresund bridge; on foot it's round the Baltic: Finland, Russia, Belarus
+    // (or Ukraine), Poland and Germany at best.
+    route: { from: "sweden", to: "denmark" },
+    also: ["scandinavia", "nordic"],
+  },
 };
 // Where a day's daily try is saved.
 const dailyKey = (date) => `daily-${date}` + (DAILY[date] && DAILY[date].version ? `-v${DAILY[date].version}` : "");

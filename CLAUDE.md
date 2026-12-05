@@ -76,7 +76,9 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
 - `<region>/<quiz>/index.html`: one quiz. Only its `QUIZ` settings (answers, question text,
   storage key) plus the tags that load names, data, core and game.
 - `<region>/index.html` lists that region's quizzes; the root `index.html` links each region,
-  grouped under the Daily quiz card: World first, then Continents, Regions, Countries and Other. Both kinds of overview page share
+  grouped under the Daily quiz card: World first, then Continents, Regions, Countries and Other.
+  Regions go by size, each before the larger one around it (Scandinavia, Nordic, Middle East,
+  Greater Middle East); Countries are sorted by name in the page's language when it loads. Both kinds of overview page share
   `shared/overview.css`: each entry is a card with a bold name and, if useful, a one-line note.
 - Today: `europe/`, `north-america/`, `south-america/`, `asia/`, `africa/` and `oceania/`, each
   with `countries/`, `capitals/`, `flags/`, `flag-map/` and `outlines/`.
@@ -145,6 +147,11 @@ part of a country: an answer only enters (and colours) the parts touching the ro
 Poland is Kaliningrad, and Russia must be named again from the mainland side (the maps carry
 cut-off parts' outlines as `MAP.countries[id].parts`)
 (the tool's `JOINED` lists pieces linked by road over water, such as Turkey across the Bosporus).
+After a wrong guess the route game offers a 💡 Hint: the first letter (in the player's language) of
+the best next country from where the route is now (quiz-core's `QUIZ.hint`, list mode only).
+Hints used are saved and counted on the end screen and in Share, like wrong guesses. The route
+game's Share is in words, not squares ("✅ 15 countries, 7 more than the shortest (8)", then wrong
+guesses, hints and time), through `result().shareLines`.
 To try a day as often as you like, open `daily/?practice` (or `?practice&day=<date>`, a later day
 too) on a local server: it only works on localhost, with Restart and its own saved try.
 The daily page loads the shared files with `?v=N`; raise it when they change, as a browser without

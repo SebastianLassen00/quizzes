@@ -12,6 +12,8 @@
 //   route  { from, to }: country ids (BORDERS is world/borders.js, made by tools/world-map.mjs)
 // then loads world/borders.js, this file, quiz-core.js and map-quiz.js. The two ends show from the
 // start, and the map opens on them. Show answers fills in one shortest route.
+// After a wrong guess, a hint (quiz-core's QUIZ.hint) gives the first letter, in the player's
+// language, of the best next country from where the route is now, detours and all.
 
 const ROUTE = QUIZ.route;
 const countryOf = (part) => part.split("#")[0];
@@ -55,14 +57,26 @@ const borders = (parts, id) => parts.some((p) => BORDERS[p].some((q) => countryO
 const FROM = steps(partsOf(ROUTE.from)), TO = steps(partsOf(ROUTE.to));
 const D = Math.min(...partsOf(ROUTE.to).map((p) => FROM[p] ?? Infinity));
 const MIN = D - 1; // countries between the two on the shortest route
-// The countries on some shortest route, and one such route to show at the end.
+// The parts on some shortest route, and one such route to show at the end.
 const BEST_PARTS = Object.keys(FROM).filter((p) => FROM[p] + (TO[p] ?? Infinity) === D);
-const ON_BEST = new Set(BEST_PARTS.map(countryOf));
 const BEST = [];
 for (let p = BEST_PARTS.find((q) => FROM[q] === 0); FROM[p] < D - 1;) {
   p = BORDERS[p].find((q) => FROM[q] === FROM[p] + 1 && BEST_PARTS.includes(q));
   BEST.push(countryOf(p));
 }
+
+// The best country to name next: one taking you into a part nearest the goal. Of several, the one
+// on Show answers' route if any, else the first by id, so a reload never changes the hint.
+function bestNext() {
+  let best = null, bestD = Infinity;
+  for (const id of Object.keys(QUIZ.answers).sort()) {
+    const d = Math.min(...enters(id).map((p) => TO[p] ?? Infinity));
+    if (d < bestD || (d === bestD && BEST.includes(id) && !BEST.includes(best))) { best = id; bestD = d; }
+  }
+  return best;
+}
+
+const countries = (n) => n === 1 ? t("1 country", "1 land", "1个国家", "1か国") : t(`${n} countries`, `${n} lande`, `${n}个国家`, `${n}か国`);
 
 Object.assign(QUIZ, {
   given: [ROUTE.from, ROUTE.to],
@@ -84,6 +98,11 @@ Object.assign(QUIZ, {
   },
   counter: () => t(`${state.found.length} named`, `${state.found.length} nævnt`, `已说出${state.found.length}个`, `${state.found.length}か国`),
   reveal: (id) => !QUIZ.done() && BEST.includes(id), // once you're there, your own route stands
+  hint: () => {
+    const id = bestNext(), letter = [...QUIZ.label(id)][0].toUpperCase();
+    return t(`Hint: a country starting with ${letter}`, `Hint: et land, der starter med ${letter}`,
+      `提示：一个以“${letter}”开头的国家`, `ヒント：「${letter}」で始まる国`);
+  },
   result: () => {
     const won = QUIZ.done(), n = state.found.length, perfect = won && n === MIN && !state.wrong;
     return {
@@ -95,10 +114,23 @@ Object.assign(QUIZ, {
         `说出了1个国家，最短路线需要${MIN}个`, `1か国を回答、最短ルートは${MIN}か国`)
         : t(`${n} countries named, the shortest route needs ${MIN}`, `${n} lande nævnt, den korteste rute kræver ${MIN}`,
         `说出了${n}个国家，最短路线需要${MIN}个`, `${n}か国を回答、最短ルートは${MIN}か国`),
-      share: [
-        `${perfect ? "🏆" : won ? "✅" : "🛑"} ${n} (${t("shortest", "korteste", "最短", "最短")} ${MIN})`,
-        // One square per country named, in order: on a shortest route or not.
-        state.found.map((id) => (ON_BEST.has(id) ? "🟩" : "🟧")).join("") || "⬜",
+      // In words, one line for the route and one for the rest, e.g.
+      //   ✅ 15 countries, 7 more than the shortest (8)
+      //   ❌ 16 wrong · 💡 1 hint · ⏱ 4 min 20 s
+      shareLines: [
+        perfect ? "🏆 " + t(`Shortest route: ${countries(n)}, no mistakes`, `Korteste rute: ${countries(n)}, ingen fejl`,
+          `最短路线：${countries(n)}，零失误`, `最短ルート：${countries(n)}、ミスなし`)
+        : won && n <= MIN ? "✅ " + t(`Shortest route: ${countries(n)}`, `Korteste rute: ${countries(n)}`,
+          `最短路线：${countries(n)}`, `最短ルート：${countries(n)}`)
+        : won ? "✅ " + t(`${countries(n)}, ${n - MIN} more than the shortest (${MIN})`, `${countries(n)}, ${n - MIN} flere end den korteste (${MIN})`,
+          `${countries(n)}，比最短路线（${MIN}个）多${n - MIN}个`, `${countries(n)}、最短（${MIN}か国）より${n - MIN}か国多い`)
+        : "🛑 " + t(`Didn't get there: ${countries(n)} named, the shortest needs ${MIN}`,
+          `Nåede ikke frem: ${countries(n)} nævnt, den korteste kræver ${MIN}`,
+          `没有到达：说出了${countries(n)}，最短路线需要${MIN}个`, `到着できず：${countries(n)}を回答、最短は${MIN}か国`),
+        [`❌ ${t(`${state.wrong || 0} wrong`, `${state.wrong || 0} forkerte`, `错${state.wrong || 0}次`, `ミス${state.wrong || 0}回`)}`,
+          ...(state.hints ? [`💡 ${state.hints === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回")
+            : t(`${state.hints} hints`, `${state.hints} hints`, `提示${state.hints}次`, `ヒント${state.hints}回`)}`] : []),
+          `⏱ ${duration()}`].join(" · "),
       ],
     };
   },

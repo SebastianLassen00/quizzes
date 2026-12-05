@@ -11,6 +11,8 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 ## Bugs / annoyances
 
 ## Done
+- Route game hints: after a wrong guess, a 💡 Hint gives the first letter of the best next country
+  (counted on the end screen and in Share).
 - Map/globe: tapping a country you've already answered shows its name.
 - Share button: copies score, time, a bar of ten squares and the link.
 - Finish button (bottom right): ends the game early; the end screen has Share and Show answers,

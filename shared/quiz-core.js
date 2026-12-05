@@ -52,7 +52,11 @@
 //   done()    true when the game is won (default: everything found)
 //   counter() the counter's text (default: "found / total")
 //   reveal(id) whether Show answers fills in this open one (default: all of them)
-//   result()  { won, title, line, share: [score, squares] } for the end screen and Share
+//   result()  { won, title, line, share: [score, squares] } for the end screen and Share; or
+//             shareLines: [lines] instead of share, when the game says it all in words (route)
+//   hint()    list mode: the hint's text for where the game is now. A 💡 Hint button appears
+//             after a wrong guess; tapping it puts the hint in place of the prompt until the
+//             next right answer. Hints used are saved and counted (end screen, Share).
 
 const ANSWERS = QUIZ.answers;
 const IDS = Object.keys(ANSWERS);
@@ -109,7 +113,9 @@ function check(input, id) {
 // ---------- progress ----------
 // state: { found: [ids], start, end? (when the game ended: all found or Finish), shown? (the
 // missed answers are filled in), wrong? (wrong guesses: a typed answer or tapped place that was
-// wrong; empty input and Skip don't count) }
+// wrong; empty input and Skip don't count), and with QUIZ.hint: missAt? (state.found.length at the
+// last wrong guess: the Hint button shows while it's still that), hints? (how many were used),
+// hintAt? (state.found.length when the last one was: it shows while it's still that) }
 const CLOCK = QUIZ.clock || null;
 const ONCE = !!QUIZ.once;
 // state.start: when the game began (against the clock: when Start was pressed; unset before);
@@ -124,6 +130,7 @@ const isOver = () => !!state.end;
 let selected = null;
 const FIND = !!QUIZ.find;
 const LIST = !!QUIZ.list;
+const HINT = LIST && QUIZ.hint ? QUIZ.hint : null;
 const isSel = (id) => !FIND && id === selected;
 let hooks = {};
 
@@ -168,7 +175,8 @@ function tap(id) {
 function miss() {
   if (CLOCK) addTime(-CLOCK.loss); // first: an older save works the deadline out from the counts
   state.wrong = (state.wrong || 0) + 1;
-  save(); shake();
+  if (HINT) state.missAt = state.found.length;
+  save(); shake(); showHint();
   if (CLOCK) tick();
 }
 function shake() { const ask = $("ask"); ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake"); }
@@ -195,6 +203,7 @@ function matchAny(input) {
   return typo;
 }
 function repaint() {
+  showHint();
   $("counter").textContent = QUIZ.counter ? QUIZ.counter() : `${state.found.length} / ${TOTAL}`;
   hooks.paint && hooks.paint();
 }
@@ -250,8 +259,27 @@ function toast(text, bad = false, flag = null) {
 
 // ---------- the end: all found, or Finish ----------
 function mistakes() {
-  const k = state.wrong || 0;
-  return k === 1 ? t("1 mistake", "1 fejl", "错1次", "ミス1回") : t(`${k} mistakes`, `${k} fejl`, `错${k}次`, `ミス${k}回`);
+  const k = state.wrong || 0, h = state.hints || 0;
+  return (k === 1 ? t("1 mistake", "1 fejl", "错1次", "ミス1回") : t(`${k} mistakes`, `${k} fejl`, `错${k}次`, `ミス${k}回`)) +
+    (!h ? "" : " · " + (h === 1 ? t("1 hint", "1 hint", "提示1次", "ヒント1回") : t(`${h} hints`, `${h} hints`, `提示${h}次`, `ヒント${h}回`)));
+}
+
+// ---------- hints (QUIZ.hint, list mode) ----------
+const hintShown = () => !isOver() && state.hintAt === state.found.length;
+// The Hint button after a wrong guess here, or the hint itself once used here; else the prompt.
+function showHint() {
+  if (!HINT || !$("hint")) return;
+  const b = $("hint"), was = b.hidden;
+  b.hidden = isOver() || hintShown() || state.missAt !== state.found.length;
+  if (was && !b.hidden) { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }
+  $("prompt").textContent = hintShown() ? `💡 ${HINT()}` : QUIZ.prompt();
+  $("prompt").classList.toggle("hinted", hintShown());
+}
+function useHint() {
+  state.hints = (state.hints || 0) + 1;
+  state.hintAt = state.found.length;
+  save(); showHint();
+  $("answer").focus({ preventScroll: true });
 }
 function duration() {
   const s = Math.round(((state.end || Date.now()) - state.start) / 1000);
@@ -277,13 +305,15 @@ function setEndButton() {
 // A short result to paste into a chat, Wordle style: the quiz, score, wrong guesses, time, a bar of ten squares
 // (all green only when everything was found) and the link.
 function shareText() {
+  const r = QUIZ.result && QUIZ.result();
+  if (r && r.shareLines) return [QUIZ.shareTitle || document.title, ...r.shareLines, location.origin + location.pathname].join("\n");
   const n = state.found.length, all = n === TOTAL;
   const greens = all ? 10 : Math.min(9, Math.round((n / TOTAL) * 10));
-  const [score, squares] = QUIZ.result ? QUIZ.result().share
+  const [score, squares] = r ? r.share
     : [`${all ? "🏆" : "✅"} ${n}/${TOTAL}`, "🟩".repeat(greens) + "⬜".repeat(10 - greens)];
   return [
     QUIZ.shareTitle || document.title,
-    `${score} · ❌ ${state.wrong || 0} · ⏱ ${duration()}`,
+    `${score} · ❌ ${state.wrong || 0}${state.hints ? ` · 💡 ${state.hints}` : ""} · ⏱ ${duration()}`,
     squares,
     location.origin + location.pathname,
   ].join("\n");
@@ -341,6 +371,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
   <form id="form" autocomplete="off">
     <input id="answer" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
     <button type="submit">OK</button>
+    ${HINT ? `<button type="button" id="hint" hidden>💡 ${t("Hint", "Hint", "提示", "ヒント")}</button>` : ""}
     ${LIST ? "" : h.skip ? `<button type="button" id="skip">${t("Skip", "Spring over", "跳过", "スキップ")}</button>` : `<button type="button" id="close" aria-label="${t("Close", "Luk", "关闭", "閉じる")}">✕</button>`}
   </form>`;
   (h.askSlot || document.body).append(ask);
@@ -395,6 +426,7 @@ ${CLOCK && !state.start ? `<div id="startbox"><div>
     $("close").onclick = closeAsk;
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
   }
+  if (HINT) $("hint").onclick = useHint;
   if (ONCE) $("restart").remove(); else $("again").onclick = restart;
   $("share").onclick = share;
   // Show answers, or just Close when there's nothing left to show (everything found, or won).

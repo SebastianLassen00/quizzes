@@ -24,6 +24,10 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #ask input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 8px; border-radius: 8px; border: 2px solid #8888;
              background: transparent; color: var(--text); }
 #ask input.wrong { border-color: var(--bad); }
+#ask #hint { white-space: nowrap; }
+#ask #hint.pulse { animation: pulse .9s; }
+@keyframes pulse { 30% { transform: scale(1.12); box-shadow: 0 0 0 4px var(--sel); } }
+#prompt.hinted { font-weight: 700; }
 #ask p { margin: 0 0 8px; font-size: .95rem; }
 .shake { animation: shake .35s; }
 .floating.shake { animation-name: shake-floating; }
