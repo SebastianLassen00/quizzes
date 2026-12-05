@@ -7,6 +7,7 @@
 import { createRequire } from 'module';
 import { readFileSync } from 'fs';
 import { makeMap, writeMap } from './admin-map.mjs';
+import { neParts } from './nordic-parts.mjs';
 const require = createRequire(process.argv[2] + '/');
 const world = require('world-atlas/countries-50m.json');
 const lib = {
@@ -16,13 +17,7 @@ const lib = {
 };
 const admin1 = JSON.parse(readFileSync(process.argv[3], 'utf8'));
 
-// Quiz id: the län's Swedish name in plain lower-case letters ("vastra-gotaland", "orebro").
-const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ /g, '-');
-const parts = {};
-for (const f of admin1.features) {
-  if (f.properties.adm0_a3 !== 'SWE') continue;
-  (parts[slug(f.properties.name)] ||= []).push(f.geometry);
-}
+const parts = neParts(admin1, ['SWE']);
 
 const neighbours = lib.merge(world, world.objects.countries.geometries.filter((g) => g.properties.name !== 'Sweden'));
 const map = makeMap(lib, {

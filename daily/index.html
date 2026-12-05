@@ -74,7 +74,7 @@ else if (!DAY) {
       winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
     };
     if (DAY.route) await load("../shared/route-quiz.js?v=6");
-    await load("../shared/quiz-core.js?v=17");
+    await load("../shared/quiz-core.js?v=18");
     await load(`../shared/${DAY.game}-quiz.js?v=6`);
   })();
 }

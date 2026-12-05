@@ -21,6 +21,10 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 - Germany quizzes: the 16 Länder, their capitals and the 10 largest cities.
 - China quizzes: the 34 provincial-level divisions, their capitals and the 10 largest cities.
 - Sweden and Norway quizzes: the 21 län and the 15 fylker, their capitals and the 10 largest cities.
+- Nordic quizzes: all 68 regions of the five countries on one map, their capitals and the 10
+  largest cities.
+- Finland and Iceland quizzes: Finland's 19 regions, their capitals and 10 largest cities; Iceland's
+  8 regions and 10 largest towns.
 - Scandinavia quizzes: all 41 regions, län and fylker on one map, their capitals and the 10 largest
   cities.
 - Flag on a map: every continent, the Greater Middle East and the world show a flag, and you tap

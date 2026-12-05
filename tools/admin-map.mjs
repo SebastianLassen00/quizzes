@@ -57,6 +57,23 @@ export function makeMap(lib, { parts, other, proj, W, H, minArea, dotArea }) {
   return out;
 }
 
+// A lon/lat (Multi)Polygon without the islands and lakes smaller than minKm2 (a long coast has
+// thousands of skerries the map can't show anyway), as a MultiPolygon.
+export function dropIslets(g, minKm2) {
+  // A ring's area in km², near enough (lon/lat as a flat plane, scaled by the latitude).
+  const km2 = (ring) => {
+    let a = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [x1, y1] = ring[j], [x2, y2] = ring[i];
+      a += (x1 * Math.cos(y1 * Math.PI / 180) + x2 * Math.cos(y2 * Math.PI / 180)) / 2 * (y2 - y1);
+    }
+    return Math.abs(a) * 111.32 * 111.32;
+  };
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return { type: 'MultiPolygon', coordinates: polys.filter((p) => km2(p[0]) >= minKm2)
+    .map((p) => [p[0], ...p.slice(1).filter((r) => km2(r) >= minKm2)]) };
+}
+
 export function writeMap(file, map, about, tool) {
   const json = JSON.stringify(map);
   console.log(file, 'bytes', json.length);

@@ -101,16 +101,21 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   tool with `core` added (see its header).
 - `scandinavia/` works the same way for Denmark's 5 regions, Sweden's 21 län and Norway's 15 fylker
   on one map (`regions/`, `capitals/`, `cities/`): `scandinavia.js` merges the three countries'
-  `names.js` and `capitals.js` (Denmark's regional capitals are in `denmark/capitals.js`), and
-  `tools/scandinavia-map.mjs` draws them together. Its `cities.js` takes the names from the
-  countries' `cities.js` but the numbers from the UN (as the continents do), so all three are
-  counted the same way.
+  `names.js` and `capitals.js` (Denmark's regional capitals are in `denmark/capitals.js`). Its
+  `cities.js` takes the names from the countries' `cities.js` but the numbers from the UN (as the
+  continents do), so all three are counted the same way. `nordic/` is the same with Finland's and
+  Iceland's regions added (`nordic.js`; Iceland's regions have no capitals, so its capitals quiz
+  leaves them out). `tools/nordic-map.mjs` draws both maps; where two sources meet (Kartverket,
+  Statistics Finland, Natural Earth), `tools/snap.mjs` makes their border one line. The shapes
+  come from `tools/nordic-parts.mjs` and `norway-fylker.mjs`, shared with the countries' tools.
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
   `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`, `flags/`: the 16 Länder; its flags are
   from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`), `china/` (`provinces/`, `capitals/`: the
   34 provincial-level divisions, Taiwan included), `sweden/` (`counties/`, `capitals/`: the 21 län) and `norway/`
   (`counties/`, `capitals/`: the 15 fylker of 2024; Natural Earth still has the old 19, so its map comes from
-  Kartverket, see `tools/norway-map.mjs`).
+  Kartverket, see `tools/norway-map.mjs`), `finland/` (`regions/`, `capitals/`: the 19 maakunnat, map from
+  Statistics Finland's 2026 borders) and `iceland/` (`regions/`: the 8 landshlutar, which have no capitals;
+  its `cities/` are towns, Greater Reykjavík as one).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
   neighbours keep identical borders. Denmark has two maps, `map-regions.js` (each region joined

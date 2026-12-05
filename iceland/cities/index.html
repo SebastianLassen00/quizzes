@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name Iceland's ten largest towns, in any order.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Iceland: the 10 largest towns">
+<meta property="og:description" content="Name Iceland's ten largest towns, in any order.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Islands 10 største byer" data-zh="冰岛：10个最大城镇" data-ja="アイスランド：人口上位10町">Iceland: the 10 largest towns</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/list-quiz.css">
+</head>
+<body>
+<script src="../cities.js"></script>
+<script>
+const QUIZ = {
+  key: "iceland-cities-v1",
+  answers: ICELAND_CITIES,
+  list: true,
+  value: (id) => ICELAND_CITY_POP[id],
+  detail: (id) => ICELAND_CITY_DETAIL[id],
+  note: t("Population of the town on 1 January 2026.", "Byens folketal 1. januar 2026.", "2026年1月1日的城镇人口。", "2026年1月1日現在の町の人口。"),
+  prompt: () => t("Name the 10 largest towns of Iceland, in any order.", "Nævn Islands 10 største byer, i vilkårlig rækkefølge.", "说出冰岛10个最大的城镇，顺序不限。", "アイスランドの人口上位10町を答えてください（順不同）。"),
+  label: (id) => ICELAND_CITIES[id][0],
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/list-quiz.js"></script>
+</body>
+</html>

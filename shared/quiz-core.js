@@ -68,6 +68,7 @@ const focusY = (top, bottom) => (TOUCH ? (top + bottom / 2) / 2 : (top + bottom)
 
 // ---------- answer matching ----------
 const norm = (s) => s.toLowerCase().replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss")
+  .replace(/ð/g, "d").replace(/þ/g, "th")
   .normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/&/g, " and ").replace(/[.\-'’,]/g, " ").replace(/\s+/g, " ").trim().replace(/^the /, "");
 
