@@ -121,7 +121,8 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `capitals/`, `flags/`, `flag-map/`: flags from Wikimedia Commons, see `usa/flag-svg/SOURCES.md`), `japan/` (`prefectures/`, `capitals/`, `flags/`, `flag-map/`: its flags are from Wikimedia Commons, see
   `japan/flag-svg/SOURCES.md`), `germany/` (`states/`, `capitals/`, `flags/`, `flag-map/`: the 16 Länder; its flags are
   from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`), `china/` (`provinces/`, `capitals/`: the
-  34 provincial-level divisions, Taiwan included), `sweden/` (`counties/`, `capitals/`: the 21 län) and `norway/`
+  34 provincial-level divisions, Taiwan included), `sweden/` (`counties/`, `capitals/`, `arms/`, `arms-map/`: the 21 län; they have no flags, so the last
+  two are the flag games with coats of arms, `QUIZ.emblem`, see `sweden/arms-svg/SOURCES.md`) and `norway/`
   (`counties/`, `capitals/`: the 15 fylker of 2024; Natural Earth still has the old 19, so its map comes from
   Kartverket, see `tools/norway-map.mjs`), `finland/` (`regions/`, `capitals/`: the 19 maakunnat, map from
   Statistics Finland's 2026 borders) and `iceland/` (`regions/`: the 8 landshlutar, which have no capitals;

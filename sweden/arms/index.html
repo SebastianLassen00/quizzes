@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recognize the coats of arms of Sweden's 21 counties (län) and type their names.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Sweden: recognize the county coats of arms">
+<meta property="og:description" content="Recognize the coats of arms of Sweden's 21 counties (län) and type their names.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Sverige: genkend lenenes våben" data-zh="瑞典：认出各省省徽" data-ja="スウェーデン：県の紋章を当てる" data-ar="السويد: تعرّف على شعارات المقاطعات">Sweden: recognize the county coats of arms</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/flag-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+// Coats of arms: drawings by Lokal_Profil, Koyos, Marmelad and Leonid 2 on Wikimedia Commons (CC BY-SA 2.5), see ../arms-svg/SOURCES.md.
+const QUIZ = {
+  key: "sweden-arms-v1",
+  answers: SWEDEN,
+  emblem: true, // coats of arms, not flags
+  flag: (id) => `../arms-svg/${id}.svg`,
+  prompt: () => t("Which county's coat of arms is this?", "Hvilket lens våben er det?", "这是哪个省的省徽？", "どの県の紋章？", "شعار أي مقاطعة هذا؟"),
+  label: (id) => SWEDEN[id][0],
+  winText: (n) => t(`You recognized all ${n} coats of arms!`, `Du kendte alle ${n} våben!`, `你认出了全部${n}个省徽！`, `${n}の紋章をすべて当てました！`, `تعرّفت على الشعارات الـ${n} كلها!`),
+};
+</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/flag-quiz.js"></script>
+</body>
+</html>

@@ -31,6 +31,8 @@
 // no text input; the player answers by tapping the place itself. A game then never shows which
 // place is asked for: use isSel(id) (always false in find mode) to mark the selected one. Tapping
 // a found or shown place shows its flag with its name (Show answers says so).
+// QUIZ.emblem = true: the pictures are shields (coats of arms), not flags, so the flag and find
+// games draw them without a frame or rounded corners (the "emblem" class on <body>).
 //
 // List mode (QUIZ.list = true): nothing is asked for in turn. The box stays open with the prompt
 // and the input, and any open answer typed counts (one already found just says so).
@@ -134,6 +136,7 @@ const isDone = () => (QUIZ.done ? QUIZ.done() : state.found.length === TOTAL);
 const isOver = () => !!state.end;
 let selected = null;
 const FIND = !!QUIZ.find;
+if (QUIZ.emblem) document.body.classList.add("emblem");
 const LIST = !!QUIZ.list;
 const HINT = LIST && QUIZ.hint ? QUIZ.hint : null;
 const isSel = (id) => !FIND && id === selected;

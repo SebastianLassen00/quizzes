@@ -42,6 +42,7 @@ button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid
 #ask .findrow { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 #ask .findrow p { flex: 1; margin: 0; }
 #askflag { display: block; margin: 0 auto; height: clamp(84px, 17vh, 150px); max-width: 100%; border-radius: 4px; outline: 1px solid #8886; }
+.emblem #askflag, .emblem #toast img { border-radius: 0; outline: none; }
 #win, #startbox { position: fixed; inset: 0; display: grid; place-items: center; background: #0007; z-index: 7; }
 #win div, #startbox div { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; backdrop-filter: blur(8px); }
 #win h2, #startbox h2 { margin: 0 0 8px; }

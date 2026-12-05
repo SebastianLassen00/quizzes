@@ -18,7 +18,7 @@
 <title>Daily quiz</title>
 <script src="../shared/lang.js?v=2"></script>
 <script src="days.js?v=17"></script>
-<link rel="stylesheet" href="../shared/quiz-core.css?v=12">
+<link rel="stylesheet" href="../shared/quiz-core.css?v=13">
 </head>
 <body>
 <script>
@@ -52,7 +52,7 @@ else if (!DAY) {
   // Today's: the page and the Start box just say "Daily quiz", and the share text adds only the
   // date: the theme stays a secret. An earlier day's shows its theme everywhere.
   if (PAST) document.title = `${t(...DAY.name)} (${day})`;
-  css(`../shared/${DAY.game}-quiz.css?v=6`);
+  css(`../shared/${DAY.game}-quiz.css?v=7`);
   (async () => {
     for (const src of DAY.load) await load(`../${src}?v=8`); // map data changes too (the equator, borders)
     const all = new Function(`return ${DAY.answers}`)();
@@ -76,7 +76,7 @@ else if (!DAY) {
     };
     if (DAY.route) await load("../shared/route-quiz.js?v=10");
     if (DAY.longest) { css("../shared/longest-route.css?v=1"); await load("../shared/longest-route.js?v=1"); }
-    await load("../shared/quiz-core.js?v=22");
+    await load("../shared/quiz-core.js?v=23");
     await load(`../shared/${DAY.game}-quiz.js?v=7`);
   })();
 }

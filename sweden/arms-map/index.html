@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="See a county's coat of arms and tap the county (län) on the map of Sweden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Sweden: find the county from its coat of arms">
+<meta property="og:description" content="See a county's coat of arms and tap the county (län) on the map of Sweden.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Sverige: find lenet ud fra dets våben" data-zh="瑞典：根据省徽找省" data-ja="スウェーデン：紋章から県を探す" data-ar="السويد: اعثر على المقاطعة من شعارها">Sweden: find the county from its coat of arms</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script>
+// Coats of arms: drawings by Lokal_Profil, Koyos, Marmelad and Leonid 2 on Wikimedia Commons (CC BY-SA 2.5), see ../arms-svg/SOURCES.md.
+const QUIZ = {
+  key: "sweden-arms-map-v1",
+  answers: SWEDEN,
+  find: true, // tap the county instead of typing
+  emblem: true, // coats of arms, not flags
+  flag: (id) => `../arms-svg/${id}.svg`,
+  prompt: () => t("Where is the county with these arms?", "Hvor ligger lenet med dette våben?", "这个省徽的省在哪里？", "この紋章の県はどこ？", "أين مقاطعة هذا الشعار؟"),
+  label: (id) => SWEDEN[id][0],
+  winText: (n) => t(`You found all ${n} counties!`, `Du fandt alle ${n} len!`, `你找到了全部${n}个省！`, `${n}の県をすべて見つけました！`, `وجدت المقاطعات الـ${n} كلها!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>

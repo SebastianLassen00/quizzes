@@ -15,6 +15,9 @@ body { background: var(--page); display: flex; flex-direction: column;
          padding: 14px 12px 80px; }
 .tile { padding: 0; border: 0; background: none; border-radius: 4px; line-height: 0; opacity: .4; cursor: pointer; }
 .tile img { width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; outline: 1px solid #8886; }
+/* Coats of arms (QUIZ.emblem): no frame, a taller tile, the whole shield shown. */
+.emblem #flag { border-radius: 0; outline: none; }
+.emblem .tile img { aspect-ratio: 5 / 6; object-fit: contain; border-radius: 0; outline: none; }
 .tile.found { opacity: 1; }
 .tile.found img { outline: 3px solid var(--found); }
 .tile.shown { opacity: 1; }
