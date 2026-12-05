@@ -36,7 +36,7 @@
 // spelling here counts in every language; addNames below adds each language's own.
 const AREA = {
   caspian: 371000, superior: 82100, victoria: 68870, huron: 59600, michigan: 58000,
-  tanganyika: 32600, baikal: 31500, greatbear: 31000, malawi: 29500, greatslave: 27000,
+  tanganyika: 32600, baikal: 31500, greatbear: 31000, lakemalawi: 29500, greatslave: 27000,
 };
 const LAKE_NAMES = {
   caspian: ["Caspian Sea", "Caspian", "Каспийское море", "Kaspiyskoye more", "دریای خزر", "Khazar"],
@@ -47,33 +47,33 @@ const LAKE_NAMES = {
   tanganyika: ["Lake Tanganyika", "Tanganyika", "Ziwa Tanganyika"],
   baikal: ["Lake Baikal", "Baikal", "Baykal", "Байкал", "Озеро Байкал"],
   greatbear: ["Great Bear Lake", "Great Bear", "Grand lac de l'Ours", "Sahtú"],
-  malawi: ["Lake Malawi", "Malawi", "Lake Nyasa", "Nyasa", "Lake Niassa", "Niassa"],
+  lakemalawi: ["Lake Malawi", "Malawi", "Lake Nyasa", "Nyasa", "Lake Niassa", "Niassa"],
   greatslave: ["Great Slave Lake", "Great Slave", "Grand lac des Esclaves"],
 };
 addNames(LAKE_NAMES, {
   caspian: ["Det Kaspiske Hav", "Kaspiske Hav"], superior: ["Lake Superior", "Øvre Sø", "Superiorsøen"],
   victoria: "Victoriasøen", huron: "Huronsøen", michigan: "Michigansøen", tanganyika: "Tanganyikasøen",
-  baikal: ["Bajkalsøen", "Bajkal"], greatbear: ["Great Bear Lake", "Store Bjørnesø"], malawi: "Malawisøen",
+  baikal: ["Bajkalsøen", "Bajkal"], greatbear: ["Great Bear Lake", "Store Bjørnesø"], lakemalawi: "Malawisøen",
   greatslave: ["Great Slave Lake", "Store Slavesø"],
 });
 addNames(LAKE_NAMES, {
   caspian: "里海", superior: "苏必利尔湖", victoria: "维多利亚湖", huron: "休伦湖", michigan: "密歇根湖",
-  tanganyika: "坦噶尼喀湖", baikal: "贝加尔湖", greatbear: "大熊湖", malawi: "马拉维湖", greatslave: "大奴湖",
+  tanganyika: "坦噶尼喀湖", baikal: "贝加尔湖", greatbear: "大熊湖", lakemalawi: "马拉维湖", greatslave: "大奴湖",
 }, "zh");
 addNames(LAKE_NAMES, {
   caspian: "カスピ海", superior: "スペリオル湖", victoria: ["ヴィクトリア湖", "ビクトリア湖"], huron: "ヒューロン湖",
   michigan: "ミシガン湖", tanganyika: "タンガニーカ湖", baikal: "バイカル湖", greatbear: "グレートベア湖",
-  malawi: "マラウイ湖", greatslave: "グレートスレーブ湖",
+  lakemalawi: "マラウイ湖", greatslave: "グレートスレーブ湖",
 }, "ja");
 addNames(LAKE_NAMES, {
   caspian: ["بحر قزوين", "قزوين"], superior: ["بحيرة سوبيريور", "سوبيريور"], victoria: ["بحيرة فيكتوريا", "فيكتوريا"],
   huron: ["بحيرة هورون", "هورون"], michigan: ["بحيرة ميشيغان", "ميشيغان"], tanganyika: ["بحيرة تنجانيقا", "تنجانيقا"],
-  baikal: ["بحيرة بايكال", "بايكال"], greatbear: "بحيرة الدب العظيم", malawi: ["بحيرة ملاوي", "ملاوي"],
+  baikal: ["بحيرة بايكال", "بايكال"], greatbear: "بحيرة الدب العظيم", lakemalawi: ["بحيرة ملاوي", "ملاوي"],
   greatslave: "بحيرة العبيد الكبرى",
 }, "ar");
 const km2 = (id) => AREA[id].toLocaleString(document.documentElement.lang) + " km²";
 const QUIZ = {
-  key: "world-lakes-v1",
+  key: "world-lakes-v2",
   answers: LAKE_NAMES,
   list: true,
   prompt: () => t("Name the 10 largest lakes in the world, in any order.", "Nævn verdens 10 største søer, i vilkårlig rækkefølge.",

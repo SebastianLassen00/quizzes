@@ -54,7 +54,7 @@ const shapes = {
 const LAKES = {
   caspian: null, superior: 'Lake Superior', victoria: 'Lake Victoria', huron: 'Lake Huron',
   michigan: 'Lake Michigan', tanganyika: 'Lake Tanganyika', baikal: 'Lake Baikal',
-  greatbear: 'Great Bear Lake', malawi: 'Lake Malawi', greatslave: 'Great Slave Lake',
+  greatbear: 'Great Bear Lake', lakemalawi: 'Lake Malawi', greatslave: 'Great Slave Lake',
 };
 const lakeShapes = {};
 // The longest rivers, by quiz id: the Natural Earth lines that make up each one's longest course
@@ -69,7 +69,7 @@ const RIVERS = {
   yellow: ['Huang'],
   ob: ['Ob', 'Irtysh'],
   parana: ['Paraná', 'Paranaíba'],
-  congo: ['Congo', 'Lualaba'],
+  congoriver: ['Congo', 'Lualaba'],
   amur: ['Amur', 'Argun’'],
 };
 const riverShapes = {};
@@ -149,6 +149,9 @@ function build(proj, W, H, file, about, lakesFile) {
   const ids = new Set([...Object.values(SRC), ...Object.keys(MADE_UP)]);
   const missing = [...ids].filter((id) => !out.countries[id] || !out.countries[id].d);
   if (lakesFile) {
+    // The quizzes add these to the map's countries, so an id a country has would replace it.
+    for (const id of [...Object.keys(LAKES), ...Object.keys(RIVERS), ...Object.keys(MOUNTAINS)])
+      if (id in out.countries) throw new Error(`${id} is a country's id too: give it another`);
     // The mountains need no data: each is a dot at its summit, with no shape.
     const peaks = Object.fromEntries(Object.entries(MOUNTAINS).map(([id, at]) => {
       const p = proj(at);

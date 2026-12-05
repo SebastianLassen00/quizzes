@@ -39,7 +39,7 @@
 // language's own.
 const LENGTH = {
   nile: 6650, amazon: 6400, yangtze: 6300, mississippi: 6275, yenisey: 5539,
-  yellow: 5464, ob: 5410, parana: 4880, congo: 4700, amur: 4444,
+  yellow: 5464, ob: 5410, parana: 4880, congoriver: 4700, amur: 4444,
 };
 const RIVER_NAMES = {
   nile: ["Nile", "River Nile", "Nile River", "Nil", "النيل", "نهر النيل"],
@@ -50,30 +50,30 @@ const RIVER_NAMES = {
   yellow: ["Yellow River", "Huang He", "Huanghe", "Huang Ho", "黄河"],
   ob: ["Ob", "Ob River", "Ob-Irtysh", "Обь"],
   parana: ["Paraná", "Paraná River", "Río Paraná", "Rio Paraná"],
-  congo: ["Congo", "Congo River", "Zaire", "Kongo"],
+  congoriver: ["Congo", "Congo River", "Zaire", "Kongo"],
   amur: ["Amur", "Amur River", "Амур", "Heilong Jiang", "Heilongjiang", "黑龙江"],
 };
 addNames(RIVER_NAMES, {
   nile: "Nilen", amazon: ["Amazonfloden", "Amazonas"], yangtze: ["Yangtze", "Yangtzekiang"],
   mississippi: "Mississippi", yenisey: "Jenisej", yellow: ["Den Gule Flod", "Gule Flod"], ob: "Ob",
-  parana: "Paraná", congo: "Congofloden", amur: "Amur",
+  parana: "Paraná", congoriver: "Congofloden", amur: "Amur",
 });
 addNames(RIVER_NAMES, {
   nile: "尼罗河", amazon: ["亚马孙河", "亚马逊河"], yangtze: "长江", mississippi: "密西西比河", yenisey: "叶尼塞河",
-  yellow: "黄河", ob: "鄂毕河", parana: "巴拉那河", congo: "刚果河", amur: "黑龙江",
+  yellow: "黄河", ob: "鄂毕河", parana: "巴拉那河", congoriver: "刚果河", amur: "黑龙江",
 }, "zh");
 addNames(RIVER_NAMES, {
   nile: "ナイル川", amazon: "アマゾン川", yangtze: ["長江", "揚子江"], mississippi: "ミシシッピ川", yenisey: "エニセイ川",
-  yellow: "黄河", ob: "オビ川", parana: "パラナ川", congo: "コンゴ川", amur: ["アムール川", "黒竜江"],
+  yellow: "黄河", ob: "オビ川", parana: "パラナ川", congoriver: "コンゴ川", amur: ["アムール川", "黒竜江"],
 }, "ja");
 addNames(RIVER_NAMES, {
   nile: "نهر النيل", amazon: ["نهر الأمازون", "الأمازون"], yangtze: ["نهر اليانغتسي", "اليانغتسي"],
   mississippi: ["نهر المسيسيبي", "المسيسيبي"], yenisey: ["نهر ينيسي", "ينيسي"], yellow: "النهر الأصفر",
-  ob: ["نهر أوب", "أوب"], parana: ["نهر بارانا", "بارانا"], congo: ["نهر الكونغو", "الكونغو"], amur: ["نهر آمور", "آمور"],
+  ob: ["نهر أوب", "أوب"], parana: ["نهر بارانا", "بارانا"], congoriver: ["نهر الكونغو", "الكونغو"], amur: ["نهر آمور", "آمور"],
 }, "ar");
 const km = (id) => LENGTH[id].toLocaleString(document.documentElement.lang) + " km";
 const QUIZ = {
-  key: "world-rivers-v1",
+  key: "world-rivers-v2",
   answers: RIVER_NAMES,
   list: true,
   prompt: () => t("Name the 10 longest rivers in the world, in any order.", "Nævn verdens 10 længste floder, i vilkårlig rækkefølge.",
