@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="Name the capital of each of Oman's 11 governorates, shown on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Oman: name the governorate capitals">
+<meta property="og:description" content="Name the capital of each of Oman's 11 governorates, shown on the map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Oman: nævn guvernementernes hovedbyer" data-zh="阿曼：说出各省首府" data-ja="オマーン：県都を答える" data-ar="عُمان: سمِّ عواصم المحافظات">Oman: name the governorate capitals</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../names.js"></script>
+<script src="../capitals.js"></script>
+<script>
+const QUIZ = {
+  key: "oman-capitals-v1",
+  answers: OMAN_CAPITALS,
+  prompt: (id) => t(`What is the capital of ${OMAN[id][0]}?`, `Hvad er hovedbyen i ${OMAN[id][0]}?`, `${OMAN[id][0]}的首府是哪里？`, `${OMAN[id][0]}の県都は？`, `ما عاصمة ${OMAN[id][0]}؟`),
+  label: (id) => `${QUIZ.answers[id][0]} (${OMAN[id][0]})`,
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedbyer!`, `你说出了全部${n}个首府！`, `${n}の県都をすべて答えました！`, `سمّيت العواصم الـ${n} كلها!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
