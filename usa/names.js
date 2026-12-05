@@ -65,3 +65,19 @@ addNames(USA, {
   washington: ["ワシントン", "ワシントン州"], westvirginia: ["ウェストバージニア", "ウェストバージニア州"],
   wisconsin: ["ウィスコンシン", "ウィスコンシン州"], wyoming: ["ワイオミング", "ワイオミング州"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(USA, {
+  alabama: "ألاباما", alaska: "ألاسكا", arizona: "أريزونا", arkansas: "أركنساس",
+  california: "كاليفورنيا", colorado: "كولورادو", connecticut: "كونيتيكت", delaware: "ديلاوير",
+  florida: "فلوريدا", georgia: "جورجيا", hawaii: "هاواي", idaho: "أيداهو", illinois: "إلينوي",
+  indiana: "إنديانا", iowa: "آيوا", kansas: "كانساس", kentucky: "كنتاكي", louisiana: "لويزيانا",
+  maine: "مين", maryland: "ماريلاند", massachusetts: "ماساتشوستس", michigan: "ميشيغان",
+  minnesota: "مينيسوتا", mississippi: "ميسيسيبي", missouri: "ميزوري", montana: "مونتانا",
+  nebraska: "نبراسكا", nevada: "نيفادا", newhampshire: "نيوهامبشير", newjersey: "نيوجيرسي",
+  newmexico: "نيومكسيكو", newyork: "نيويورك", northcarolina: "كارولاينا الشمالية",
+  northdakota: "داكوتا الشمالية", ohio: "أوهايو", oklahoma: "أوكلاهوما", oregon: "أوريغون",
+  pennsylvania: "بنسلفانيا", rhodeisland: "رود آيلاند", southcarolina: "كارولاينا الجنوبية",
+  southdakota: "داكوتا الجنوبية", tennessee: "تينيسي", texas: "تكساس", utah: "يوتا",
+  vermont: "فيرمونت", virginia: "فيرجينيا", washington: "واشنطن", westvirginia: "فيرجينيا الغربية",
+  wisconsin: "ويسكونسن", wyoming: "وايومنغ",
+}, "ar");

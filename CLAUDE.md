@@ -37,7 +37,7 @@ Ideas for later live in `IDEAS.md`. When one ships, remove it there or move it t
   names in a `names.js`/`capitals.js`/`cities.js` object always count: the English ones plus local
   spellings (Wien, 東京, Москва). Each file ends with `addNames(obj, {...})` for Danish,
   `addNames(obj, {...}, "zh")` for Chinese, `addNames(obj, {...}, "ja")` for Japanese and
-  `addNames(obj, {...}, "ar")` for Arabic (so far only the continents' countries and capitals), shown
+  `addNames(obj, {...}, "ar")` for Arabic (only places with a name in common Arabic use: not the Nordic regions or kommuner), shown
   first and accepted in that language only, unless marked native (`addNames(obj, {...}, "zh",
   true)`): China's Chinese names, Japan's Japanese ones, Denmark's Danish ones and the Arab countries'
   Arabic ones are accepted in every language. A place with no name in a language (Denmark's kommuner) shows its English one.

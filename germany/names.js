@@ -54,3 +54,12 @@ addNames(GERMANY, Object.fromEntries(Object.entries({
   const forms = [...new Set([n, n.replace("＝", "・"), n.replace("＝", "")])];
   return [id, [...forms, ...forms.map((f) => f + "州")]];
 })), "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(GERMANY, {
+  "baden-wurttemberg": "بادن-فورتمبيرغ", bavaria: "بافاريا", berlin: "برلين",
+  brandenburg: "براندنبورغ", bremen: "بريمن", hamburg: "هامبورغ", hesse: "هيسن",
+  "mecklenburg-vorpommern": "مكلنبورغ-فوربومرن", "lower-saxony": "ساكسونيا السفلى",
+  "north-rhine-westphalia": "شمال الراين-وستفاليا", "rhineland-palatinate": "راينلاند-بفالز",
+  saarland: "زارلاند", saxony: "ساكسونيا", "saxony-anhalt": "ساكسونيا-أنهالت",
+  "schleswig-holstein": "شليسفيغ-هولشتاين", thuringia: "تورينغن",
+}, "ar");

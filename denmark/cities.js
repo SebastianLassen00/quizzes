@@ -33,3 +33,7 @@ addNames(DENMARK_CITIES, {
   esbjerg: "エスビャウ", horsens: "ホーセンス", randers: "ラナス", kolding: "コリング", vejle: "ヴァイレ",
   roskilde: "ロスキレ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(DENMARK_CITIES, {
+  copenhagen: "كوبنهاغن", aarhus: "آرهوس", odense: "أودنسه", aalborg: "آلبورغ",
+}, "ar");

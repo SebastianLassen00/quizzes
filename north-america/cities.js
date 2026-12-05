@@ -41,3 +41,9 @@ addNames(NORTH_AMERICA_CITIES, {
   santo_domingo: "サントドミンゴ", guadalajara: "グアダラハラ", houston: "ヒューストン", monterrey: "モンテレイ",
   chicago: "シカゴ", washington: ["ワシントンD.C.", "ワシントン"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(NORTH_AMERICA_CITIES, {
+  mexico_city: "مكسيكو سيتي", new_york: ["نيويورك", "مدينة نيويورك"], los_angeles: "لوس أنجلوس",
+  toronto: "تورنتو", santo_domingo: "سانتو دومينغو", guadalajara: "غوادالاخارا", houston: "هيوستن",
+  monterrey: "مونتيري", chicago: "شيكاغو", washington: "واشنطن",
+}, "ar");

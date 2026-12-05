@@ -39,3 +39,14 @@ addNames(CHINA_CAPITALS, {
   taiwan: ["台北", "タイペイ"], tianjin: "天津", tibet: ["ラサ", "拉薩"], xinjiang: "ウルムチ",
   yunnan: "昆明", zhejiang: "杭州",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(CHINA_CAPITALS, {
+  anhui: "خفي", beijing: "بكين", chongqing: "تشونغتشينغ", fujian: "فوتشو", gansu: "لانتشو",
+  guangdong: "قوانغتشو", guangxi: "نانينغ", guizhou: "قوييانغ", hainan: "هايكو",
+  hebei: "شيجياتشوانغ", heilongjiang: "هاربين", henan: "تشنغتشو", hongkong: "هونغ كونغ",
+  hubei: "ووهان", hunan: "تشانغشا", innermongolia: "هوهوت", jiangsu: "نانجينغ", jiangxi: "نانتشانغ",
+  jilin: "تشانغتشون", liaoning: "شنيانغ", macau: "ماكاو", ningxia: "ينتشوان", qinghai: "شينينغ",
+  shaanxi: "شيآن", shandong: "جينان", shanghai: "شانغهاي", shanxi: "تاييوان", sichuan: "تشنغدو",
+  taiwan: "تايبيه", tianjin: "تيانجين", tibet: "لاسا", xinjiang: "أورومتشي", yunnan: "كونمينغ",
+  zhejiang: "هانغتشو",
+}, "ar");

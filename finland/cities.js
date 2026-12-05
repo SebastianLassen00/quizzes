@@ -28,3 +28,8 @@ addNames(FINLAND_CITIES, {
   helsinki: "ヘルシンキ", espoo: "エスポー", tampere: "タンペレ", vantaa: "ヴァンター", oulu: "オウル",
   turku: "トゥルク", jyvaskyla: "ユヴァスキュラ", kuopio: "クオピオ", lahti: "ラハティ", pori: "ポリ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(FINLAND_CITIES, {
+  helsinki: "هلسنكي", espoo: "إسبو", tampere: "تامبيري", vantaa: "فانتا", oulu: "أولو",
+  turku: "توركو",
+}, "ar");

@@ -31,3 +31,7 @@ addNames(SWEDEN_CITIES, {
   linkoping: ["リンシェーピング", "リンショーピング"], vasteras: "ヴェステロース", orebro: "エレブルー",
   helsingborg: ["ヘルシンボリ", "ヘルシングボリ"], jonkoping: "ヨンショーピング", norrkoping: "ノルショーピング",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(SWEDEN_CITIES, {
+  stockholm: "ستوكهولم", gothenburg: ["غوتنبرغ", "يوتيبوري"], malmo: "مالمو", uppsala: "أوبسالا",
+}, "ar");

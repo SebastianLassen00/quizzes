@@ -42,3 +42,9 @@ addNames(MIDDLE_EAST_CITIES, {
   alexandria: "アレクサンドリア", riyadh: "リヤド", khartoum: "ハルツーム", amman: "アンマン",
   baghdad: "バグダッド",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(MIDDLE_EAST_CITIES, {
+  cairo: "القاهرة", karachi: "كراتشي", lahore: "لاهور", istanbul: "إسطنبول", tehran: "طهران",
+  alexandria: ["الإسكندرية", "اسكندرية"], riyadh: "الرياض", khartoum: "الخرطوم", amman: "عمّان",
+  baghdad: "بغداد",
+}, "ar");

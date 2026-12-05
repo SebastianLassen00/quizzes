@@ -39,3 +39,8 @@ addNames(JAPAN_CITIES, {
   kyoto: ["京都", "京都市", "きょうと"], saitama: ["さいたま", "さいたま市"],
 }, "ja", true);
 longVowels(JAPAN_CITIES);
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(JAPAN_CITIES, {
+  tokyo: "طوكيو", yokohama: "يوكوهاما", osaka: "أوساكا", nagoya: "ناغويا", sapporo: "سابورو",
+  fukuoka: "فوكوكا", kawasaki: "كاواساكي", kobe: "كوبي", kyoto: "كيوتو", saitama: "سايتاما",
+}, "ar");

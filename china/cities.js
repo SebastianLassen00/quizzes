@@ -43,3 +43,8 @@ addNames(CHINA_CITIES, {
   wuhan: ["武漢", "ウーハン", "ぶかん"], dongguan: ["東莞", "トンコワン"], chongqing: ["重慶", "チョンチン"],
   xian: ["西安", "シーアン"],
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(CHINA_CITIES, {
+  shanghai: "شانغهاي", beijing: "بكين", shenzhen: "شنتشن", guangzhou: "قوانغتشو", chengdu: "تشنغدو",
+  tianjin: "تيانجين", wuhan: "ووهان", dongguan: "دونغقوان", chongqing: "تشونغتشينغ", xian: "شيآن",
+}, "ar");

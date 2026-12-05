@@ -39,3 +39,7 @@ addNames(ICELAND_CITIES, {
   akureyri: "アークレイリ", selfoss: "セルフォス", akranes: "アクラネス", vestmannaeyjar: ["ヴェストマン諸島", "ヴェストマンナエイヤル"],
   hveragerdi: "フヴェラゲルジ", alftanes: "アウルフタネス", isafjordur: "イーサフィヨルズル", egilsstadir: "エイイルススタジル",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(ICELAND_CITIES, {
+  reykjavik: "ريكيافيك", akureyri: "أكوريري",
+}, "ar");

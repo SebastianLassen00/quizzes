@@ -21,3 +21,7 @@ addNames(NORWAY_CAPITALS, {
   vestland: "ベルゲン", "more-og-romsdal": "モルデ", trondelag: "スタインシャー", nordland: "ボードー",
   troms: "トロムソ", finnmark: "ヴァドソー",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(NORWAY_CAPITALS, {
+  akershus: "أوسلو", oslo: "أوسلو", rogaland: "ستافانغر", vestland: "بيرغن",
+}, "ar");

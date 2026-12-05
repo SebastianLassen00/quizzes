@@ -60,3 +60,11 @@ addNames(JAPAN_CAPITALS, {
   yamaguchi: ["山口", "山口市", "やまぐち"], yamanashi: ["甲府", "甲府市", "こうふ"],
 }, "ja", true);
 longVowels(JAPAN_CAPITALS);
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(JAPAN_CAPITALS, {
+  aichi: "ناغويا", fukuoka: "فوكوكا", hiroshima: "هيروشيما", hokkaido: "سابورو", hyogo: "كوبي",
+  kanagawa: "يوكوهاما", kyoto: "كيوتو", miyagi: "سنداي", nagasaki: "ناغازاكي", nara: "نارا",
+  okinawa: "ناها", osaka: "أوساكا", saitama: "سايتاما", tokyo: "طوكيو", ishikawa: "كانازاوا",
+  kagoshima: "كاغوشيما", kumamoto: "كوماموتو", nagano: "ناغانو", niigata: "نييغاتا",
+  shizuoka: "شيزوكا", okayama: "أوكاياما", chiba: "تشيبا",
+}, "ar");

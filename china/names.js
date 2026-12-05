@@ -49,3 +49,13 @@ addNames(CHINA, {
     xinjiang: "自治区", taiwan: "" })[id] ?? "省";
   for (const id in CHINA) if (type(id)) CHINA[id].push(...CHINA[id].filter((n) => /^\p{Script=Han}+$/u.test(n)).map((n) => n + type(id)));
 }
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(CHINA, {
+  anhui: "آنهوي", beijing: "بكين", chongqing: "تشونغتشينغ", fujian: "فوجيان", gansu: "قانسو",
+  guangdong: "قوانغدونغ", guangxi: "قوانغشي", guizhou: "قويتشو", hainan: "هاينان", hebei: "خبي",
+  heilongjiang: "هيلونغجيانغ", henan: "خنان", hongkong: "هونغ كونغ", hubei: "هوبي", hunan: "هونان",
+  innermongolia: "منغوليا الداخلية", jiangsu: "جيانغسو", jiangxi: "جيانغشي", jilin: "جيلين",
+  liaoning: "لياونينغ", macau: "ماكاو", ningxia: "نينغشيا", qinghai: "تشينغهاي", shaanxi: "شنشي",
+  shandong: "شاندونغ", shanghai: "شانغهاي", shanxi: "شانشي", sichuan: "سيتشوان", taiwan: "تايوان",
+  tianjin: "تيانجين", tibet: "التبت", xinjiang: "شينجيانغ", yunnan: "يونان", zhejiang: "تشجيانغ",
+}, "ar");

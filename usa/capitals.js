@@ -46,3 +46,10 @@ addNames(USA_CAPITALS, {
   utah: "ソルトレイクシティ", vermont: "モントピリア", virginia: "リッチモンド", washington: "オリンピア",
   westvirginia: "チャールストン", wisconsin: "マディソン", wyoming: "シャイアン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(USA_CAPITALS, {
+  arizona: "فينيكس", california: "ساكرامنتو", colorado: "دنفر", georgia: "أتلانتا",
+  hawaii: "هونولولو", indiana: "إنديانابوليس", massachusetts: "بوسطن", ohio: "كولومبوس",
+  tennessee: "ناشفيل", texas: "أوستن", utah: "سولت ليك سيتي", minnesota: "سانت بول",
+  louisiana: "باتون روج", oklahoma: "أوكلاهوما سيتي", virginia: "ريتشموند", wisconsin: "ماديسون",
+}, "ar");

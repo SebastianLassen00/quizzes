@@ -43,3 +43,9 @@ addNames(AFRICA_CITIES, {
   dar_es_salaam: "ダルエスサラーム", alexandria: "アレクサンドリア", johannesburg: "ヨハネスブルグ",
   khartoum: "ハルツーム", addis_ababa: "アディスアベバ", abidjan: "アビジャン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(AFRICA_CITIES, {
+  cairo: "القاهرة", lagos: "لاغوس", luanda: "لواندا", kinshasa: "كينشاسا",
+  dar_es_salaam: "دار السلام", alexandria: ["الإسكندرية", "اسكندرية"], johannesburg: "جوهانسبرغ",
+  khartoum: "الخرطوم", addis_ababa: "أديس أبابا", abidjan: "أبيدجان",
+}, "ar");

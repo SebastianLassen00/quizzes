@@ -26,3 +26,11 @@ addNames(GERMANY_CAPITALS, {
   saarland: "ザールブリュッケン", saxony: "ドレスデン", "saxony-anhalt": "マクデブルク",
   "schleswig-holstein": "キール", thuringia: "エアフルト",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(GERMANY_CAPITALS, {
+  "baden-wurttemberg": "شتوتغارت", bavaria: ["ميونخ", "ميونيخ"], berlin: "برلين",
+  brandenburg: "بوتسدام", bremen: "بريمن", hamburg: "هامبورغ", hesse: "فيسبادن",
+  "mecklenburg-vorpommern": "شفيرين", "lower-saxony": "هانوفر", "north-rhine-westphalia": "دوسلدورف",
+  "rhineland-palatinate": "ماينتس", saarland: "زاربروكن", saxony: "دريسدن",
+  "saxony-anhalt": "ماغدبورغ", "schleswig-holstein": "كيل", thuringia: "إرفورت",
+}, "ar");

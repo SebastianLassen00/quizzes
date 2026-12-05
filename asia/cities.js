@@ -43,3 +43,8 @@ addNames(ASIA_CITIES, {
   shanghai: ["上海", "シャンハイ"], guangzhou: ["広州", "コワンチョウ"], manila: "マニラ",
   kolkata: ["コルカタ", "カルカッタ"], seoul: "ソウル", karachi: "カラチ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(ASIA_CITIES, {
+  jakarta: "جاكرتا", dhaka: "دكا", tokyo: "طوكيو", delhi: "دلهي", shanghai: "شانغهاي",
+  guangzhou: "قوانغتشو", manila: "مانيلا", kolkata: "كولكاتا", seoul: "سول", karachi: "كراتشي",
+}, "ar");

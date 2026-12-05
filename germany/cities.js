@@ -32,3 +32,9 @@ addNames(GERMANY_CITIES, {
   frankfurt: ["フランクフルト", "フランクフルト・アム・マイン"], dusseldorf: "デュッセルドルフ", leipzig: "ライプツィヒ",
   stuttgart: "シュトゥットガルト", dortmund: "ドルトムント", bremen: "ブレーメン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(GERMANY_CITIES, {
+  berlin: "برلين", hamburg: "هامبورغ", munich: ["ميونخ", "ميونيخ"], cologne: "كولونيا",
+  frankfurt: "فرانكفورت", dusseldorf: "دوسلدورف", leipzig: "لايبزيغ", stuttgart: "شتوتغارت",
+  dortmund: "دورتموند", bremen: "بريمن",
+}, "ar");

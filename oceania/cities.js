@@ -46,3 +46,9 @@ addNames(OCEANIA_CITIES, {
   adelaide: "アデレード", gold_coast: "ゴールドコースト", port_moresby: "ポートモレスビー",
   newcastle: "ニューカッスル", canberra: "キャンベラ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(OCEANIA_CITIES, {
+  melbourne: "ملبورن", sydney: "سيدني", brisbane: "بريزبن", perth: "بيرث", auckland: "أوكلاند",
+  adelaide: "أديلايد", gold_coast: "غولد كوست", port_moresby: "بورت مورسبي", newcastle: "نيوكاسل",
+  canberra: "كانبرا",
+}, "ar");

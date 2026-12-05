@@ -28,3 +28,8 @@ addNames(SWEDEN_CAPITALS, {
   vastmanland: "ヴェステロース", dalarna: "ファールン", gavleborg: "イェヴレ", vasternorrland: "ヘルノサンド",
   jamtland: "エステルスンド", vasterbotten: "ウメオ", norrbotten: "ルレオ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(SWEDEN_CAPITALS, {
+  stockholm: "ستوكهولم", uppsala: "أوبسالا", skane: "مالمو",
+  "vastra-gotaland": ["غوتنبرغ", "يوتيبوري"],
+}, "ar");

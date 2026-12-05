@@ -43,3 +43,9 @@ addNames(MIDDLE_EAST_CORE_CITIES, {
   riyadh: "リヤド", amman: "アンマン", baghdad: "バグダッド", mashhad: "マシュハド", dubai: "ドバイ",
   damascus: "ダマスカス",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(MIDDLE_EAST_CORE_CITIES, {
+  cairo: "القاهرة", istanbul: "إسطنبول", tehran: "طهران", alexandria: ["الإسكندرية", "اسكندرية"],
+  riyadh: "الرياض", amman: "عمّان", baghdad: "بغداد", mashhad: "مشهد", dubai: "دبي",
+  damascus: "دمشق",
+}, "ar");

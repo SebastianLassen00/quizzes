@@ -26,3 +26,8 @@ addNames(FINLAND_CAPITALS, {
   "south-ostrobothnia": "セイナヨキ", ostrobothnia: "ヴァーサ", "central-ostrobothnia": "コッコラ",
   "north-ostrobothnia": "オウル", kainuu: "カヤーニ", lapland: "ロヴァニエミ", aland: "マリエハムン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(FINLAND_CAPITALS, {
+  uusimaa: "هلسنكي", "southwest-finland": "توركو", pirkanmaa: "تامبيري",
+  "north-ostrobothnia": "أولو",
+}, "ar");

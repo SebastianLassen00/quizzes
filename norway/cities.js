@@ -34,3 +34,7 @@ addNames(NORWAY_CITIES, {
   skien: ["ポルスグルン/シーエン", "シーエン", "ポルスグルン"], kristiansand: "クリスチャンサン",
   tonsberg: "トンスベルグ", alesund: "オーレスン",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(NORWAY_CITIES, {
+  oslo: "أوسلو", bergen: "بيرغن", stavanger: "ستافانغر", trondheim: "تروندهايم",
+}, "ar");

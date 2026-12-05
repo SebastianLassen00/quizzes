@@ -29,3 +29,9 @@ addNames(USA_CITIES, {
   phoenix: "フェニックス", philadelphia: "フィラデルフィア", san_antonio: "サンアントニオ",
   san_diego: "サンディエゴ", dallas: "ダラス", fort_worth: "フォートワース",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(USA_CITIES, {
+  new_york: ["نيويورك", "مدينة نيويورك"], los_angeles: "لوس أنجلوس", chicago: "شيكاغو",
+  houston: "هيوستن", phoenix: "فينيكس", philadelphia: "فيلادلفيا", san_antonio: "سان أنطونيو",
+  san_diego: "سان دييغو", dallas: "دالاس", fort_worth: "فورت وورث",
+}, "ar");

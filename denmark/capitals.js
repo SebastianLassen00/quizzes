@@ -14,3 +14,7 @@ addNames(DK_REGION_CAPITALS, {
   hovedstaden: ["ヒレレズ", "ヒレロズ"], sjaelland: ["ソーレ", "ソレー"], syddanmark: "ヴァイレ",
   midtjylland: "ヴィボー", nordjylland: "オールボー",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic (only places with a name in common Arabic use; the rest show their English one).
+addNames(DK_REGION_CAPITALS, {
+  nordjylland: "آلبورغ",
+}, "ar");

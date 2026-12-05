@@ -1,0 +1,5 @@
+/* The longest-route game (longest-route.js): the marker on the country you stand in. */
+#marker { pointer-events: none; }
+#marker .pin { fill: #e53935; stroke: #fff; stroke-width: 2; }
+#marker .ring { fill: none; stroke: #e53935; stroke-width: 2; animation: marker-pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes marker-pulse { from { opacity: .9; transform: scale(.5); } to { opacity: 0; transform: scale(1.3); } }

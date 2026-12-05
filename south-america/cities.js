@@ -41,3 +41,9 @@ addNames(SOUTH_AMERICA_CITIES, {
   rio: ["リオデジャネイロ", "リオ"], santiago: "サンティアゴ", belo_horizonte: "ベロオリゾンテ", recife: "レシフェ",
   medellin: "メデジン", fortaleza: "フォルタレザ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(SOUTH_AMERICA_CITIES, {
+  sao_paulo: "ساو باولو", buenos_aires: "بوينس آيرس", bogota: "بوغوتا", lima: "ليما",
+  rio: "ريو دي جانيرو", santiago: "سانتياغو", belo_horizonte: "بيلو هوريزونتي", recife: "ريسيفي",
+  medellin: "ميديلين", fortaleza: "فورتاليزا",
+}, "ar");

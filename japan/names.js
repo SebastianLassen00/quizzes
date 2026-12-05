@@ -57,3 +57,16 @@ addNames(JAPAN, {
   yamaguchi: ["山口", "山口県", "やまぐち"], yamanashi: ["山梨", "山梨県", "やまなし"],
 }, "ja", true);
 longVowels(JAPAN);
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(JAPAN, {
+  aichi: "آيتشي", akita: "أكيتا", aomori: "أوموري", chiba: "تشيبا", ehime: "إهيمه", fukui: "فوكوي",
+  fukuoka: "فوكوكا", fukushima: "فوكوشيما", gifu: "غيفو", gunma: "غونما", hiroshima: "هيروشيما",
+  hokkaido: "هوكايدو", hyogo: "هيوغو", ibaraki: "إيباراكي", ishikawa: "إيشيكاوا", iwate: "إيواته",
+  kagawa: "كاغاوا", kagoshima: "كاغوشيما", kanagawa: "كاناغاوا", kochi: "كوتشي",
+  kumamoto: "كوماموتو", kyoto: "كيوتو", mie: "ميه", miyagi: "مياغي", miyazaki: "ميازاكي",
+  nagano: "ناغانو", nagasaki: "ناغازاكي", nara: "نارا", niigata: "نييغاتا", oita: "أويتا",
+  okayama: "أوكاياما", okinawa: "أوكيناوا", osaka: "أوساكا", saga: "ساغا", saitama: "سايتاما",
+  shiga: "شيغا", shimane: "شيمانه", shizuoka: "شيزوكا", tochigi: "توتشيغي", tokushima: "توكوشيما",
+  tokyo: "طوكيو", tottori: "توتوري", toyama: "توياما", wakayama: "واكاياما", yamagata: "ياماغاتا",
+  yamaguchi: "ياماغوتشي", yamanashi: "ياماناشي",
+}, "ar");

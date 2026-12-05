@@ -37,3 +37,9 @@ addNames(EUROPE_CITIES, {
   st_petersburg: "サンクトペテルブルク", barcelona: "バルセロナ", ankara: "アンカラ", berlin: "ベルリン",
   athens: "アテネ",
 }, "ja");
+// Arabic names (see shared/lang.js): shown first in Arabic, accepted only in Arabic.
+addNames(EUROPE_CITIES, {
+  istanbul: "إسطنبول", moscow: "موسكو", london: "لندن", paris: "باريس", madrid: "مدريد",
+  st_petersburg: "سانت بطرسبرغ", barcelona: "برشلونة", ankara: "أنقرة", berlin: "برلين",
+  athens: "أثينا",
+}, "ar");
