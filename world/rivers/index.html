@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the ten longest rivers in the world, and see them drawn on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="World: the 10 longest rivers">
+<meta property="og:description" content="Name the ten longest rivers in the world, and see them drawn on the map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Verden: de 10 længste floder" data-zh="世界：最长的10条河流" data-ja="世界：長さ上位10の川" data-ar="العالم: أطول 10 أنهار">World: the 10 longest rivers</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+<style>
+  /* No country is asked for: the whole map is plain land with its borders. A river shows only
+     once it's named (or shown at the end), as a blue line. */
+  :root { --river: #2f7fc8; }
+  @media (prefers-color-scheme: dark) { :root { --river: #5aa6ea; } }
+  #other, #rest path { fill: var(--land); }
+  .c { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .c:not(.found):not(.shown) { stroke: none; pointer-events: none; }
+  .c.found { fill: none; stroke: var(--river); stroke-width: 2.5; pointer-events: stroke; }
+  .c.shown { fill: none; stroke: var(--bad); stroke-width: 2.5; pointer-events: stroke; }
+</style>
+</head>
+<body>
+<script>
+// The ten longest rivers, in km, each with the longest course of its system (Wikipedia's list of
+// rivers by length): the Mississippi with the Missouri, the Yenisey with the Angara and Selenge,
+// the Ob with the Irtysh. Every spelling here counts in every language; addNames adds each
+// language's own.
+const LENGTH = {
+  nile: 6650, amazon: 6400, yangtze: 6300, mississippi: 6275, yenisey: 5539,
+  yellow: 5464, ob: 5410, parana: 4880, congo: 4700, amur: 4444,
+};
+const RIVER_NAMES = {
+  nile: ["Nile", "River Nile", "Nile River", "Nil", "النيل", "نهر النيل"],
+  amazon: ["Amazon", "Amazon River", "Amazonas", "Rio Amazonas", "Río Amazonas", "Solimões"],
+  yangtze: ["Yangtze", "Yangtze River", "Yangzi", "Chang Jiang", "Changjiang", "长江"],
+  mississippi: ["Mississippi", "Mississippi River", "Mississippi-Missouri", "Missouri"],
+  yenisey: ["Yenisey", "Yenisei", "Yenisei River", "Енисей"],
+  yellow: ["Yellow River", "Huang He", "Huanghe", "Huang Ho", "黄河"],
+  ob: ["Ob", "Ob River", "Ob-Irtysh", "Обь"],
+  parana: ["Paraná", "Paraná River", "Río Paraná", "Rio Paraná"],
+  congo: ["Congo", "Congo River", "Zaire", "Kongo"],
+  amur: ["Amur", "Amur River", "Амур", "Heilong Jiang", "Heilongjiang", "黑龙江"],
+};
+addNames(RIVER_NAMES, {
+  nile: "Nilen", amazon: ["Amazonfloden", "Amazonas"], yangtze: ["Yangtze", "Yangtzekiang"],
+  mississippi: "Mississippi", yenisey: "Jenisej", yellow: ["Den Gule Flod", "Gule Flod"], ob: "Ob",
+  parana: "Paraná", congo: "Congofloden", amur: "Amur",
+});
+addNames(RIVER_NAMES, {
+  nile: "尼罗河", amazon: ["亚马孙河", "亚马逊河"], yangtze: "长江", mississippi: "密西西比河", yenisey: "叶尼塞河",
+  yellow: "黄河", ob: "鄂毕河", parana: "巴拉那河", congo: "刚果河", amur: "黑龙江",
+}, "zh");
+addNames(RIVER_NAMES, {
+  nile: "ナイル川", amazon: "アマゾン川", yangtze: ["長江", "揚子江"], mississippi: "ミシシッピ川", yenisey: "エニセイ川",
+  yellow: "黄河", ob: "オビ川", parana: "パラナ川", congo: "コンゴ川", amur: ["アムール川", "黒竜江"],
+}, "ja");
+addNames(RIVER_NAMES, {
+  nile: "نهر النيل", amazon: ["نهر الأمازون", "الأمازون"], yangtze: ["نهر اليانغتسي", "اليانغتسي"],
+  mississippi: ["نهر المسيسيبي", "المسيسيبي"], yenisey: ["نهر ينيسي", "ينيسي"], yellow: "النهر الأصفر",
+  ob: ["نهر أوب", "أوب"], parana: ["نهر بارانا", "بارانا"], congo: ["نهر الكونغو", "الكونغو"], amur: ["نهر آمور", "آمور"],
+}, "ar");
+const km = (id) => LENGTH[id].toLocaleString(document.documentElement.lang) + " km";
+const QUIZ = {
+  key: "world-rivers-v1",
+  answers: RIVER_NAMES,
+  list: true,
+  prompt: () => t("Name the 10 longest rivers in the world, in any order.", "Nævn verdens 10 længste floder, i vilkårlig rækkefølge.",
+    "说出世界上最长的10条河流，顺序不限。", "世界で最も長い川の上位10を答えてください（順不同）。", "سمِّ أطول 10 أنهار في العالم، بأي ترتيب."),
+  label: (id) => `${RIVER_NAMES[id][0]} (${km(id)})`,
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../rivers.js"></script>
+<!-- The rivers go on the world map as its places to name: every country is then plain land. -->
+<script>Object.assign(MAP.countries, RIVERS);</script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
