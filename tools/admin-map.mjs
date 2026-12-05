@@ -45,8 +45,10 @@ export function makeMap(lib, { parts, other, proj, W, H, minArea, dotArea }) {
     out.countries[id] = c;
   }
   if (other) {
-    // A whole map's size past each edge: a tall phone screen shows much more above and below it.
-    proj.clipExtent([[-W, -H], [2 * W, 2 * H]]);
+    // The map's longer side past each edge: a tall phone screen shows much more above and below a
+    // wide map, a wide screen much more beside a tall one (Sweden).
+    const S = Math.max(W, H);
+    proj.clipExtent([[-S, -S], [W + S, H + S]]);
     out.other = d3.geoPath(proj).digits(0)(other) || '';
   }
   const missing = Object.keys(parts).filter((id) => !out.countries[id].d);

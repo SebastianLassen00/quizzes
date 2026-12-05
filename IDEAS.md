@@ -20,6 +20,9 @@ Ideas for later. One bullet each; delete or move to Done when it ships. This rep
 - Japan quizzes: the 47 prefectures and their capitals.
 - Germany quizzes: the 16 Länder, their capitals and the 10 largest cities.
 - China quizzes: the 34 provincial-level divisions, their capitals and the 10 largest cities.
+- Sweden and Norway quizzes: the 21 län and the 15 fylker, their capitals and the 10 largest cities.
+- Scandinavia quizzes: all 41 regions, län and fylker on one map, their capitals and the 10 largest
+  cities.
 - Flag on a map: every continent, the Greater Middle East and the world show a flag, and you tap
   its country on the map (or globe) instead of typing.
 - Largest cities: every region and country has a top ten list; type any city, and a correct

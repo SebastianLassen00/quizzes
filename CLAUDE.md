@@ -99,10 +99,18 @@ quiz. A fix or feature goes in the shared file so every quiz of that kind (or ev
   `middle-east-core/` (the Middle East alone, 17 countries) has the same quizzes (with its own `cities.js`), from
   `MIDDLE_EAST_CORE` in that same `middle-east.js` (`meCore()` picks them); its map comes from the same
   tool with `core` added (see its header).
+- `scandinavia/` works the same way for Denmark's 5 regions, Sweden's 21 län and Norway's 15 fylker
+  on one map (`regions/`, `capitals/`, `cities/`): `scandinavia.js` merges the three countries'
+  `names.js` and `capitals.js` (Denmark's regional capitals are in `denmark/capitals.js`), and
+  `tools/scandinavia-map.mjs` draws them together. Its `cities.js` takes the names from the
+  countries' `cities.js` but the numbers from the UN (as the continents do), so all three are
+  counted the same way.
 - One country's parts work the same way: `denmark/` (`regions/`, `kommuner/`), `usa/` (`states/`,
   `capitals/`), `japan/` (`prefectures/`, `capitals/`), `germany/` (`states/`, `capitals/`, `flags/`: the 16 Länder; its flags are
-  from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`) and `china/` (`provinces/`, `capitals/`: the
-  34 provincial-level divisions, Taiwan included).
+  from Wikimedia Commons, see `germany/flag-svg/SOURCES.md`), `china/` (`provinces/`, `capitals/`: the
+  34 provincial-level divisions, Taiwan included), `sweden/` (`counties/`, `capitals/`: the 21 län) and `norway/`
+  (`counties/`, `capitals/`: the 15 fylker of 2024; Natural Earth still has the old 19, so its map comes from
+  Kartverket, see `tools/norway-map.mjs`).
   Their map tools share
   `tools/admin-map.mjs`, which projects the shapes and simplifies them as one topology so
   neighbours keep identical borders. Denmark has two maps, `map-regions.js` (each region joined

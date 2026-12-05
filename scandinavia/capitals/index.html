@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="Name the capital of each of Denmark's 5 regions, Sweden's 21 län and Norway's 15 fylker, shown on one map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="Scandinavia: name the capitals of the regions and counties">
+<meta property="og:description" content="Name the capital of each of Denmark's 5 regions, Sweden's 21 län and Norway's 15 fylker, shown on one map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Skandinavien: nævn hovedbyerne" data-zh="斯堪的纳维亚：说出首府" data-ja="スカンディナヴィア：中心都市を答える">Scandinavia: name the capitals</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../../denmark/names.js"></script>
+<script src="../../denmark/capitals.js"></script>
+<script src="../../sweden/names.js"></script>
+<script src="../../sweden/capitals.js"></script>
+<script src="../../norway/names.js"></script>
+<script src="../../norway/capitals.js"></script>
+<script src="../scandinavia.js"></script>
+<script>
+const QUIZ = {
+  key: "scandinavia-capitals-v1",
+  answers: SCANDINAVIA_CAPITALS,
+  prompt: (id) => t(`What is the capital of ${SCANDINAVIA[id][0]}?`, `Hvad er hovedbyen i ${SCANDINAVIA[id][0]}?`, `${SCANDINAVIA[id][0]}的首府是哪里？`, `${SCANDINAVIA[id][0]}の中心都市は？`),
+  label: (id) => `${QUIZ.answers[id][0]} (${SCANDINAVIA[id][0]})`,
+  winText: (n) => t(`You named all ${n} capitals!`, `Du kendte alle ${n} hovedbyer!`, `你说出了全部${n}个首府！`, `${n}の中心都市をすべて答えました！`),
+};
+</script>
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
