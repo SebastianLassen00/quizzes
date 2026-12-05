@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name every country with a mountain higher than 5000 metres, on a world map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quizzes">
+<meta property="og:title" content="World: countries with mountains above 5000 m">
+<meta property="og:description" content="Name every country with a mountain higher than 5000 metres, on a world map.">
+<meta property="og:image" content="https://sebastianlassen00.github.io/quizzes/shared/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../shared/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<title data-da="Verden: lande med bjerge over 5000 m" data-zh="世界：有5000米以上高峰的国家" data-ja="世界：5000 m超の山がある国" data-ar="العالم: دول فيها جبال أعلى من 5000 م">World: countries with mountains above 5000 m</title>
+<script src="../../shared/lang.js"></script>
+<link rel="stylesheet" href="../../shared/quiz-core.css">
+<link rel="stylesheet" href="../../shared/map-quiz.css">
+</head>
+<body>
+<script src="../../europe/names.js"></script>
+<script src="../../europe/capitals.js"></script>
+<script src="../../asia/names.js"></script>
+<script src="../../asia/capitals.js"></script>
+<script src="../../africa/names.js"></script>
+<script src="../../africa/capitals.js"></script>
+<script src="../../north-america/names.js"></script>
+<script src="../../north-america/capitals.js"></script>
+<script src="../../south-america/names.js"></script>
+<script src="../../south-america/capitals.js"></script>
+<script src="../../oceania/names.js"></script>
+<script src="../../oceania/capitals.js"></script>
+<script src="../world.js"></script>
+<script>
+// Each country whose highest point is above 5000 m, with that height in metres (Wikipedia's list
+// of countries by highest point). Peaks on a border count for both countries (Everest, Margherita).
+const HIGHEST = {
+  nepal: 8849, china: 8849, pakistan: 8611, india: 8586, bhutan: 7570, tajikistan: 7495,
+  afghanistan: 7492, kyrgyzstan: 7439, kazakhstan: 7010, argentina: 6961, chile: 6893, peru: 6768,
+  bolivia: 6542, ecuador: 6263, usa: 6190, canada: 5959, tanzania: 5895, myanmar: 5881,
+  colombia: 5730, russia: 5642, mexico: 5636, iran: 5609, kenya: 5199, georgia: 5193,
+  turkey: 5137, uganda: 5109, drc: 5109,
+};
+const answers = Object.fromEntries(Object.keys(HIGHEST).map((id) => [id, WORLD[id]]));
+const metres = (id) => HIGHEST[id].toLocaleString(document.documentElement.lang) + " m";
+const QUIZ = {
+  key: "world-peaks-v1",
+  answers,
+  list: true,
+  blank: true,
+  prompt: () => t("Name every country with a mountain higher than 5000 m, in any order.",
+    "Nævn alle lande med et bjerg over 5000 m, i vilkårlig rækkefølge.",
+    "说出所有拥有5000米以上高峰的国家，顺序不限。",
+    "標高5000 mを超える山がある国をすべて答えてください（順不同）。",
+    "سمِّ كل دولة فيها جبل أعلى من 5000 م، بأي ترتيب."),
+  label: (id) => `${WORLD[id][0]} (${metres(id)})`,
+  winText: (n) => t(`You named all ${n}!`, `Du nævnte alle ${n}!`, `你全部${n}个都说出来了！`, `${n}個すべて答えました！`, `سمّيتها كلها (${n})!`),
+};
+</script>
+<!-- The globe draws only a quiz's answers, so this one stays on the flat map. -->
+<script src="../map.js"></script>
+<script src="../../shared/quiz-core.js"></script>
+<script src="../../shared/map-quiz.js"></script>
+</body>
+</html>
